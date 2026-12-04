@@ -1,0 +1,1723 @@
+
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#020307">
+<title>ORIXTRON | Intelligence & Analytics</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<script>
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                cyber: {
+                    dark: "#020307",
+                    cyan: "#00f3ff",
+                    purple: "#bc13fe",
+                    green: "#0aff60",
+                    red: "#ff003c",
+                    gold: "#ffd700"
+                }
+            },
+            fontFamily: {
+                tech: ["Rajdhani", "sans-serif"],
+                body: ["Inter", "sans-serif"],
+                code: ["Fira Code", "monospace"]
+            }
+        }
+    }
+};
+</script>
+
+<style>
+:root {
+    --cyan: #00f3ff;
+    --purple: #bc13fe;
+    --green: #0aff60;
+    --dark: #020307;
+}
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--dark);
+    color: #eef2f6;
+    font-family: Inter, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #010204; }
+::-webkit-scrollbar-thumb {
+    background: rgba(0,243,255,.3);
+    border-radius: 5px;
+}
+
+.noise-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    pointer-events: none;
+    opacity: .035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.scanlines {
+    position: fixed;
+    inset: 0;
+    z-index: 9997;
+    pointer-events: none;
+    opacity: .18;
+    background: linear-gradient(
+        to bottom,
+        transparent 50%,
+        rgba(0,0,0,.2) 50%
+    );
+    background-size: 100% 4px;
+}
+
+.bg-grid-3d {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(0,243,255,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,243,255,.045) 1px, transparent 1px);
+    background-size: 60px 60px;
+    transform: perspective(600px) rotateX(60deg) scale(2);
+    transform-origin: center top;
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.glass-panel {
+    background: rgba(8,12,22,.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(0,243,255,.15);
+    box-shadow: 0 10px 35px rgba(0,0,0,.5);
+}
+
+.spotlight-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 1;
+    transition: opacity .3s;
+    background: radial-gradient(
+        500px circle at var(--mouse-x,50%) var(--mouse-y,50%),
+        rgba(0,243,255,.12),
+        transparent 40%
+    );
+}
+
+.spotlight-card:hover::before { opacity: 1; }
+
+.corner-bracket { position: relative; }
+
+.corner-bracket::before,
+.corner-bracket::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: var(--cyan);
+    border-style: solid;
+    transition: all .3s;
+    pointer-events: none;
+}
+
+.corner-bracket::before {
+    top: 0;
+    left: 0;
+    border-width: 2px 0 0 2px;
+}
+
+.corner-bracket::after {
+    bottom: 0;
+    right: 0;
+    border-width: 0 2px 2px 0;
+}
+
+.text-glow-cyan { text-shadow: 0 0 15px rgba(0,243,255,.6); }
+.text-glow-purple { text-shadow: 0 0 15px rgba(188,19,254,.6); }
+.text-glow-green { text-shadow: 0 0 12px rgba(10,255,96,.5); }
+
+.btn-cyber {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 28px;
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+    background: rgba(0,243,255,.05);
+    font-family: Rajdhani, sans-serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    clip-path: polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+    transition: .3s;
+    cursor: pointer;
+}
+
+.btn-cyber:hover {
+    background: var(--cyan);
+    color: #000;
+    box-shadow: 0 0 30px rgba(0,243,255,.4);
+    transform: translateY(-2px);
+}
+
+.btn-purple {
+    color: var(--purple);
+    border-color: var(--purple);
+}
+
+.btn-purple:hover {
+    background: var(--purple);
+    color: white;
+    box-shadow: 0 0 30px rgba(188,19,254,.4);
+}
+
+#hero-canvas-container {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hex-avatar {
+    width: 130px;
+    height: 130px;
+    margin: auto;
+    padding: 3px;
+    background: linear-gradient(135deg,var(--cyan),var(--purple));
+    clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+    filter: drop-shadow(0 0 15px rgba(0,243,255,.35));
+}
+
+.hex-avatar-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #020307;
+    clip-path: inherit;
+}
+
+.hex-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.animate-ticker {
+    display: flex;
+    width: max-content;
+    animation: tickerSlide 45s linear infinite;
+}
+
+.animate-ticker:hover { animation-play-state: paused; }
+
+@keyframes tickerSlide {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+.skill-progress-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 4px;
+    transition: width 1.2s cubic-bezier(.2,.8,.2,1);
+    position: relative;
+    overflow: hidden;
+}
+
+.skill-progress-fill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+}
+
+.modal-blur {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.math-box {
+    font-family: "Fira Code", monospace;
+    background: rgba(3,7,18,.85);
+    border: 1px solid rgba(0,243,255,.25);
+    border-left: 3px solid var(--cyan);
+    border-radius: 8px;
+    padding: 12px 18px;
+}
+
+.terminal-line {
+    animation: terminalFade .4s ease both;
+}
+
+@keyframes terminalFade {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.filter-btn.active {
+    color: var(--cyan);
+    background: rgba(0,243,255,.1);
+    border-color: rgba(0,243,255,.4);
+}
+
+.skill-card {
+    cursor: pointer;
+    transition: transform .3s, border-color .3s, background .3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    background: rgba(12,22,38,.95);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body class="bg-[#020307] text-slate-100 antialiased selection:bg-cyan-500 selection:text-black">
+
+<div class="noise-overlay"></div>
+<div class="scanlines"></div>
+<div class="bg-grid-3d"></div>
+
+<!-- TICKER -->
+<div class="fixed top-0 left-0 right-0 h-8 bg-black/90 border-b border-cyan-500/30 z-[1000] flex items-center overflow-hidden font-code text-xs">
+    <div class="flex items-center px-4 bg-cyan-950/90 text-cyan-400 font-bold border-r border-cyan-500/30 h-full shrink-0 uppercase tracking-wider">
+        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping mr-2"></span>
+        INTEL STREAM
+    </div>
+    <div class="overflow-hidden w-full relative">
+        <div id="ticker-wrap" class="animate-ticker"></div>
+    </div>
+</div>
+
+<!-- NAVIGATION -->
+<header id="navbar" class="fixed top-8 left-0 right-0 z-[999] py-3 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-panel rounded-2xl px-6 py-3 flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-400/40 flex items-center justify-center">
+                    <i class="fa-solid fa-microchip text-cyan-400 text-lg"></i>
+                </div>
+                <span class="font-tech font-bold text-2xl tracking-[.2em] text-white">
+                    ORIX<span class="text-cyan-400 text-glow-cyan">TRON</span>
+                </span>
+            </a>
+
+            <nav class="hidden md:flex items-center space-x-7 font-tech text-sm tracking-widest font-semibold uppercase">
+                <a href="#hero" class="text-slate-300 hover:text-cyan-400">Core</a>
+                <a href="#credentials" class="text-slate-300 hover:text-cyan-400">Dossier</a>
+                <a href="#matrix" class="text-slate-300 hover:text-cyan-400">Matrix</a>
+                <a href="#terminal" class="text-slate-300 hover:text-cyan-400">Terminal</a>
+                <a href="#metrics" class="text-slate-300 hover:text-cyan-400">Metrics</a>
+            </nav>
+
+            <button onclick="openContactModal()" class="hidden md:block px-5 py-2 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-black font-tech font-bold text-xs tracking-widest uppercase">
+                Initiate Contact
+            </button>
+
+            <button id="mobile-menu-btn" class="md:hidden text-cyan-400 p-2" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars-staggered text-2xl"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden max-w-7xl mx-auto px-4 mt-2">
+        <div class="glass-panel rounded-2xl p-6 flex flex-col space-y-3 font-tech tracking-wider uppercase">
+            <a href="#hero" class="mobile-link py-2 border-b border-white/5">Core Profile</a>
+            <a href="#credentials" class="mobile-link py-2 border-b border-white/5">Dossier</a>
+            <a href="#matrix" class="mobile-link py-2 border-b border-white/5">Skill Matrix</a>
+            <a href="#terminal" class="mobile-link py-2 border-b border-white/5">Terminal</a>
+            <a href="#metrics" class="mobile-link py-2 border-b border-white/5">Metrics</a>
+            <button onclick="openContactModal()" class="w-full py-3 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-bold mt-2">
+                Initiate Contact
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- HERO -->
+<section id="hero" class="relative min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden">
+    <div id="hero-canvas-container"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 text-center pointer-events-none">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 font-code text-xs tracking-widest uppercase mb-6 backdrop-blur-md">
+            <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+            STATUS: DEVELOPMENT // INDEPENDENT INITIATIVE
+        </div>
+
+        <div class="hex-avatar mb-6 pointer-events-auto">
+            <div class="hex-avatar-inner">
+                <img src="logo.png" alt="ORIXTRON logo" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\'fa-solid fa-microchip text-6xl text-cyan-400\'></i>';">
+            </div>
+        </div>
+
+        <h1 class="font-tech font-extrabold text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-tight uppercase leading-none mb-4 text-transparent bg-clip-text bg-gradient-to-b from-white via-slate-100 to-slate-500">
+            ORIX<span class="text-cyan-400 text-glow-cyan">TRON</span>
+        </h1>
+
+        <div class="h-8 mb-6">
+            <span id="typewriter" class="font-code text-cyan-400 text-sm sm:text-lg md:text-xl font-semibold tracking-widest uppercase"></span>
+            <span class="inline-block w-2.5 h-5 bg-cyan-400 ml-1 animate-pulse align-middle"></span>
+        </div>
+
+        <p class="max-w-2xl mx-auto text-slate-400 text-sm sm:text-base leading-relaxed mb-10 font-light">
+            Inisiatif independen yang berfokus pada riset pasar, analisis keuangan, intelijen bisnis, pengolahan data, dan pengembangan teknologi berbasis kecerdasan buatan.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-5 pointer-events-auto">
+            <a href="#matrix" class="btn-cyber w-full sm:w-auto">
+                <i class="fa-solid fa-microchip mr-2"></i> Explore Competencies
+            </a>
+            <button onclick="openContactModal()" class="btn-cyber btn-purple w-full sm:w-auto">
+                <i class="fa-solid fa-envelope mr-2"></i> Contact
+            </button>
+        </div>
+
+        <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pointer-events-auto">
+            <div class="glass-panel p-3.5 rounded-xl text-center">
+                <div class="font-code text-[10px] text-slate-400 uppercase tracking-widest">Focus</div>
+                <div class="font-tech font-bold text-lg text-cyan-400">INTELLIGENCE</div>
+            </div>
+            <div class="glass-panel p-3.5 rounded-xl text-center">
+                <div class="font-code text-[10px] text-slate-400 uppercase tracking-widest">Approach</div>
+                <div class="font-tech font-bold text-lg text-purple-400">DATA-DRIVEN</div>
+            </div>
+            <div class="glass-panel p-3.5 rounded-xl text-center">
+                <div class="font-code text-[10px] text-slate-400 uppercase tracking-widest">Coverage</div>
+                <div class="font-tech font-bold text-lg text-green-400">FINANCE / TECH</div>
+            </div>
+            <div class="glass-panel p-3.5 rounded-xl text-center">
+                <div class="font-code text-[10px] text-slate-400 uppercase tracking-widest">Stage</div>
+                <div class="font-tech font-bold text-lg text-amber-400">DEVELOPING</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DOSSIER -->
+<section id="credentials" class="py-20 relative border-t border-b border-cyan-500/10 bg-black/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="font-tech text-3xl sm:text-5xl font-bold tracking-widest uppercase text-white mb-3">
+                EXECUTIVE <span class="text-cyan-400 text-glow-cyan">DOSSIER</span>
+            </h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent mx-auto rounded-full mb-4"></div>
+            <p class="font-code text-xs text-slate-400 uppercase tracking-widest">Identity, Focus & Capability Overview</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-5 space-y-6">
+                <div class="spotlight-card glass-panel p-6 rounded-2xl border-cyan-500/20 corner-bracket">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-8 h-8 rounded bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
+                            <i class="fa-solid fa-fingerprint"></i>
+                        </span>
+                        <h3 class="font-tech font-bold text-2xl text-white uppercase tracking-wider">Mission Brief</h3>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        ORIXTRON merupakan inisiatif riset dan teknologi independen. Fokus utamanya adalah mempelajari dinamika pasar, memahami fundamental perusahaan, mengolah informasi dari berbagai sumber, serta mengembangkan perangkat analisis berbasis AI. Setiap kesimpulan perlu didukung data, konteks, dan evaluasi risiko.
+                    </p>
+                </div>
+
+                <div class="spotlight-card glass-panel p-6 rounded-2xl border-purple-500/20 corner-bracket">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-8 h-8 rounded bg-purple-500/20 text-purple-400 flex items-center justify-center">
+                            <i class="fa-solid fa-id-card"></i>
+                        </span>
+                        <h3 class="font-tech font-bold text-2xl text-white uppercase tracking-wider">Identity Matrix</h3>
+                    </div>
+
+                    <div class="space-y-3 font-code text-xs">
+                        <div class="flex justify-between p-2 bg-black/40 rounded border border-white/5">
+                            <span class="text-slate-400">IDENTITY:</span>
+                            <span class="text-cyan-400 font-bold">ORIXTRON</span>
+                        </div>
+                        <div class="flex justify-between p-2 bg-black/40 rounded border border-white/5">
+                            <span class="text-slate-400">ENTITY TYPE:</span>
+                            <span class="text-purple-400 font-bold">INDEPENDENT INITIATIVE</span>
+                        </div>
+                        <div class="flex justify-between p-2 bg-black/40 rounded border border-white/5">
+                            <span class="text-slate-400">FOCUS:</span>
+                            <span class="text-green-400 font-bold">FINANCE / AI / DATA</span>
+                        </div>
+                        <div class="flex justify-between p-2 bg-black/40 rounded border border-white/5">
+                            <span class="text-slate-400">ASSESSMENT:</span>
+                            <span class="text-amber-400 font-bold">SELF-ASSESSED</span>
+                        </div>
+                        <div class="flex justify-between p-2 bg-black/40 rounded border border-white/5">
+                            <span class="text-slate-400">DEVELOPMENT:</span>
+                            <span id="development-status" class="text-cyan-400 font-bold">DEVELOPING</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7">
+                <div class="spotlight-card glass-panel p-6 rounded-2xl border-green-500/20 corner-bracket h-full">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="w-8 h-8 rounded bg-green-500/20 text-green-400 flex items-center justify-center">
+                            <i class="fa-solid fa-chart-simple"></i>
+                        </span>
+                        <h3 class="font-tech font-bold text-2xl text-white uppercase tracking-wider">Core Competencies</h3>
+                    </div>
+
+                    <div id="core-skills-container" class="space-y-5"></div>
+
+                    <p class="text-[10px] text-slate-500 font-code mt-6">
+                        NOTE: Preliminary self-assessment. Scores are not independently certified.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MATRIX -->
+<section id="matrix" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="font-tech text-3xl sm:text-5xl font-bold tracking-widest uppercase text-white mb-3">
+                COMPETENCY <span class="text-purple-400 text-glow-purple">MATRIX</span>
+            </h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-transparent via-purple-500 to-transparent mx-auto rounded-full mb-4"></div>
+            <p class="font-code text-xs text-slate-400 uppercase tracking-widest">
+                Registered Competencies & Development Assessment
+            </p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3 mb-10">
+            <button class="filter-btn active px-5 py-2 rounded-lg border font-tech font-bold text-xs tracking-widest uppercase transition-all" data-filter="all">
+                ALL SYSTEMS (34)
+            </button>
+            <button class="filter-btn px-5 py-2 rounded-lg bg-white/5 border border-white/10 text-slate-400 font-tech font-bold text-xs tracking-widest uppercase" data-filter="strat">
+                STRATEGIC (10)
+            </button>
+            <button class="filter-btn px-5 py-2 rounded-lg bg-white/5 border border-white/10 text-slate-400 font-tech font-bold text-xs tracking-widest uppercase" data-filter="tact">
+                FINANCIAL & TECH (18)
+            </button>
+            <button class="filter-btn px-5 py-2 rounded-lg bg-white/5 border border-white/10 text-slate-400 font-tech font-bold text-xs tracking-widest uppercase" data-filter="adv">
+                OPERATIONAL (6)
+            </button>
+        </div>
+
+        <div class="max-w-md mx-auto mb-10 relative">
+            <i class="fa-solid fa-terminal absolute left-4 top-1/2 -translate-y-1/2 text-cyan-400 text-xs"></i>
+            <input type="text" id="searchInput" placeholder="Search competencies..." class="w-full bg-black/60 border border-cyan-500/30 rounded-lg py-3 pl-10 pr-4 text-sm font-code text-cyan-400 focus:outline-none focus:border-cyan-400 placeholder-slate-600">
+        </div>
+
+        <div class="flex justify-between items-center mb-5 text-xs font-code text-slate-500">
+            <span id="results-count">34 COMPETENCIES</span>
+            <span>SELECT A CARD FOR DETAILS</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="skillsGrid"></div>
+
+        <p class="text-center text-[10px] text-slate-500 font-code mt-8">
+            Scores indicate preliminary self-assessed development levels, not verified professional proficiency.
+        </p>
+    </div>
+</section>
+
+<!-- TERMINAL -->
+<section id="terminal" class="py-24 relative border-t border-cyan-500/10 bg-black/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="font-tech text-3xl sm:text-5xl font-bold tracking-widest uppercase text-white mb-3">
+                INTELLIGENCE <span class="text-green-400 text-glow-green">TERMINAL</span>
+            </h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-transparent via-green-400 to-transparent mx-auto rounded-full mb-4"></div>
+            <p class="font-code text-xs text-slate-400 uppercase tracking-widest">
+                Research Workflow Demonstration
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5 space-y-6">
+                <div class="glass-panel p-5 rounded-xl border-cyan-500/20">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="w-7 h-7 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-400 flex items-center justify-center font-code text-xs">01</span>
+                        <h3 class="font-tech font-bold text-lg text-white uppercase">Information Collection</h3>
+                    </div>
+                    <p class="text-slate-400 text-xs leading-relaxed pl-10">
+                        Mengumpulkan informasi dari sumber publik, dokumentasi, dan data yang tersedia.
+                    </p>
+                </div>
+
+                <div class="glass-panel p-5 rounded-xl border-purple-500/20">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="w-7 h-7 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-400 flex items-center justify-center font-code text-xs">02</span>
+                        <h3 class="font-tech font-bold text-lg text-purple-400 uppercase">Cross-Validation</h3>
+                    </div>
+                    <p class="text-slate-400 text-xs leading-relaxed pl-10">
+                        Membandingkan informasi dari sumber berbeda dan memeriksa konsistensi data.
+                    </p>
+                </div>
+
+                <div class="glass-panel p-5 rounded-xl border-green-500/20">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="w-7 h-7 rounded-lg bg-green-500/20 border border-green-400/40 text-green-400 flex items-center justify-center font-code text-xs">03</span>
+                        <h3 class="font-tech font-bold text-lg text-white uppercase">Analytical Reporting</h3>
+                    </div>
+                    <p class="text-slate-400 text-xs leading-relaxed pl-10">
+                        Menyusun temuan, asumsi, risiko, dan kesimpulan secara terstruktur.
+                    </p>
+                </div>
+
+                <div class="glass-panel p-5 rounded-xl border-amber-500/20">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-400 flex items-center justify-center font-code text-xs">04</span>
+                        <h3 class="font-tech font-bold text-lg text-white uppercase">Decision Support</h3>
+                    </div>
+                    <p class="text-slate-400 text-xs leading-relaxed pl-10">
+                        Menyajikan alternatif keputusan dengan mempertimbangkan ketidakpastian dan risiko.
+                    </p>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7">
+                <div class="glass-panel rounded-2xl border-green-500/30 overflow-hidden shadow-[0_0_50px_rgba(10,255,96,0.08)]">
+                    <div class="px-4 py-3 bg-black/80 border-b border-green-500/20 flex items-center justify-between font-code text-xs">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
+                            <span class="text-slate-400 ml-2">orixtron_research_demo.js</span>
+                        </div>
+                        <button id="run-sim-btn" class="px-3 py-1 rounded bg-green-500/20 text-green-400 border border-green-500/40 text-[11px] font-bold">
+                            <i class="fa-solid fa-play mr-1"></i> RUN DEMO
+                        </button>
+                    </div>
+
+                    <div class="p-5 font-code text-xs leading-relaxed overflow-x-auto text-slate-300 bg-[#010308]/95">
+<pre><code><span class="text-purple-400">const</span> research = {
+    objective: <span class="text-amber-300">"Evaluate a business entity"</span>,
+    workflow: [
+        <span class="text-amber-300">"collect_information"</span>,
+        <span class="text-amber-300">"verify_sources"</span>,
+        <span class="text-amber-300">"analyze_risks"</span>,
+        <span class="text-amber-300">"prepare_report"</span>
+    ]
+};
+
+<span class="text-purple-400">function</span> <span class="text-green-400">evaluateResearch</span>(data) {
+    <span class="text-purple-400">if</span> (!data.sources.length) {
+        <span class="text-purple-400">return</span> <span class="text-amber-300">"INSUFFICIENT_DATA"</span>;
+    }
+
+    <span class="text-purple-400">const</span> verified =
+        data.sources.filter(source => source.verified);
+
+    <span class="text-purple-400">const</span> ratio =
+        verified.length / data.sources.length;
+
+    <span class="text-purple-400">return</span> {
+        source_count: data.sources.length,
+        verification_ratio: ratio,
+        status: ratio >= 0.7
+            ? <span class="text-amber-300">"REVIEWABLE"</span>
+            : <span class="text-amber-300">"NEEDS_REVIEW"</span>
+    };
+}</code></pre>
+                    </div>
+
+                    <div class="p-4 bg-black/90 border-t border-green-500/20 font-code text-[11px] text-slate-400 min-h-[150px]">
+                        <div class="text-slate-500 mb-2">// DEMONSTRATION OUTPUT — SAMPLE DATA</div>
+                        <div id="sim-output" class="space-y-1">
+                            <p class="text-green-400/80">&gt; Demo ready. Press RUN DEMO to display a sample workflow.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- METRICS -->
+<section id="metrics" class="py-24 relative border-t border-cyan-500/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="font-tech text-3xl sm:text-5xl font-bold tracking-widest uppercase text-white mb-3">
+                CAPABILITY <span class="text-cyan-400 text-glow-cyan">OVERVIEW</span>
+            </h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent mx-auto rounded-full mb-4"></div>
+            <p class="font-code text-xs text-slate-400 uppercase tracking-widest">
+                Database Summary & Preliminary Assessment
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+            <div class="spotlight-card glass-panel rounded-2xl p-6 border-green-500/20 corner-bracket">
+                <div class="font-tech font-extrabold text-5xl text-green-400 mb-2" id="metric-total">34</div>
+                <span class="font-tech font-bold text-xl text-white uppercase tracking-wider">Competencies</span>
+                <p class="text-slate-400 text-xs mt-1">Registered Skills</p>
+            </div>
+
+            <div class="spotlight-card glass-panel rounded-2xl p-6 border-cyan-500/20 corner-bracket">
+                <div class="font-tech font-extrabold text-5xl text-cyan-400 mb-2" id="metric-highest">6.5</div>
+                <span class="font-tech font-bold text-xl text-white uppercase tracking-wider">Highest Score</span>
+                <p class="text-slate-400 text-xs mt-1">Preliminary Assessment / 10</p>
+            </div>
+
+            <div class="spotlight-card glass-panel rounded-2xl p-6 border-purple-500/20 corner-bracket">
+                <div class="font-tech font-extrabold text-5xl text-purple-400 mb-2" id="metric-average">5.4</div>
+                <span class="font-tech font-bold text-xl text-white uppercase tracking-wider">Average Score</span>
+                <p class="text-slate-400 text-xs mt-1">Across Registered Skills</p>
+            </div>
+
+            <div class="spotlight-card glass-panel rounded-2xl p-6 border-amber-500/20 corner-bracket">
+                <div class="font-tech font-extrabold text-5xl text-amber-400 mb-2" id="metric-development">54%</div>
+                <span class="font-tech font-bold text-xl text-white uppercase tracking-wider">Development Index</span>
+                <p class="text-slate-400 text-xs mt-1">Average Score / 10</p>
+            </div>
+        </div>
+
+        <p class="text-center text-[10px] text-slate-500 font-code mt-8">
+            All metrics are calculated from the displayed self-assessment database. They are not independently verified performance results.
+        </p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-cyan-500/10 bg-[#010204] py-12 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <a href="#hero" class="inline-block mb-6">
+            <span class="font-tech font-extrabold text-3xl tracking-[.25em] text-white">
+                ORIX<span class="text-cyan-400 text-glow-cyan">TRON</span>
+            </span>
+        </a>
+
+        <p class="font-code text-xs text-slate-500 uppercase tracking-widest max-w-xl mx-auto leading-relaxed mb-4">
+            INDEPENDENT INTELLIGENCE & ANALYTICS INITIATIVE.
+            MARKET RESEARCH. FINANCIAL ANALYSIS. ARTIFICIAL INTELLIGENCE.
+        </p>
+
+        <p class="font-body text-xs text-slate-600">
+            &copy; 2024-<span id="year"></span> ORIXTRON. All rights reserved.
+        </p>
+    </div>
+</footer>
+
+<!-- CONTACT MODAL -->
+<div id="contact-modal" class="fixed inset-0 z-[10000] hidden items-center justify-center p-4 modal-blur bg-black/80">
+    <div class="glass-panel rounded-2xl p-6 max-w-md w-full border-cyan-500/40 relative shadow-[0_0_60px_rgba(0,243,255,.2)]">
+        <button id="close-contact-btn" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg" aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="flex items-center gap-3 mb-6">
+            <div class="w-8 h-8 rounded bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
+                <i class="fa-solid fa-envelope"></i>
+            </div>
+            <h3 class="font-tech font-bold text-2xl text-white uppercase tracking-wider">Contact Channel</h3>
+        </div>
+
+        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            Untuk pertanyaan, kolaborasi, atau diskusi terkait riset pasar, analisis data, dan teknologi.
+        </p>
+
+        <div class="p-4 rounded-xl bg-cyan-950/40 border border-cyan-500/30 space-y-3 font-code text-xs">
+            <div class="flex justify-between">
+                <span class="text-slate-400">STATUS:</span>
+                <span class="text-green-400 font-bold">CONTACT AVAILABLE</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-slate-400">CHANNEL:</span>
+                <span class="text-cyan-400 font-bold">EMAIL / SOCIAL</span>
+            </div>
+        </div>
+
+        <a href="mailto:contact@orixtron.my.id" class="block text-center w-full py-3 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-black font-tech font-bold text-sm tracking-widest uppercase mt-5">
+            <i class="fa-solid fa-paper-plane mr-2"></i> Compose Email
+        </a>
+        <p class="text-[10px] text-slate-500 mt-3 text-center">
+            Ganti alamat email di kode sesuai alamat kontak resmi.
+        </p>
+    </div>
+</div>
+
+<!-- SKILL DETAIL MODAL -->
+<div id="skill-modal" class="fixed inset-0 z-[10000] hidden items-center justify-center p-4 modal-blur bg-black/80">
+    <div class="glass-panel rounded-2xl p-6 max-w-lg w-full border-purple-500/40 relative shadow-[0_0_60px_rgba(188,19,254,.2)]">
+        <button id="close-skill-btn" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg" aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="flex items-center gap-3 mb-4">
+            <span class="w-8 h-8 rounded bg-purple-500/20 text-purple-400 flex items-center justify-center" id="sm-icon">
+                <i class="fa-solid fa-microchip"></i>
+            </span>
+            <h3 class="font-tech font-bold text-2xl text-white uppercase tracking-wider pr-6" id="sm-title">
+                Skill Name
+            </h3>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-4">
+            <span class="px-3 py-1 rounded bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-code text-[10px] uppercase" id="sm-level">Developing</span>
+            <span class="px-3 py-1 rounded bg-purple-500/10 border border-purple-500/30 text-purple-400 font-code text-[10px] uppercase" id="sm-cat">Strategic</span>
+        </div>
+
+        <div class="math-box text-cyan-300 font-bold text-sm mb-4 flex items-center justify-between">
+            <span>SELF-ASSESSMENT:</span>
+            <span class="text-2xl text-white font-tech" id="sm-score">5.0 / 10</span>
+        </div>
+
+        <div class="w-full h-2 bg-black/60 rounded-full overflow-hidden mb-5">
+            <div id="sm-bar" class="h-full bg-gradient-to-r from-cyan-600 to-cyan-300 rounded-full" style="width:0%;transition:width 1s"></div>
+        </div>
+
+        <p class="text-slate-300 text-sm leading-relaxed bg-black/40 p-4 rounded-lg border border-white/5" id="sm-desc"></p>
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+"use strict";
+
+/* =====================================================
+   1. DATABASE
+===================================================== */
+
+const skillsDatabase = [
+    // STRATEGIC INTELLIGENCE
+    {id:1,name:"Market Intelligence",score:6.5,cat:"strat",icon:"fa-chart-line",desc:"Menganalisis kondisi pasar, tren industri, sentimen, dan peluang berdasarkan informasi yang tersedia."},
+    {id:2,name:"Industry Research",score:5.8,cat:"strat",icon:"fa-industry",desc:"Mempelajari struktur industri, kompetitor, perkembangan sektor, dan faktor yang memengaruhi pertumbuhan."},
+    {id:3,name:"Business Intelligence",score:5.5,cat:"strat",icon:"fa-chart-pie",desc:"Mengolah informasi bisnis menjadi bahan pertimbangan dan pemahaman strategis."},
+    {id:4,name:"Corporate Intelligence",score:4.5,cat:"strat",icon:"fa-building",desc:"Mempelajari profil perusahaan, struktur organisasi, aktivitas korporasi, dan keterbukaan informasi."},
+    {id:5,name:"Competitive Intelligence",score:5.0,cat:"strat",icon:"fa-chess",desc:"Menganalisis posisi kompetitif, strategi perusahaan, dan dinamika persaingan."},
+    {id:6,name:"Opportunity Mapping",score:6.0,cat:"strat",icon:"fa-bullseye",desc:"Mengidentifikasi peluang berdasarkan data, perubahan tren, dan kondisi pasar."},
+    {id:7,name:"Business Model Analysis",score:5.0,cat:"strat",icon:"fa-diagram-project",desc:"Mempelajari model pendapatan, struktur biaya, dan keberlanjutan suatu bisnis."},
+    {id:8,name:"Supply Chain Intelligence",score:3.8,cat:"strat",icon:"fa-truck-fast",desc:"Memahami rantai pasok, distribusi, pemasok, dan faktor operasional."},
+    {id:9,name:"Consumer Intelligence",score:4.5,cat:"strat",icon:"fa-users",desc:"Mempelajari perilaku konsumen, permintaan, dan dinamika pasar."},
+    {id:10,name:"Macroeconomic Analysis",score:5.2,cat:"strat",icon:"fa-earth-asia",desc:"Mengamati inflasi, suku bunga, kebijakan moneter, dan indikator ekonomi."},
+
+    // FINANCIAL & TECHNICAL
+    {id:11,name:"Technical Analysis",score:6.5,cat:"tact",icon:"fa-chart-area",desc:"Menganalisis grafik harga, tren, indikator teknikal, volume, dan level penting."},
+    {id:12,name:"Fundamental Analysis",score:5.8,cat:"tact",icon:"fa-file-invoice-dollar",desc:"Mempelajari kinerja keuangan, prospek bisnis, kualitas perusahaan, dan valuasi dasar."},
+    {id:13,name:"Order Book Analysis",score:6.5,cat:"tact",icon:"fa-layer-group",desc:"Mengamati bid, ask, likuiditas, antrean transaksi, dan perubahan struktur order book."},
+    {id:14,name:"Risk Management",score:6.0,cat:"tact",icon:"fa-shield-halved",desc:"Mengelola eksposur, risiko kerugian, ukuran posisi, dan alokasi modal."},
+    {id:15,name:"Portfolio Management",score:5.5,cat:"tact",icon:"fa-briefcase",desc:"Mempelajari diversifikasi, alokasi aset, konsentrasi portofolio, dan evaluasi kinerja."},
+    {id:16,name:"Financial Statement Analysis",score:4.8,cat:"tact",icon:"fa-file-lines",desc:"Membaca laporan laba rugi, neraca, arus kas, dan indikator keuangan."},
+    {id:17,name:"Equity Valuation",score:4.5,cat:"tact",icon:"fa-scale-balanced",desc:"Mempelajari valuasi saham menggunakan rasio dan pendekatan penilaian perusahaan."},
+    {id:18,name:"Quantitative Analysis",score:4.5,cat:"tact",icon:"fa-calculator",desc:"Menggunakan data numerik, statistik dasar, dan pendekatan kuantitatif untuk analisis."},
+    {id:19,name:"Trading Psychology",score:5.8,cat:"tact",icon:"fa-brain",desc:"Memahami disiplin, bias kognitif, emosi, dan proses pengambilan keputusan."},
+    {id:20,name:"Market Structure Analysis",score:5.8,cat:"tact",icon:"fa-water",desc:"Mempelajari struktur tren, likuiditas, dan perilaku pelaku pasar."},
+
+    // TECHNOLOGY & AI
+    {id:21,name:"AI Integration",score:5.8,cat:"tact",icon:"fa-robot",desc:"Mengintegrasikan model AI ke dalam aplikasi dan alur kerja digital."},
+    {id:22,name:"Prompt Engineering",score:6.2,cat:"tact",icon:"fa-terminal",desc:"Menyusun instruksi dan konteks untuk menghasilkan keluaran AI yang lebih terarah."},
+    {id:23,name:"AI Product Development",score:5.5,cat:"tact",icon:"fa-microchip",desc:"Merancang fitur, fungsi, dan pengalaman produk berbasis kecerdasan buatan."},
+    {id:24,name:"Data Analysis",score:5.5,cat:"tact",icon:"fa-database",desc:"Mengolah, membandingkan, dan menginterpretasikan kumpulan data."},
+    {id:25,name:"Python Programming",score:3.8,cat:"tact",icon:"fa-code",desc:"Kemampuan dasar pemrograman dan otomasi menggunakan Python."},
+    {id:26,name:"Web Development",score:6.0,cat:"tact",icon:"fa-globe",desc:"Membangun antarmuka dan struktur aplikasi berbasis web."},
+    {id:27,name:"API Integration",score:5.2,cat:"tact",icon:"fa-plug",desc:"Menghubungkan aplikasi dengan layanan dan sumber data eksternal."},
+    {id:28,name:"Database Management",score:4.2,cat:"tact",icon:"fa-server",desc:"Memahami penyimpanan, pengelolaan, dan struktur basis data."},
+
+    // OPERATIONAL & RESEARCH
+    {id:29,name:"Information Verification",score:5.8,cat:"adv",icon:"fa-circle-check",desc:"Memeriksa sumber, konsistensi, konteks, dan keandalan informasi."},
+    {id:30,name:"OSINT Research",score:5.0,cat:"adv",icon:"fa-magnifying-glass",desc:"Mengumpulkan dan mengevaluasi informasi dari sumber terbuka secara sistematis."},
+    {id:31,name:"Strategic Reporting",score:5.5,cat:"adv",icon:"fa-file-lines",desc:"Menyusun temuan riset menjadi laporan yang terstruktur dan mudah dipahami."},
+    {id:32,name:"Decision Analysis",score:6.0,cat:"adv",icon:"fa-route",desc:"Membandingkan alternatif keputusan berdasarkan data, asumsi, dan risiko."},
+    {id:33,name:"Risk Assessment",score:5.5,cat:"adv",icon:"fa-triangle-exclamation",desc:"Mengidentifikasi potensi risiko, kemungkinan kejadian, dan dampaknya."},
+    {id:34,name:"Research Methodology",score:5.5,cat:"adv",icon:"fa-book-open",desc:"Menerapkan metode pengumpulan data, penyusunan hipotesis, dan evaluasi temuan."}
+];
+
+
+/* =====================================================
+   2. CONFIGURATION & HELPERS
+===================================================== */
+
+const categoryNames = {
+    strat: "Strategic Intelligence",
+    tact: "Financial & Technical",
+    adv: "Operational & Research"
+};
+
+function getLevel(score) {
+    if (score >= 8.5) return "Advanced";
+    if (score >= 7) return "Proficient";
+    if (score >= 5) return "Developing";
+    return "Beginner";
+}
+
+function getColor(score) {
+    if (score >= 8.5) return "emerald";
+    if (score >= 7) return "cyan";
+    if (score >= 5) return "blue";
+    return "slate";
+}
+
+function percentage(score) {
+    return Math.round(score * 10);
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function getStatistics() {
+    const total = skillsDatabase.length;
+    const sum = skillsDatabase.reduce((acc, skill) => acc + skill.score, 0);
+    const average = sum / total;
+    const highest = Math.max(...skillsDatabase.map(skill => skill.score));
+
+    return {
+        total,
+        average,
+        highest,
+        developmentIndex: Math.round(average * 10),
+        strategic: skillsDatabase.filter(s => s.cat === "strat").length,
+        tactical: skillsDatabase.filter(s => s.cat === "tact").length,
+        operational: skillsDatabase.filter(s => s.cat === "adv").length
+    };
+}
+
+const stats = getStatistics();
+
+
+/* =====================================================
+   3. SKILL MATRIX RENDERING
+===================================================== */
+
+let activeFilter = "all";
+let searchQuery = "";
+
+function renderSkills() {
+    const grid = document.getElementById("skillsGrid");
+    const resultCount = document.getElementById("results-count");
+
+    if (!grid) return;
+
+    const filtered = skillsDatabase.filter(skill => {
+        const categoryMatch = activeFilter === "all" || skill.cat === activeFilter;
+        const searchMatch =
+            skill.name.toLowerCase().includes(searchQuery) ||
+            skill.desc.toLowerCase().includes(searchQuery);
+
+        return categoryMatch && searchMatch;
+    });
+
+    resultCount.textContent = `${filtered.length} COMPETENCIES FOUND`;
+
+    if (!filtered.length) {
+        grid.innerHTML = `
+            <div class="col-span-full text-center py-16 text-slate-500">
+                <i class="fa-solid fa-magnifying-glass text-3xl mb-4"></i>
+                <p class="font-code text-sm">NO MATCHING COMPETENCIES FOUND</p>
+            </div>
+        `;
+        return;
+    }
+
+    grid.innerHTML = filtered.map(skill => {
+        const score = skill.score;
+        const pct = percentage(score);
+        const level = getLevel(score);
+        const color = getColor(score);
+
+        const colorMap = {
+            emerald: {
+                text: "text-emerald-400",
+                border: "border-emerald-500/30",
+                icon: "bg-emerald-500/10",
+                bar: "from-emerald-600 to-emerald-400"
+            },
+            cyan: {
+                text: "text-cyan-400",
+                border: "border-cyan-500/30",
+                icon: "bg-cyan-500/10",
+                bar: "from-cyan-600 to-cyan-400"
+            },
+            blue: {
+                text: "text-blue-400",
+                border: "border-blue-500/30",
+                icon: "bg-blue-500/10",
+                bar: "from-blue-600 to-blue-400"
+            },
+            slate: {
+                text: "text-slate-400",
+                border: "border-slate-500/30",
+                icon: "bg-slate-500/10",
+                bar: "from-slate-600 to-slate-400"
+            }
+        };
+
+        const style = colorMap[color];
+
+        return `
+            <article class="skill-card spotlight-card glass-panel rounded-2xl p-6 ${style.border} corner-bracket"
+                data-skill-id="${skill.id}"
+                tabindex="0"
+                role="button"
+                aria-label="View ${escapeHTML(skill.name)} details">
+
+                <div class="flex items-center justify-between mb-4 relative z-10">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 shrink-0 rounded-lg ${style.icon} border ${style.border} flex items-center justify-center ${style.text}">
+                            <i class="fa-solid ${skill.icon}"></i>
+                        </div>
+
+                        <div class="min-w-0">
+                            <h3 class="font-tech font-bold text-lg text-white uppercase tracking-wider leading-tight">
+                                ${escapeHTML(skill.name)}
+                            </h3>
+                            <p class="font-code text-[9px] text-slate-500 uppercase mt-1">
+                                ${categoryNames[skill.cat]}
+                            </p>
+                        </div>
+                    </div>
+
+                    <span class="font-code text-[9px] px-2 py-1 rounded bg-white/5 ${style.text} border ${style.border} uppercase shrink-0">
+                        ${level}
+                    </span>
+                </div>
+
+                <p class="font-body text-slate-400 text-xs leading-relaxed mb-5 relative z-10">
+                    ${escapeHTML(skill.desc)}
+                </p>
+
+                <div class="flex items-baseline justify-between mb-2 relative z-10">
+                    <span class="font-code text-[10px] text-slate-500 uppercase tracking-widest">
+                        Self-assessment
+                    </span>
+                    <span class="font-tech font-extrabold text-2xl ${style.text}">
+                        ${score.toFixed(1)}<span class="text-sm text-slate-500">/10</span>
+                    </span>
+                </div>
+
+                <div class="w-full h-2 bg-black/60 rounded-full overflow-hidden border border-white/5 relative z-10">
+                    <div class="skill-progress-fill bg-gradient-to-r ${style.bar}" data-width="${pct}%"></div>
+                </div>
+
+                <div class="mt-3 flex justify-between font-code text-[10px] text-slate-500 relative z-10">
+                    <span>${skill.cat.toUpperCase()}</span>
+                    <span>${pct}%</span>
+                </div>
+            </article>
+        `;
+    }).join("");
+
+    requestAnimationFrame(() => {
+        grid.querySelectorAll(".skill-progress-fill").forEach(bar => {
+            bar.style.width = bar.dataset.width;
+        });
+    });
+}
+
+
+/* =====================================================
+   4. SKILL FILTERS & SEARCH
+===================================================== */
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        renderSkills();
+    });
+});
+
+document.getElementById("searchInput").addEventListener("input", event => {
+    searchQuery = event.target.value.trim().toLowerCase();
+    renderSkills();
+});
+
+
+/* =====================================================
+   5. SKILL DETAIL MODAL
+===================================================== */
+
+const skillModal = document.getElementById("skill-modal");
+
+function openSkillModal(skill) {
+    if (!skill) return;
+
+    document.getElementById("sm-title").textContent = skill.name;
+    document.getElementById("sm-level").textContent = getLevel(skill.score);
+    document.getElementById("sm-cat").textContent = categoryNames[skill.cat];
+    document.getElementById("sm-score").textContent = `${skill.score.toFixed(1)} / 10`;
+    document.getElementById("sm-desc").textContent = skill.desc;
+    document.getElementById("sm-icon").innerHTML = `<i class="fa-solid ${skill.icon}"></i>`;
+
+    const bar = document.getElementById("sm-bar");
+    bar.style.width = "0%";
+
+    skillModal.classList.remove("hidden");
+    skillModal.classList.add("flex");
+
+    document.body.style.overflow = "hidden";
+
+    requestAnimationFrame(() => {
+        bar.style.width = `${percentage(skill.score)}%`;
+    });
+}
+
+function closeSkillModal() {
+    skillModal.classList.add("hidden");
+    skillModal.classList.remove("flex");
+    document.body.style.overflow = "";
+}
+
+document.getElementById("skillsGrid").addEventListener("click", event => {
+    const card = event.target.closest("[data-skill-id]");
+    if (!card) return;
+
+    const skill = skillsDatabase.find(s => s.id === Number(card.dataset.skillId));
+    openSkillModal(skill);
+});
+
+document.getElementById("skillsGrid").addEventListener("keydown", event => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+
+    const card = event.target.closest("[data-skill-id]");
+    if (!card) return;
+
+    event.preventDefault();
+
+    const skill = skillsDatabase.find(s => s.id === Number(card.dataset.skillId));
+    openSkillModal(skill);
+});
+
+document.getElementById("close-skill-btn").addEventListener("click", closeSkillModal);
+
+
+/* =====================================================
+   6. CORE SKILLS
+===================================================== */
+
+function renderCoreSkills() {
+    const container = document.getElementById("core-skills-container");
+
+    const coreNames = [
+        "Market Intelligence",
+        "Technical Analysis",
+        "Order Book Analysis",
+        "AI Integration",
+        "Risk Management",
+        "Fundamental Analysis"
+    ];
+
+    const coreSkills = coreNames
+        .map(name => skillsDatabase.find(s => s.name === name))
+        .filter(Boolean);
+
+    container.innerHTML = coreSkills.map(skill => {
+        const pct = percentage(skill.score);
+        const color = getColor(skill.score);
+
+        const barColors = {
+            emerald: "from-emerald-600 to-emerald-400",
+            cyan: "from-cyan-600 to-cyan-400",
+            blue: "from-blue-600 to-blue-400",
+            slate: "from-slate-600 to-slate-400"
+        };
+
+        return `
+            <div>
+                <div class="flex justify-between items-center mb-2">
+                    <span class="font-code text-xs text-slate-300 uppercase tracking-wider">
+                        ${escapeHTML(skill.name)}
+                    </span>
+                    <span class="font-tech font-bold text-sm text-cyan-400">
+                        ${pct}%
+                    </span>
+                </div>
+
+                <div class="w-full h-2 bg-black/60 rounded-full overflow-hidden border border-white/5">
+                    <div class="skill-progress-fill bg-gradient-to-r ${barColors[color]}" data-width="${pct}%"></div>
+                </div>
+            </div>
+        `;
+    }).join("");
+
+    requestAnimationFrame(() => {
+        container.querySelectorAll(".skill-progress-fill").forEach(bar => {
+            bar.style.width = bar.dataset.width;
+        });
+    });
+}
+
+
+/* =====================================================
+   7. METRICS
+===================================================== */
+
+function renderMetrics() {
+    document.getElementById("metric-total").textContent = stats.total;
+    document.getElementById("metric-highest").textContent = stats.highest.toFixed(1);
+    document.getElementById("metric-average").textContent = stats.average.toFixed(1);
+    document.getElementById("metric-development").textContent = `${stats.developmentIndex}%`;
+
+    document.getElementById("development-status").textContent =
+        stats.average >= 8.5 ? "ADVANCED DEVELOPMENT" :
+        stats.average >= 7 ? "ESTABLISHED DEVELOPMENT" :
+        stats.average >= 5 ? "DEVELOPING" : "EARLY DEVELOPMENT";
+}
+
+
+/* =====================================================
+   8. TICKER
+===================================================== */
+
+function updateTicker() {
+    const ticker = document.getElementById("ticker-wrap");
+
+    const items = [...skillsDatabase]
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 12)
+        .map(skill => {
+            const level = getLevel(skill.score);
+
+            return `
+                <div class="flex items-center space-x-2 px-6 border-r border-slate-800 shrink-0">
+                    <span class="text-slate-300 font-bold">${escapeHTML(skill.name)}:</span>
+                    <span class="text-white font-bold">${skill.score.toFixed(1)}/10</span>
+                    <span class="text-cyan-400">${level.toUpperCase()}</span>
+                </div>
+            `;
+        }).join("");
+
+    ticker.innerHTML = items + items;
+}
+
+
+/* =====================================================
+   9. TYPEWRITER
+===================================================== */
+
+const typewriterElement = document.getElementById("typewriter");
+
+const phrases = [
+    "INDEPENDENT INTELLIGENCE & ANALYTICS",
+    "FINANCIAL MARKET RESEARCH",
+    "BUSINESS INTELLIGENCE",
+    "ARTIFICIAL INTELLIGENCE & TECHNOLOGY",
+    "DATA-DRIVEN DECISION SUPPORT"
+];
+
+let phraseIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeLoop() {
+    const phrase = phrases[phraseIndex];
+
+    typewriterElement.textContent = deleting
+        ? phrase.substring(0, charIndex - 1)
+        : phrase.substring(0, charIndex + 1);
+
+    charIndex += deleting ? -1 : 1;
+
+    let speed = deleting ? 28 : 55;
+
+    if (!deleting && charIndex === phrase.length) {
+        deleting = true;
+        speed = 1800;
+    } else if (deleting && charIndex === 0) {
+        deleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        speed = 400;
+    }
+
+    setTimeout(typeLoop, speed);
+}
+
+typeLoop();
+
+
+/* =====================================================
+   10. MOBILE NAVIGATION
+===================================================== */
+
+const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+const mobileMenu = document.getElementById("mobile-menu");
+
+mobileMenuBtn.addEventListener("click", () => {
+    mobileMenu.classList.toggle("hidden");
+
+    const icon = mobileMenuBtn.querySelector("i");
+
+    icon.classList.toggle("fa-bars-staggered");
+    icon.classList.toggle("fa-xmark");
+});
+
+document.querySelectorAll(".mobile-link").forEach(link => {
+    link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+        mobileMenuBtn.querySelector("i").className = "fa-solid fa-bars-staggered text-2xl";
+    });
+});
+
+
+/* =====================================================
+   11. CONTACT MODAL
+===================================================== */
+
+const contactModal = document.getElementById("contact-modal");
+
+function openContactModal() {
+    contactModal.classList.remove("hidden");
+    contactModal.classList.add("flex");
+    document.body.style.overflow = "hidden";
+}
+
+function closeContactModal() {
+    contactModal.classList.add("hidden");
+    contactModal.classList.remove("flex");
+    document.body.style.overflow = "";
+}
+
+document.getElementById("close-contact-btn").addEventListener("click", closeContactModal);
+
+
+/* =====================================================
+   12. MODAL KEYBOARD & OVERLAY
+===================================================== */
+
+document.querySelectorAll(".modal-blur").forEach(modal => {
+    modal.addEventListener("click", event => {
+        if (event.target !== modal) return;
+
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        document.body.style.overflow = "";
+    });
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+
+    closeContactModal();
+    closeSkillModal();
+});
+
+
+/* =====================================================
+   13. SPOTLIGHT EFFECT
+===================================================== */
+
+document.addEventListener("mousemove", event => {
+    document.querySelectorAll(".spotlight-card").forEach(card => {
+        const rect = card.getBoundingClientRect();
+
+        card.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
+        card.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
+    });
+});
+
+
+/* =====================================================
+   14. TERMINAL DEMONSTRATION
+===================================================== */
+
+const runSimBtn = document.getElementById("run-sim-btn");
+const simOutput = document.getElementById("sim-output");
+
+const simulationSteps = [
+    "[INIT] Demonstration workflow started.",
+    "[COLLECT] Loading illustrative sample information.",
+    "[VERIFY] Comparing sample source records.",
+    "[ANALYZE] Reviewing sample business indicators.",
+    "[ASSESS] Preparing a preliminary risk overview.",
+    "[REPORT] Sample research workflow completed.",
+    "[NOTICE] This is a front-end demonstration, not a live investigation."
+];
+
+let simulationRunning = false;
+
+runSimBtn.addEventListener("click", async () => {
+    if (simulationRunning) return;
+
+    simulationRunning = true;
+    runSimBtn.disabled = true;
+    runSimBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> RUNNING';
+
+    simOutput.innerHTML = "";
+
+    for (const [index, message] of simulationSteps.entries()) {
+        await new Promise(resolve => setTimeout(resolve, 550));
+
+        const line = document.createElement("p");
+        line.className = "text-green-400 terminal-line";
+        line.textContent = `> ${message}`;
+
+        simOutput.appendChild(line);
+    }
+
+    simulationRunning = false;
+    runSimBtn.disabled = false;
+    runSimBtn.innerHTML = '<i class="fa-solid fa-rotate-right mr-1"></i> RUN AGAIN';
+});
+
+
+/* =====================================================
+   15. THREE.JS HERO
+===================================================== */
+
+function initializeThreeJS() {
+    const container = document.getElementById("hero-canvas-container");
+
+    if (!container || typeof THREE === "undefined") return;
+
+    try {
+        const scene = new THREE.Scene();
+
+        const camera = new THREE.PerspectiveCamera(
+            60,
+            container.clientWidth / Math.max(container.clientHeight, 1),
+            0.1,
+            1000
+        );
+
+        camera.position.z = 8;
+
+        const renderer = new THREE.WebGLRenderer({
+            alpha: true,
+            antialias: true
+        });
+
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        container.appendChild(renderer.domElement);
+
+        const coreGroup = new THREE.Group();
+        scene.add(coreGroup);
+
+        const coreGeometry = new THREE.IcosahedronGeometry(2, 2);
+
+        const coreMaterial = new THREE.MeshBasicMaterial({
+            color: 0x00f3ff,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.28
+        });
+
+        const coreMesh = new THREE.Mesh(coreGeometry, coreMaterial);
+        coreGroup.add(coreMesh);
+
+        const nucleusGeometry = new THREE.IcosahedronGeometry(1, 1);
+
+        const nucleusMaterial = new THREE.MeshBasicMaterial({
+            color: 0xbc13fe,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.6
+        });
+
+        const nucleus = new THREE.Mesh(nucleusGeometry, nucleusMaterial);
+        coreGroup.add(nucleus);
+
+        const ring1 = new THREE.Mesh(
+            new THREE.TorusGeometry(3.1, 0.018, 16, 100),
+            new THREE.MeshBasicMaterial({
+                color: 0x00f3ff,
+                transparent: true,
+                opacity: 0.65
+            })
+        );
+
+        ring1.rotation.x = Math.PI / 3;
+        coreGroup.add(ring1);
+
+        const ring2 = new THREE.Mesh(
+            new THREE.TorusGeometry(3.8, 0.018, 16, 100),
+            new THREE.MeshBasicMaterial({
+                color: 0xbc13fe,
+                transparent: true,
+                opacity: 0.5
+            })
+        );
+
+        ring2.rotation.y = Math.PI / 4;
+        coreGroup.add(ring2);
+
+        const particleCount = 1000;
+        const particleGeometry = new THREE.BufferGeometry();
+
+        const positions = new Float32Array(particleCount * 3);
+        const colors = new Float32Array(particleCount * 3);
+
+        for (let i = 0; i < particleCount; i++) {
+            const radius = 3 + Math.random() * 3.5;
+            const theta = Math.random() * Math.PI * 2;
+            const phi = Math.acos(Math.random() * 2 - 1);
+
+            positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+            positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+            positions[i * 3 + 2] = radius * Math.cos(phi);
+
+            if (Math.random() > .5) {
+                colors[i * 3] = 0;
+                colors[i * 3 + 1] = .95;
+                colors[i * 3 + 2] = 1;
+            } else {
+                colors[i * 3] = .73;
+                colors[i * 3 + 1] = .07;
+                colors[i * 3 + 2] = .99;
+            }
+        }
+
+        particleGeometry.setAttribute(
+            "position",
+            new THREE.BufferAttribute(positions, 3)
+        );
+
+        particleGeometry.setAttribute(
+            "color",
+            new THREE.BufferAttribute(colors, 3)
+        );
+
+        const particles = new THREE.Points(
+            particleGeometry,
+            new THREE.PointsMaterial({
+                size: .035,
+                vertexColors: true,
+                transparent: true,
+                opacity: .75
+            })
+        );
+
+        coreGroup.add(particles);
+
+        let mouseX = 0;
+        let mouseY = 0;
+        let targetX = 0;
+        let targetY = 0;
+
+        window.addEventListener("mousemove", event => {
+            mouseX = (event.clientX - window.innerWidth / 2) * .0005;
+            mouseY = (event.clientY - window.innerHeight / 2) * .0005;
+        }, { passive: true });
+
+        const clock = new THREE.Clock();
+        let animationFrame;
+
+        function animate() {
+            animationFrame = requestAnimationFrame(animate);
+
+            const elapsed = clock.getElapsedTime();
+
+            coreMesh.rotation.y = elapsed * .13;
+            coreMesh.rotation.x = elapsed * .07;
+
+            nucleus.rotation.y = -elapsed * .2;
+            nucleus.rotation.x = elapsed * .1;
+
+            ring1.rotation.z = elapsed * .17;
+            ring2.rotation.z = -elapsed * .13;
+
+            particles.rotation.y = elapsed * .04;
+
+            const scale = 1 + Math.sin(elapsed * 1.5) * .035;
+            coreMesh.scale.setScalar(scale);
+
+            targetX += (mouseX - targetX) * .04;
+            targetY += (mouseY - targetY) * .04;
+
+            coreGroup.rotation.y = targetX;
+            coreGroup.rotation.x = targetY;
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        const resizeObserver = new ResizeObserver(() => {
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+
+            if (!width || !height) return;
+
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+            renderer.setSize(width, height);
+        });
+
+        resizeObserver.observe(container);
+
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) {
+                cancelAnimationFrame(animationFrame);
+            } else {
+                clock.start();
+                animate();
+            }
+        });
+
+    } catch (error) {
+        console.warn("Three.js initialization failed:", error);
+    }
+}
+
+
+/* =====================================================
+   16. NAVBAR SCROLL
+===================================================== */
+
+window.addEventListener("scroll", () => {
+    const navbar = document.getElementById("navbar");
+
+    if (window.scrollY > 40) {
+        navbar.classList.add("py-1");
+        navbar.classList.remove("py-3");
+    } else {
+        navbar.classList.add("py-3");
+        navbar.classList.remove("py-1");
+    }
+}, { passive: true });
+
+
+/* =====================================================
+   17. DATABASE VALIDATION
+===================================================== */
+
+function validateDatabase() {
+    const ids = new Set();
+    const names = new Set();
+
+    for (const skill of skillsDatabase) {
+        if (ids.has(skill.id)) {
+            console.error("Duplicate skill ID:", skill.id);
+            return false;
+        }
+
+        if (names.has(skill.name)) {
+            console.error("Duplicate skill name:", skill.name);
+            return false;
+        }
+
+        if (skill.score < 0 || skill.score > 10) {
+            console.error("Invalid skill score:", skill.name);
+            return false;
+        }
+
+        if (!categoryNames[skill.cat]) {
+            console.error("Invalid category:", skill.name);
+            return false;
+        }
+
+        ids.add(skill.id);
+        names.add(skill.name);
+    }
+
+    return true;
+}
+
+
+/* =====================================================
+   18. GLOBAL API
+===================================================== */
+
+window.ORIXTRON = {
+    version: "3.0",
+    skills: skillsDatabase,
+    statistics: stats,
+    getLevel,
+    getColor,
+    percentage,
+    getStatistics,
+    renderSkills,
+    openContactModal,
+    openSkillModal
+};
+
+
+/* =====================================================
+   19. INITIALIZATION
+===================================================== */
+
+function initializeOrixtron() {
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+    if (!validateDatabase()) {
+        console.error("[ORIXTRON] Database validation failed.");
+        return;
+    }
+
+    renderSkills();
+    renderCoreSkills();
+    renderMetrics();
+    updateTicker();
+    initializeThreeJS();
+
+    console.info("----------------------------------");
+    console.info("ORIXTRON INTELLIGENCE & ANALYTICS");
+    console.info("Version: 3.0");
+    console.info("Registered competencies:", stats.total);
+    console.info("Average self-assessment:", stats.average.toFixed(2));
+    console.info("Database validation: PASSED");
+    console.info("----------------------------------");
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeOrixtron);
+} else {
+    initializeOrixtron();
+}
+</script>
+
+</body>
+</html>
