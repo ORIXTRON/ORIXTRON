@@ -1,0 +1,2596 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORIXTRON — Layar di Balik Layar | Kitab Filsafat &amp; Realitas</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel, Playfair Display, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & THEME SYSTEM (IVORY PAPER, SEPIA ARCHIVE, NIGHT INTEL)
+       ========================================================================== */
+    :root {
+      --desk-bg: radial-gradient(circle at 50% 25%, #1d283a 0%, #0b101b 75%, #060911 100%);
+      --paper-left: linear-gradient(90deg, #f3ece0 0%, #faf6ee 12%, #fcf9f2 94%, #ebe2d3 100%);
+      --paper-right: linear-gradient(270deg, #f3ece0 0%, #faf6ee 12%, #fcf9f2 94%, #e8decb 100%);
+      --paper-card: rgba(255, 252, 245, 0.85);
+      --paper-card-hover: #ffffff;
+      --ink-primary: #1a1816;
+      --ink-secondary: #4a453e;
+      --ink-muted: #787166;
+      --border-subtle: rgba(166, 138, 86, 0.28);
+      --border-strong: rgba(166, 138, 86, 0.55);
+      --accent-gold: #b48628;
+      --accent-gold-soft: rgba(180, 134, 40, 0.12);
+      --accent-navy: #14243b;
+      --spine-shadow: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(20,15,10,0.06) 45%, rgba(20,15,10,0.22) 50%, rgba(20,15,10,0.06) 55%, rgba(0,0,0,0) 100%);
+      --page-edge-color: #dfd5c3;
+      --chart-grid: rgba(120, 113, 102, 0.16);
+      --chart-text: #4a453e;
+    }
+
+    body.theme-sepia {
+      --desk-bg: radial-gradient(circle at 50% 25%, #2b2118 0%, #17110c 75%, #0d0906 100%);
+      --paper-left: linear-gradient(90deg, #e2d2b5 0%, #efe3cc 12%, #f3e8d3 94%, #d8c5a3 100%);
+      --paper-right: linear-gradient(270deg, #e2d2b5 0%, #efe3cc 12%, #f3e8d3 94%, #d4c09c 100%);
+      --paper-card: rgba(246, 236, 217, 0.85);
+      --paper-card-hover: #fbf3e4;
+      --ink-primary: #291d12;
+      --ink-secondary: #54412e;
+      --ink-muted: #7d664f;
+      --border-subtle: rgba(138, 98, 48, 0.3);
+      --border-strong: rgba(138, 98, 48, 0.58);
+      --accent-gold: #96631c;
+      --accent-gold-soft: rgba(150, 99, 28, 0.14);
+      --accent-navy: #3b2614;
+      --spine-shadow: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(35,20,5,0.08) 45%, rgba(35,20,5,0.28) 50%, rgba(35,20,5,0.08) 55%, rgba(0,0,0,0) 100%);
+      --page-edge-color: #cbb692;
+      --chart-grid: rgba(125, 102, 79, 0.2);
+      --chart-text: #54412e;
+    }
+
+    body.theme-night {
+      --desk-bg: radial-gradient(circle at 50% 25%, #131c31 0%, #070b14 75%, #04060b 100%);
+      --paper-left: linear-gradient(90deg, #0e1525 0%, #131c30 12%, #162036 94%, #0b111e 100%);
+      --paper-right: linear-gradient(270deg, #0e1525 0%, #131c30 12%, #162036 94%, #0a0f1c 100%);
+      --paper-card: rgba(24, 35, 58, 0.85);
+      --paper-card-hover: #1e2c49;
+      --ink-primary: #f1f5f9;
+      --ink-secondary: #cbd5e1;
+      --ink-muted: #8494ad;
+      --border-subtle: rgba(212, 175, 55, 0.22);
+      --border-strong: rgba(212, 175, 55, 0.48);
+      --accent-gold: #e5b94c;
+      --accent-gold-soft: rgba(229, 185, 76, 0.14);
+      --accent-navy: #38bdf8;
+      --spine-shadow: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.25) 45%, rgba(0,0,0,0.65) 50%, rgba(0,0,0,0.25) 55%, rgba(0,0,0,0) 100%);
+      --page-edge-color: #1e293b;
+      --chart-grid: rgba(148, 163, 184, 0.14);
+      --chart-text: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--desk-bg);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.5s ease;
+    }
+
+    .font-display { font-family: 'Cinzel', serif; }
+    .font-serif-editorial { font-family: 'Playfair Display', serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+
+    /* ==========================================================================
+       2. GOLD FOIL EMBOSSED TYPOGRAPHY & LEATHER COVER TEXTURE
+       ========================================================================== */
+    .gold-foil-text {
+      background: linear-gradient(135deg, #b8892a 0%, #f5df96 28%, #d4af37 52%, #fff3c4 75%, #9c711c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.65));
+    }
+
+    .gold-foil-border {
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      box-shadow:
+        inset 0 0 18px rgba(212, 175, 55, 0.12),
+        0 0 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .publisher-imprint {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(6, 10, 18, 0.92) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 243, 196, 0.22),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.85),
+        0 4px 14px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .publisher-imprint::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 243, 196, 0.25), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.75s ease;
+      pointer-events: none;
+    }
+
+    .publisher-imprint:hover {
+      border-color: rgba(245, 223, 150, 0.8);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 243, 196, 0.35),
+        0 0 18px rgba(212, 175, 55, 0.28);
+    }
+
+    .publisher-imprint:hover::after {
+      left: 150%;
+    }
+
+    .leather-cover {
+      background-color: #0b1220;
+      background-image:
+        radial-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0),
+        linear-gradient(145deg, #131f36 0%, #0a101d 55%, #060a12 100%);
+      background-size: 16px 16px, 24px 24px, 100% 100%;
+      background-position: 0 0, 8px 8px, 0 0;
+    }
+
+    /* ==========================================================================
+       3. 3D BOOK COVER STAGE & FLIP ANIMATIONS
+       ========================================================================== */
+    .book-perspective {
+      perspective: 2400px;
+    }
+
+    .cover-wrapper {
+      transform-style: preserve-3d;
+      transition: transform 1.05s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.8s ease;
+      transform-origin: left center;
+    }
+
+    .cover-wrapper.is-opening {
+      transform: rotateY(-165deg) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cover-spine-ridge {
+      background: linear-gradient(90deg,
+        #05080f 0%,
+        #1a2844 18%,
+        #090e1a 38%,
+        #18253f 56%,
+        #070b14 82%,
+        rgba(212, 175, 55, 0.35) 98%,
+        #05080f 100%
+      );
+    }
+
+    .gilded-edges-right {
+      background: repeating-linear-gradient(
+        90deg,
+        #d4af37 0px,
+        #f7e49c 1px,
+        #8f6b18 2px,
+        #e5c158 3px
+      );
+    }
+
+    /* ==========================================================================
+       4. OPEN BOOK TWO-PAGE SPREAD & 3D PAGE TURN LEAF
+       ========================================================================== */
+    .book-hardcover-casing {
+      background: linear-gradient(145deg, #182338 0%, #0b111e 100%);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow:
+        0 28px 65px -12px rgba(0, 0, 0, 0.82),
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    }
+
+    .book-page-left {
+      background: var(--paper-left);
+      color: var(--ink-primary);
+      box-shadow:
+        -6px 0 0 var(--page-edge-color),
+        -11px 2px 0 rgba(0, 0, 0, 0.14),
+        -12px 0 0 var(--page-edge-color);
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    .book-page-right {
+      background: var(--paper-right);
+      color: var(--ink-primary);
+      box-shadow:
+        6px 0 0 var(--page-edge-color),
+        11px 2px 0 rgba(0, 0, 0, 0.14),
+        12px 0 0 var(--page-edge-color);
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    .paper-texture::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.25;
+      background-image: radial-gradient(rgba(140, 120, 90, 0.15) 0.75px, transparent 0.75px);
+      background-size: 14px 14px;
+      border-radius: inherit;
+    }
+
+    .book-spine-center {
+      background: var(--spine-shadow);
+      pointer-events: none;
+    }
+
+    .page-flip-leaf {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      z-index: 35;
+      pointer-events: none;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      border-radius: 0.75rem;
+      display: none;
+    }
+
+    .page-flip-leaf.flip-next {
+      display: block;
+      right: 0;
+      transform-origin: left center;
+      background: var(--paper-right);
+      border-left: 1px solid var(--border-strong);
+      box-shadow: -15px 0 35px rgba(0, 0, 0, 0.28);
+      animation: flipForward 0.56s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+    }
+
+    .page-flip-leaf.flip-prev {
+      display: block;
+      left: 0;
+      transform-origin: right center;
+      background: var(--paper-left);
+      border-right: 1px solid var(--border-strong);
+      box-shadow: 15px 0 35px rgba(0, 0, 0, 0.28);
+      animation: flipBackward 0.56s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+    }
+
+    @keyframes flipForward {
+      0% { transform: rotateY(0deg); filter: brightness(1); }
+      45% { filter: brightness(0.92); }
+      100% { transform: rotateY(-178deg); filter: brightness(0.82); opacity: 0.15; }
+    }
+
+    @keyframes flipBackward {
+      0% { transform: rotateY(0deg); filter: brightness(1); }
+      45% { filter: brightness(0.92); }
+      100% { transform: rotateY(178deg); filter: brightness(0.82); opacity: 0.15; }
+    }
+
+    .bookmark-ribbon {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease;
+    }
+    .bookmark-ribbon:hover {
+      transform: translateY(4px);
+    }
+
+    .page-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .page-scroll::-webkit-scrollbar-track { background: transparent; }
+    .page-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 9999px; }
+
+    .content-reveal {
+      animation: contentFadeIn 0.35s ease-out;
+    }
+    @keyframes contentFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 1023px) {
+      .book-page-left, .book-page-right {
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      }
+      .page-flip-leaf { width: 100%; }
+    }
+  </style>
+</head>
+<body class="theme-ivory antialiased selection:bg-amber-500/30">
+
+  <!-- ========================================================================
+       STAGE 1: 3D INTERACTIVE HARDCOVER BOOK COVER
+       ======================================================================== -->
+  <section id="cover-stage" class="min-h-screen flex items-center justify-center p-4 sm:p-6 md:p-10 book-perspective relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+      <div class="w-[520px] h-[520px] rounded-full bg-amber-500/10 blur-[120px]"></div>
+    </div>
+
+    <div id="book-cover-card" class="cover-wrapper relative w-full max-w-[660px] rounded-r-2xl rounded-l-md leather-cover gold-foil-border shadow-[0_35px_90px_rgba(0,0,0,0.88)] overflow-hidden flex">
+      <!-- Realistic Book Spine Ridge -->
+      <div class="w-6 sm:w-9 shrink-0 cover-spine-ridge border-r border-amber-500/30 relative flex flex-col justify-between py-8 items-center">
+        <span class="w-4 h-[2px] bg-amber-400/50"></span>
+        <span class="w-4 h-[2px] bg-amber-400/50"></span>
+        <span class="font-mono-code text-[9px] tracking-[0.25em] text-amber-300/60 -rotate-90 whitespace-nowrap">ORIXTRON • REALITAS • VOL. I</span>
+        <span class="w-4 h-[2px] bg-amber-400/50"></span>
+        <span class="w-4 h-[2px] bg-amber-400/50"></span>
+      </div>
+
+      <!-- Main Front Cover Board -->
+      <div class="flex-1 p-5 sm:p-9 md:p-11 relative flex flex-col justify-between min-h-[640px] sm:min-h-[720px]">
+        <!-- Inner Gold Foil Filigree Frame -->
+        <div class="pointer-events-none absolute inset-3 sm:inset-5 border border-amber-400/35 rounded-lg"></div>
+        <div class="pointer-events-none absolute inset-4 sm:inset-6 border border-amber-400/15 rounded-md"></div>
+
+        <!-- Corner Gold Ornaments -->
+        <svg class="pointer-events-none absolute top-4 left-4 sm:top-6 sm:left-6 w-8 h-8 text-amber-400/70" viewBox="0 0 32 32" fill="none">
+          <path d="M2 24V2H24M2 10H10V2" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="6" cy="6" r="1.5" fill="currentColor"/>
+        </svg>
+        <svg class="pointer-events-none absolute top-4 right-4 sm:top-6 sm:right-6 w-8 h-8 text-amber-400/70 rotate-90" viewBox="0 0 32 32" fill="none">
+          <path d="M2 24V2H24M2 10H10V2" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="6" cy="6" r="1.5" fill="currentColor"/>
+        </svg>
+        <svg class="pointer-events-none absolute bottom-4 left-4 sm:bottom-6 sm:left-6 w-8 h-8 text-amber-400/70 -rotate-90" viewBox="0 0 32 32" fill="none">
+          <path d="M2 24V2H24M2 10H10V2" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="6" cy="6" r="1.5" fill="currentColor"/>
+        </svg>
+        <svg class="pointer-events-none absolute bottom-4 right-4 sm:bottom-6 sm:right-6 w-8 h-8 text-amber-400/70 rotate-180" viewBox="0 0 32 32" fill="none">
+          <path d="M2 24V2H24M2 10H10V2" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="6" cy="6" r="1.5" fill="currentColor"/>
+        </svg>
+
+        <!-- Top Institutional Crest & Badge -->
+        <div class="relative z-10 text-center pt-2">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-amber-400/40 bg-amber-500/10 mb-5">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+            <span class="font-mono-code text-[10px] sm:text-xs tracking-[0.2em] text-amber-200 uppercase">
+              FILSAFAT • PERSEPSI • ALGORITMA • KEKUASAAN
+            </span>
+          </div>
+
+          <!-- Custom Gold Foil Eye & Layered Veil Crest SVG -->
+          <div class="mx-auto w-20 h-20 sm:w-24 sm:h-24 mb-4 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_4px_12px_rgba(212,175,55,0.35)]">
+              <defs>
+                <linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f7e49c"/>
+                  <stop offset="50%" stop-color="#d4af37"/>
+                  <stop offset="100%" stop-color="#8f6b18"/>
+                </linearGradient>
+              </defs>
+              <!-- Outer Veil Layers -->
+              <rect x="14" y="14" width="72" height="72" rx="8" fill="none" stroke="url(#crestGold)" stroke-width="1.3" stroke-dasharray="4 3"/>
+              <rect x="22" y="22" width="56" height="56" rx="4" fill="none" stroke="url(#crestGold)" stroke-width="1.6" transform="rotate(45 50 50)"/>
+              <!-- All-Seeing Lucid Eye -->
+              <path d="M18 50 Q50 24 82 50 Q50 76 18 50 Z" fill="rgba(212,175,55,0.1)" stroke="url(#crestGold)" stroke-width="2"/>
+              <circle cx="50" cy="50" r="11" fill="none" stroke="url(#crestGold)" stroke-width="1.8"/>
+              <circle cx="50" cy="50" r="4.5" fill="url(#crestGold)"/>
+            </svg>
+          </div>
+
+          <p class="font-mono-code text-xs tracking-[0.35em] text-amber-400/90 uppercase mb-2">
+            ORIXTRON — KITAB ANATOMI REALITAS
+          </p>
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-wider gold-foil-text leading-tight">
+            DUNIA HANYALAH LAYAR DI BALIK LAYAR
+          </h1>
+          <div class="w-32 h-[1.5px] mx-auto my-4 bg-gradient-to-r from-transparent via-amber-400 to-transparent"></div>
+          <p class="font-serif-editorial italic text-base sm:text-lg text-amber-100/90 max-w-md mx-auto leading-relaxed">
+            “Apa yang tampak di permukaan hanyalah proyeksi; kebenaran sejati selalu bersemayam di balik tirai yang menggerakkannya.”
+          </p>
+        </div>
+
+        <!-- Middle 4-Metric Gold Embossed Grid -->
+        <div class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 my-6">
+          <div class="rounded-xl border border-amber-400/30 bg-slate-950/60 p-3 text-center backdrop-blur-sm">
+            <div class="font-display text-xl sm:text-2xl font-bold text-amber-300">20</div>
+            <div class="text-[11px] text-slate-300 font-medium mt-0.5">Bab Refleksi</div>
+          </div>
+          <div class="rounded-xl border border-amber-400/30 bg-slate-950/60 p-3 text-center backdrop-blur-sm">
+            <div class="font-display text-xl sm:text-2xl font-bold text-amber-300">5</div>
+            <div class="text-[11px] text-slate-300 font-medium mt-0.5">Lapisan Layar</div>
+          </div>
+          <div class="rounded-xl border border-amber-400/30 bg-slate-950/60 p-3 text-center backdrop-blur-sm">
+            <div class="font-display text-lg sm:text-xl font-bold text-amber-300 pt-0.5">Lucid</div>
+            <div class="text-[11px] text-slate-300 font-medium mt-0.5">Kesadaran</div>
+          </div>
+          <div class="rounded-xl border border-amber-400/30 bg-slate-950/60 p-3 text-center backdrop-blur-sm">
+            <div class="font-display text-lg sm:text-xl font-bold text-amber-300 pt-0.5">Essence</div>
+            <div class="text-[11px] text-slate-300 font-medium mt-0.5">Orientasi Makna</div>
+          </div>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="relative z-10 text-center pb-2">
+          <p class="font-mono-code text-[10px] tracking-[0.18em] text-slate-400 uppercase mb-4">
+            Menyingkap Ilusi Persepsi, Panggung Sosial, Algoritma &amp; Kekuasaan
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button id="btn-open-book" type="button"
+              class="group w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 font-bold text-sm sm:text-base tracking-wide shadow-[0_10px_30px_rgba(212,175,55,0.4)] hover:shadow-[0_14px_38px_rgba(212,175,55,0.65)] transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5 cursor-pointer">
+              <span>Singkap Layar Pertama</span>
+              <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+              </svg>
+            </button>
+
+            <button id="btn-resume-book" type="button"
+              class="hidden w-full sm:w-auto px-5 py-3.5 rounded-xl border border-amber-400/50 bg-slate-900/80 text-amber-200 hover:bg-amber-500/15 font-medium text-sm transition-all cursor-pointer">
+              Lanjutkan Terakhir Dibaca
+            </button>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-amber-400/20 flex flex-col items-center justify-center">
+            <div class="publisher-imprint inline-flex items-center gap-2.5 px-5 py-2 rounded-full">
+              <span class="w-1.5 h-1.5 rotate-45 bg-amber-400/80"></span>
+              <span class="font-display text-xs sm:text-sm font-bold tracking-[0.22em] gold-foil-text lowercase">
+                created by orixtron tech.
+              </span>
+              <span class="w-1.5 h-1.5 rotate-45 bg-amber-400/80"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gilded Gold Page Fore-Edge -->
+      <div class="w-2.5 sm:w-3.5 shrink-0 gilded-edges-right opacity-90"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       STAGE 2: OPEN HARDCOVER BOOK SPREAD (TWO-PAGE EDITORIAL WORKBENCH)
+       ======================================================================== -->
+  <main id="book-workspace" class="hidden min-h-screen flex flex-col justify-between py-3 px-2 sm:px-5 md:px-8 max-w-[1620px] mx-auto">
+
+    <!-- TOP EDITORIAL CONTROL BAR -->
+    <header class="w-full rounded-2xl bg-slate-900/85 backdrop-blur-md border border-amber-500/25 px-3 sm:px-5 py-2.5 mb-3 flex flex-wrap items-center justify-between gap-2.5 shadow-xl">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="btn-open-toc" type="button"
+          class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
+          </svg>
+          <span>Daftar Isi</span>
+        </button>
+
+        <button id="btn-goto-atlas1" type="button"
+          class="hidden md:inline-flex px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition cursor-pointer">
+          Peta 5 Lapisan
+        </button>
+
+        <button id="btn-goto-atlas2" type="button"
+          class="hidden md:inline-flex px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition cursor-pointer">
+          Pemikir &amp; Panggung
+        </button>
+      </div>
+
+      <!-- Instant Search Input -->
+      <div class="relative flex-1 max-w-md min-w-[180px]">
+        <div class="relative flex items-center">
+          <svg class="w-4 h-4 text-amber-400/80 absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+          </svg>
+          <input id="global-search-input" type="text" autocomplete="off"
+            placeholder="Cari bab, konsep (Gua Plato, Simulakra, Dopamin, Likuiditas)..."
+            class="w-full pl-9 pr-8 py-1.5 sm:py-2 rounded-xl bg-slate-950/80 border border-slate-700 focus:border-amber-400 focus:outline-none text-xs sm:text-sm text-slate-100 placeholder-slate-400 transition" />
+          <button id="btn-clear-search" type="button" class="hidden absolute right-2.5 text-slate-400 hover:text-white text-xs cursor-pointer">✕</button>
+        </div>
+        <div id="search-results-dropdown"
+          class="hidden absolute left-0 right-0 mt-2 max-h-80 overflow-y-auto rounded-xl bg-slate-900 border border-amber-500/40 shadow-2xl z-50 divide-y divide-slate-800">
+        </div>
+      </div>
+
+      <!-- Progress Pill, Theme Switcher & Close Cover -->
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/70 border border-slate-800">
+          <div class="w-16 h-1.5 rounded-full bg-slate-800 overflow-hidden">
+            <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <span id="progress-text" class="font-mono-code text-[11px] text-amber-300 font-semibold">0/20 Bab</span>
+        </div>
+
+        <div class="flex items-center rounded-xl bg-slate-950/80 p-1 border border-slate-800" title="Tema Kertas Bacaan">
+          <button type="button" data-theme-btn="ivory"
+            class="theme-btn px-2 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer bg-amber-500 text-slate-950">
+            Gading
+          </button>
+          <button type="button" data-theme-btn="sepia"
+            class="theme-btn px-2 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer text-slate-300 hover:text-white">
+            Sepia
+          </button>
+          <button type="button" data-theme-btn="night"
+            class="theme-btn px-2 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer text-slate-300 hover:text-white">
+            Malam
+          </button>
+        </div>
+
+        <button id="btn-close-book" type="button" title="Tutup Sampul Buku"
+          class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-amber-300 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         HARDCOVER OPEN BOOK CASING & TWO-PAGE SPREAD
+         ====================================================================== -->
+    <div id="book-spread-container" class="book-perspective relative flex-1 flex items-stretch my-1">
+      <div class="book-hardcover-casing w-full rounded-2xl p-1.5 sm:p-3 md:p-4 relative flex flex-col lg:flex-row gap-3 lg:gap-0 shadow-2xl">
+
+        <!-- Hanging Silk Bookmark Ribbon -->
+        <button id="btn-toggle-bookmark" type="button" title="Pasang / Lepas Pita Pembatas Halaman"
+          class="bookmark-ribbon absolute -top-1 right-8 sm:right-14 z-30 w-7 h-12 bg-red-700 hover:bg-red-600 shadow-lg flex items-start justify-center pt-1.5 text-amber-200 cursor-pointer">
+          <svg id="bookmark-star-icon" class="w-3.5 h-3.5 opacity-60" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+          </svg>
+        </button>
+
+        <!-- 3D Animated Turning Leaf Overlay -->
+        <div id="page-flip-leaf" class="page-flip-leaf"></div>
+
+        <!-- Central Spine Crease Shadow -->
+        <div class="hidden lg:block book-spine-center absolute top-3 bottom-3 left-1/2 -translate-x-1/2 w-12 z-20"></div>
+
+        <!-- LEFT PAGE -->
+        <article id="left-page"
+          class="book-page-left paper-texture relative w-full lg:w-1/2 rounded-xl lg:rounded-r-none lg:rounded-l-xl p-5 sm:p-7 md:p-8 flex flex-col justify-between lg:min-h-[680px] lg:max-h-[78vh] overflow-y-auto page-scroll">
+          <div id="left-page-content" class="relative z-10 flex-1 flex flex-col"></div>
+
+          <div class="relative z-10 pt-4 mt-5 border-t border-[var(--border-subtle)] flex items-center justify-between text-[11px] font-mono-code text-[var(--ink-muted)]">
+            <span id="left-folio-label">ORIXTRON // LAYAR DI BALIK LAYAR</span>
+            <span id="left-page-number">FOLIO L-01</span>
+          </div>
+        </article>
+
+        <!-- RIGHT PAGE -->
+        <article id="right-page"
+          class="book-page-right paper-texture relative w-full lg:w-1/2 rounded-xl lg:rounded-l-none lg:rounded-r-xl p-5 sm:p-7 md:p-8 flex flex-col justify-between lg:min-h-[680px] lg:max-h-[78vh] overflow-y-auto page-scroll">
+          <div id="right-page-content" class="relative z-10 flex-1 flex flex-col"></div>
+
+          <div class="relative z-10 pt-4 mt-5 border-t border-[var(--border-subtle)] flex items-center justify-between text-[11px] font-mono-code text-[var(--ink-muted)]">
+            <span id="right-folio-label">RUANG BEDAH REALITAS</span>
+            <span id="right-page-number">FOLIO R-01</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- BOTTOM PAGE TURN NAVIGATION BAR -->
+    <footer class="w-full rounded-2xl bg-slate-900/85 backdrop-blur-md border border-amber-500/25 px-3 sm:px-6 py-2.5 mt-3 flex items-center justify-between gap-3 shadow-xl">
+      <button id="btn-prev-page" type="button"
+        class="px-3.5 sm:px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-100 text-xs sm:text-sm font-semibold flex items-center gap-2 border border-slate-700 transition cursor-pointer">
+        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+        </svg>
+        <span>Halaman Sebelumnya</span>
+      </button>
+
+      <div class="flex flex-col sm:flex-row items-center gap-1 sm:gap-3 text-center">
+        <span id="footer-page-indicator" class="font-mono-code text-xs sm:text-sm font-semibold text-amber-300">
+          ATLAS I — PETA LIMA LAPISAN REALITAS
+        </span>
+        <span class="hidden md:inline text-[11px] text-slate-400">
+          (Gunakan tombol ← / → atau geser layar)
+        </span>
+      </div>
+
+      <button id="btn-next-page" type="button"
+        class="px-3.5 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 disabled:opacity-40 disabled:pointer-events-none text-slate-950 text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md transition cursor-pointer">
+        <span>Halaman Berikutnya</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </footer>
+  </main>
+
+  <!-- ========================================================================
+       TABLE OF CONTENTS DRAWER
+       ======================================================================== -->
+  <div id="toc-drawer-backdrop" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex">
+    <aside class="w-full max-w-lg bg-slate-950 border-r border-amber-500/35 h-full flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <p class="font-mono-code text-[10px] tracking-[0.25em] text-amber-400 uppercase">ORIXTRON // INDEKS KITAB</p>
+          <h2 class="font-display text-xl font-bold text-white">Daftar Isi &amp; Lima Lapisan</h2>
+        </div>
+        <button id="btn-close-toc" type="button" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-4 bg-slate-900/70 border-b border-slate-800 grid grid-cols-2 gap-2">
+        <button type="button" data-jump-page="atlas-1"
+          class="toc-jump-btn p-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-left transition cursor-pointer">
+          <div class="font-mono-code text-[10px] text-amber-300">ATLAS I</div>
+          <div class="text-xs font-semibold text-white">Manifesto &amp; 5 Lapisan Layar</div>
+        </button>
+        <button type="button" data-jump-page="atlas-2"
+          class="toc-jump-btn p-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-left transition cursor-pointer">
+          <div class="font-mono-code text-[10px] text-amber-300">ATLAS II</div>
+          <div class="text-xs font-semibold text-white">8 Pemikir &amp; 6 Panggung Ilusi</div>
+        </button>
+      </div>
+
+      <div id="drawer-bookmark-banner" class="hidden px-4 py-2.5 bg-red-950/60 border-b border-red-500/30 flex items-center justify-between">
+        <span id="drawer-bookmark-label" class="text-xs text-red-200 font-medium">Pita Pembatas: Bab 01</span>
+        <button id="btn-jump-bookmark" type="button" class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-xs font-semibold cursor-pointer">Buka</button>
+      </div>
+
+      <div id="toc-list-container" class="flex-1 overflow-y-auto p-4 space-y-5 page-scroll"></div>
+    </aside>
+    <div id="toc-backdrop-clickarea" class="flex-1"></div>
+  </div>
+
+  <!-- ========================================================================
+       TOPIC CONCEPT DETAIL MODAL
+       ======================================================================== -->
+  <div id="topic-modal-backdrop" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 items-center justify-center p-4">
+    <div class="w-full max-w-xl rounded-2xl bg-slate-900 border border-amber-400/45 shadow-2xl overflow-hidden content-reveal">
+      <div class="px-6 py-4 bg-gradient-to-r from-slate-950 to-slate-900 border-b border-amber-500/25 flex items-start justify-between gap-4">
+        <div>
+          <span id="topic-modal-badge" class="font-mono-code text-[11px] text-amber-400 uppercase tracking-wider">BAB 01 // KONSEP INTI</span>
+          <h3 id="topic-modal-title" class="font-serif-editorial text-xl sm:text-2xl font-bold text-white mt-0.5">Gua Plato</h3>
+        </div>
+        <button id="btn-close-topic-modal" type="button" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-sm text-slate-200 leading-relaxed">
+        <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+          <div class="font-mono-code text-[11px] text-amber-400 uppercase mb-1">01 // Wujud di Permukaan Layar</div>
+          <p id="topic-modal-def" class="text-slate-200"></p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+          <div class="font-mono-code text-[11px] text-sky-400 uppercase mb-1">02 // Mekanisme di Balik Layar</div>
+          <p id="topic-modal-mech" class="text-slate-300"></p>
+        </div>
+        <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-400/30">
+          <div class="font-mono-code text-[11px] text-amber-300 uppercase mb-1">03 // Kunci Kejernihan &amp; Pembacaan</div>
+          <p id="topic-modal-ind" class="text-amber-100/90"></p>
+        </div>
+      </div>
+      <div class="px-6 py-3.5 bg-slate-950/80 border-t border-slate-800 flex justify-end">
+        <button id="btn-done-topic-modal" type="button"
+          class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm cursor-pointer">
+          Tutup Kartu Makna
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION DATA & INTERACTIVE BOOK ENGINE
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. FIVE LAYERS (DEPARTMENTS) & 20 CHAPTERS DATA
+         ---------------------------------------------------------------------- */
+      const LAYERS = [
+        {
+          id: "LAYER-01",
+          code: "LAPISAN I",
+          name: "LAYAR PERSEPSI & KESADARAN",
+          level: "DIMENSI BATIN & NEUROSAINS",
+          chapters: [1, 2, 3, 4]
+        },
+        {
+          id: "LAYER-02",
+          code: "LAPISAN II",
+          name: "LAYAR PANGGUNG SOSIAL & NARASI",
+          level: "SOSIOLOGI & SIMULAKRA",
+          chapters: [5, 6, 7, 8]
+        },
+        {
+          id: "LAYER-03",
+          code: "LAPISAN III",
+          name: "LAYAR ALGORITMA & ARSITEKTUR PERHATIAN",
+          level: "TEKNOLOGI & REKAYASA DOPAMIN",
+          chapters: [9, 10, 11, 12]
+        },
+        {
+          id: "LAYER-04",
+          code: "LAPISAN IV",
+          name: "LAYAR PASAR, MODAL & KEKUASAAN",
+          level: "LIKUIDITAS & STRUKTUR TERSEMBUNYI",
+          chapters: [13, 14, 15, 16]
+        },
+        {
+          id: "LAYER-05",
+          code: "LAPISAN V",
+          name: "MENEMBUS LAYAR & KEBEBASAN BATIN",
+          level: "KEJERNIHAN & KESADARAN MURNI",
+          chapters: [17, 18, 19, 20]
+        }
+      ];
+
+      const LAYER_STAGES = [
+        {
+          stage: "LAPISAN I // LAYAR PERSEPSI & KESADARAN",
+          range: "BAB 01–04",
+          startChapter: 1,
+          desc: "Memahami bahwa mata dan pancaindra hanyalah antarmuka biologis; otak dan alam bawah sadar merender realitas di balik tengkorak."
+        },
+        {
+          stage: "LAPISAN II // LAYAR PANGGUNG SOSIAL & NARASI",
+          range: "BAB 05–08",
+          startChapter: 5,
+          desc: "Menyingkap dramaturgi pergaulan manusia (Front Stage vs Back Stage), hiperrealitas media, dan manufaktur opini publik."
+        },
+        {
+          stage: "LAPISAN III // LAYAR ALGORITMA & PERHATIAN",
+          range: "BAB 09–12",
+          startChapter: 9,
+          desc: "Membaca cara layar digital menjadi cermin dua arah: algoritma memetakan hasrat manusia sementara kode sumber mengatur apa yang tampak nyata."
+        },
+        {
+          stage: "LAPISAN IV // LAYAR PASAR, MODAL & KEKUASAAN",
+          range: "BAB 13–16",
+          startChapter: 13,
+          desc: "Melihat melampaui grafik harga dan pidato politik menuju arus likuiditas, buku order tersembunyi, neraca bank sentral, dan struktur kepemilikan."
+        },
+        {
+          stage: "LAPISAN V // MENEMBUS LAYAR & KEBEBASAN BATIN",
+          range: "BAB 17–20",
+          startChapter: 17,
+          desc: "Mencapai posisi Lucid Observer: tidak terperdaya oleh bayangan panggung dunia, jernih membedakan fakta dan proyeksi, serta bebas secara batin."
+        }
+      ];
+
+      const CORE_PILLARS = [
+        "Layar Indrawi (UI Biologis)",
+        "Topeng Sosial (Dramaturgi)",
+        "Simulakra & Bingkai Narasi",
+        "Algoritma & Kode Sumber",
+        "Arus Modal & Likuiditas",
+        "Kesadaran Pengamat (Lucid)"
+      ];
+
+      const THINKERS_ARCHIVE = [
+        {
+          name: "Plato",
+          era: "Filsafat Klasik (~375 SM)",
+          focus: "Alegori Gua (Allegory of the Cave)",
+          category: "Filsafat & Persepsi",
+          detail: "Manusia yang terbelenggu sejak lahir di dalam gua mengira bayangan di dinding batu adalah satu-satunya kenyataan, padahal bayangan itu hanyalah pantulan benda di depan api di belakang mereka."
+        },
+        {
+          name: "Jean Baudrillard",
+          era: "Filsafat Kontemporer (1981)",
+          focus: "Simulacra & Hyperreality",
+          category: "Filsafat & Persepsi",
+          detail: "Dalam era media modern, tanda dan citra di layar tidak lagi sekadar mewakili realitas, melainkan menggantikan realitas itu sendiri hingga lahir hiperrealitas yang terasa lebih nyata dari aslinya."
+        },
+        {
+          name: "Erving Goffman",
+          era: "Sosiologi Dramaturgi (1956)",
+          focus: "Front Stage vs Back Stage",
+          category: "Sosiologi & Psikologi",
+          detail: "Kehidupan sosial adalah teater: di Panggung Depan (Front Stage) individu memainkan peran terkurasi demi citra, sedangkan di Panggung Belakang (Back Stage) topeng dilepas dan strategi disusun."
+        },
+        {
+          name: "Carl Gustav Jung",
+          era: "Psikologi Analitis (Abad ke-20)",
+          focus: "Persona & The Shadow",
+          category: "Sosiologi & Psikologi",
+          detail: "Persona adalah topeng sosial yang ditampilkan ke dunia luar, sementara Shadow adalah sisi tersembunyi di balik layar kesadaran yang diam-diam mengendalikan reaksi emosional kita."
+        },
+        {
+          name: "Daniel Kahneman",
+          era: "Psikologi Kognitif (2011)",
+          focus: "System 1 vs System 2",
+          category: "Sosiologi & Psikologi",
+          detail: "System 1 bekerja cepat, otomatis, dan penuh heuristik di balik layar kesadaran, sering kali membuat System 2 (nalar sadar) hanya bertindak sebagai juru bicara yang membenarkan keputusan emosional."
+        },
+        {
+          name: "Noam Chomsky",
+          era: "Analisis Media & Kekuasaan (1988)",
+          focus: "Manufacturing Consent",
+          category: "Media & Kekuasaan",
+          detail: "Lima filter struktural di balik layar industri informasi menyaring berita mana yang layak tampil di layar utama publik dan mana yang tenggelam dalam sunyi."
+        },
+        {
+          name: "Al-Ghazali & Tradisi Hikmah",
+          era: "Filsafat Timur & Spiritualitas",
+          focus: "Alam Syahadah vs Alam Malakut",
+          category: "Spiritualitas & Makna",
+          detail: "Dunia fenomenal (Al-Mulk / Syahadah) adalah layar penampakan lahiriah, sedangkan hakikat penyebab dan makna sejati bersemayam di balik tirai batin (Al-Malakut) yang hanya terbaca oleh hati yang jernih."
+        },
+        {
+          name: "Donald Hoffman",
+          era: "Ilmu Kognitif Modern",
+          focus: "Interface Theory of Perception",
+          category: "Filsafat & Persepsi",
+          detail: "Evolusi tidak membentuk persepsi manusia untuk melihat kebenaran mutlak, melainkan menciptakan 'desktop antarmuka' sederhana agar kita dapat bertahan hidup tanpa harus melihat kerumitan kode semesta."
+        }
+      ];
+
+      const ILLUSION_STAGES = [
+        {
+          name: "Layar Grafik Harga",
+          monogram: "MKT",
+          surface: "Candlestick hijau-merah dan indikator teknikal di layar terminal.",
+          behind: "Akumulasi institusional, penyerapan buku order (absorption), likuiditas dark pool, dan siklus neraca bank sentral."
+        },
+        {
+          name: "Layar Media Sosial",
+          monogram: "ALG",
+          surface: "Linimasa 'kebebasan memilih' konten, tren viral, dan validasi angka suka.",
+          behind: "Model prediksi psikometrik, rekayasa loop dopamin, dan pembobotan algoritma untuk memaksimalkan durasi atensi."
+        },
+        {
+          name: "Layar Panggung Politik",
+          monogram: "PWR",
+          surface: "Debat publik, slogan moral, dan seremoni kebijakan di depan kamera.",
+          behind: "Negosiasi anggaran, lobi kelompok kepentingan, struktur kepemilikan sumber daya, dan kalkulasi geoekonomi."
+        },
+        {
+          name: "Layar Persona Sosial",
+          monogram: "EGO",
+          surface: "Kesuksesan terkurasi, senyum formal, dan pencapaian simbolik di ruang publik.",
+          behind: "Ketakutan akan penolakan, luka batin yang belum selesai, dan kebutuhan mendalam untuk diterima apa adanya."
+        },
+        {
+          name: "Layar Realitas Indrawi",
+          monogram: "CNS",
+          surface: "Benda padat, warna, suara, dan ruang-waktu yang tampak mutlak.",
+          behind: "Gelombang elektromagnetik, medan kuantum, dan terjemahan sinyal listrik di dalam korteks otak manusia."
+        },
+        {
+          name: "Layar Keberhasilan & Nasib",
+          monogram: "DST",
+          surface: "Peristiwa mendadak yang tampak seperti kebetulan semata di permukaan.",
+          behind: "Akumulasi hukum sebab-akibat jangka panjang, kesiapan sistemik, dan pola probabilitas tersembunyi."
+        }
+      ];
+
+      const CHAPTERS = [
+        {
+          num: 1,
+          deptId: "LAYER-01",
+          stage: "LAPISAN I // PERSEPSI & KESADARAN",
+          title: "GUA PLATO & PROYEKSI INDRAWI",
+          vizType: "projection",
+          vizTitle: "Simulasi Optik Gua Plato: Sumber Cahaya → Objek → Bayangan Layar",
+          topics: [
+            "Alegori Gua Plato", "Antarmuka Indrawi", "Ilusi Objektivitas",
+            "Sinyal Saraf & Korteks", "Spektrum Cahaya Terbatas", "Konstruksi Realitas Otak",
+            "Blind Spot Persepsi", "Kesadaran yang Terjaga"
+          ],
+          essay: "Ketika seseorang berkata 'dunia ini hanyalah layar di balik layar', titik tolak paling mendasar berada di dalam tengkorak kita sendiri. Mata kita bukanlah jendela kaca yang menatap dunia apa adanya; mata adalah sensor biologis yang menangkap foton terbatas lalu mengirim impuls listrik ke ruang gelap di dalam otak. Di ruang gelap itulah otak merender warna, bentuk, dan kedalaman menjadi sebuah 'layar bioskop kesadaran'. Apa yang kita sebut kenyataan luar sesungguhnya adalah proyeksi internal yang telah disaring.",
+          caseStudy: {
+            title: "Eksperimen Persepsi Warna & Antarmuka Evolusioner (Donald Hoffman)",
+            summary: "Sama seperti ikon folder biru di layar komputer tidak berarti di dalam hard disk terdapat kotak plastik berwarna biru, persepsi ruang-waktu dan benda padat adalah antarmuka pengguna (UI) yang menyederhanakan kompleksitas fisika kuantum agar manusia mudah bertindak.",
+            lesson: "Mengira layar antarmuka sebagai keseluruhan realitas adalah awal dari keterperangkapan persepsi."
+          },
+          practical: [
+            "Amati satu objek di depan Anda dan sadari bahwa warna serta teksturnya adalah hasil terjemahan otak.",
+            "Identifikasi tiga asumsi 'pasti benar' hari ini yang sebenarnya hanyalah sudut pandang terbatas.",
+            "Latih jeda 5 detik sebelum menilai suatu peristiwa untuk memisahkan data mentah dari tafsiran.",
+            "Catat bagaimana suasana hati mengubah cara layar dunia terlihat cerah atau suram."
+          ]
+        },
+        {
+          num: 2,
+          deptId: "LAYER-01",
+          stage: "LAPISAN I // PERSEPSI & KESADARAN",
+          title: "PETA BUKANLAH WILAYAH",
+          vizType: "projection",
+          vizTitle: "Distorsi Proyeksi: Realitas Utuh vs Peta Simbol & Bahasa",
+          topics: [
+            "The Map is Not the Territory", "Penjara Bahasa & Label", "Abstraksi Simbolik",
+            "Reduksi Informasi", "Angka vs Hakikat Nilai", "Definisi & Batas Pikiran",
+            "Semantik Umum", "Membaca Melampaui Kata"
+          ],
+          essay: "Setiap kali kita memberi nama, angka, gelar, atau kategori pada sesuatu, kita sedang menggambar peta di atas layar pikiran. Peta sangat berguna untuk navigasi, namun peta bukanlah wilayah yang sesungguhnya—Anda tidak bisa berteduh di bawah kata 'pohon', dan angka saldo di layar tidak memuat kebijaksanaan pemiliknya. Dunia modern sering kali membuat manusia bertengkar memperebutkan peta sambil melupakan wilayah aslinya.",
+          caseStudy: {
+            title: "Jebakan Metrik Akademik & Indikator Permukaan (Goodhart's Law)",
+            summary: "Ketika sebuah ukuran (skor, rating, atau angka pertumbuhan) dijadikan tujuan utama, angka di layar mulai dimanipulasi sehingga tidak lagi mencerminkan kualitas substansial di balik layar.",
+            lesson: "Jangan pernah menyamakan simbol, gelar, atau statistik dengan kebenaran hakiki di baliknya."
+          },
+          practical: [
+            "Pilih satu label sosial yang melekat pada diri Anda dan uraikan siapa Anda tanpa label tersebut.",
+            "Temukan contoh di mana angka laporan tampak indah di layar namun rapuh secara substansi.",
+            "Latih mendengarkan maksud batin lawan bicara, bukan sekadar susunan kalimat lahiriahnya.",
+            "Evaluasi satu keputusan lama yang keliru karena terlalu terpaku pada 'peta' teoretis."
+          ]
+        },
+        {
+          num: 3,
+          deptId: "LAYER-01",
+          stage: "LAPISAN I // PERSEPSI & KESADARAN",
+          title: "BIAS KOGNITIF & ILUSI KENDALI",
+          vizType: "waves",
+          vizTitle: "Interferensi Sinyal: Nalar Sadar (System 2) vs Bias Bawah Sadar (System 1)",
+          topics: [
+            "System 1 & System 2", "Confirmation Bias", "Illusion of Control",
+            "Availability Heuristic", "Anchoring Effect", "Narrative Fallacy",
+            "Rasionalisasi Pasca-Keputusan", "Audit Kognitif"
+          ],
+          essay: "Kita sering merasa sebagai kapten yang memegang kemudi penuh atas kapal pikiran kita. Namun psikologi kognitif menyingkap bahwa 90% keputusan diambil lebih dulu oleh mekanisme cepat dan emosional di balik layar kesadaran, sementara nalar sadar kita baru muncul belakangan sebagai pengacara yang menyusun alasan logis untuk membenarkan pilihan tersebut.",
+          caseStudy: {
+            title: "Narrative Fallacy dalam Menganalisis Keberhasilan & Kegagalan",
+            summary: "Setelah sebuah peristiwa terjadi, pikiran manusia secara otomatis merangkai cerita sebab-akibat yang rapi di layar ingatan, menghapus peran faktor acak dan titik buta yang sebenarnya bekerja di balik layar.",
+            lesson: "Kerendahan hati intelektual dimulai saat kita menyadari bahwa pikiran kita gemar mengarang cerita yang nyaman."
+          },
+          practical: [
+            "Tuliskan satu keyakinan kuat Anda, lalu paksa diri menulis 3 argumen terkuat yang membantahnya.",
+            "Amati momen ketika Anda membela keputusan impulsif dengan alasan yang terdengar rasional.",
+            "Identifikasi 'jangkar' (anchor) informasi pertama yang memengaruhi penilaian Anda minggu ini.",
+            "Buat jeda sebelum bereaksi terhadap berita yang memicu kemarahan instan."
+          ]
+        },
+        {
+          num: 4,
+          deptId: "LAYER-01",
+          stage: "LAPISAN I // PERSEPSI & KESADARAN",
+          title: "BAYANG-BAYANG BATIN (PERSONA & SHADOW)",
+          vizType: "waves",
+          vizTitle: "Spektrum Kesadaran: Persona Permukaan vs Arus Bawah Sadar (Shadow)",
+          topics: [
+            "Arketipe Persona", "The Shadow (Bayang-Bayang)", "Proyeksi Psikologis",
+            "Mekanisme Pertahanan Ego", "Luka Batin Tersembunyi", "Cermin Relasi",
+            "Integrasi Diri", "Kejujuran Radikal"
+          ],
+          essay: "Di dalam jiwa setiap manusia terdapat layar depan yang disebut Persona—wajah ramah, kompeten, dan terhormat yang kita sajikan kepada dunia. Namun di balik layar kesadaran itu bersemayam Shadow: sisi ketakutan, iri hati, trauma, dan hasrat yang kita tekan. Apa yang tidak kita sadari di balik layar batin akan muncul di layar kehidupan luar sebagai 'takdir' yang berulang atau sifat orang lain yang paling kita benci.",
+          caseStudy: {
+            title: "Fenomena Proyeksi Emosional dalam Konflik Interpersonal",
+            summary: "Seseorang yang menekan rasa tidak aman di dalam dirinya sering kali melihat orang lain sebagai ancaman atau sombong—bukan karena fakta objektif, melainkan karena layar luar memantulkan proyeksi batinnya sendiri.",
+            lesson: "Mengenali apa yang bersembunyi di balik layar batin menghentikan siklus menyalahkan panggung luar."
+          },
+          practical: [
+            "Catat satu sifat orang lain yang paling memicu emosi Anda, lalu periksa apakah bayangannya ada di dalam diri.",
+            "Bedakan antara keinginan tulus jiwa Anda dengan tuntutan Persona demi pujian orang lain.",
+            "Luangkan 10 menit hening tanpa distraksi layar untuk mengamati arus pikiran yang muncul.",
+            "Tuliskan satu ketakutan tersembunyi yang selama ini memengaruhi keberanian Anda melangkah."
+          ]
+        },
+        {
+          num: 5,
+          deptId: "LAYER-02",
+          stage: "LAPISAN II // PANGGUNG SOSIAL & NARASI",
+          title: "DRAMATURGI KEHIDUPAN (FRONT STAGE VS BACK STAGE)",
+          vizType: "layers",
+          vizTitle: "Arsitektur Panggung Sosial: Front Stage, Tirai & Back Stage",
+          topics: [
+            "Teori Dramaturgi Goffman", "Panggung Depan (Front Stage)", "Panggung Belakang (Back Stage)",
+            "Manajemen Kesan", "Naskah Sosial", "Topeng Profesional",
+            "Ruang Ganti Psikologis", "Keaslian di Tengah Teater"
+          ],
+          essay: "Sosiolog Erving Goffman memandang pergaulan manusia sebagai pementasan teater raksasa. Setiap ruang tamu, ruang rapat, dan beranda digital adalah Panggung Depan tempat aktor mengatur nada suara, ekspresi, dan kostum agar sesuai naskah yang diharapkan penonton. Namun makna sesungguhnya dari sebuah keputusan hampir selalu dirumuskan di Panggung Belakang—di ruang sunyi tempat topeng dilepas dan kalkulasi jujur dibicarakan.",
+          caseStudy: {
+            title: "Perbedaan Bahasa Konferensi Pers vs Notulen Rapat Tertutup",
+            summary: "Di depan kamera, dua pihak yang berseteru berbicara dengan bahasa diplomasi dan kepedulian publik; di balik pintu tertutup, negosiasi berpusat pada pembagian risiko, pengaruh, dan kompromi pragmatis.",
+            lesson: "Orang bijak menghargai etika panggung depan, namun tidak pernah tertipu menganggapnya sebagai keseluruhan cerita."
+          },
+          practical: [
+            "Amati perubahan bahasa tubuh dan kosakata Anda saat berpindah dari ruang publik ke ruang privat.",
+            "Dalam setiap negosiasi atau kerja sama, tanyakan: 'Apa kepentingan nyata di panggung belakang?'",
+            "Pilih dengan sadar peran sosial yang Anda mainkan tanpa kehilangan identitas inti di baliknya.",
+            "Bangun lingkaran kecil sahabat di mana Anda tidak perlu mengenakan kostum panggung depan."
+          ]
+        },
+        {
+          num: 6,
+          deptId: "LAYER-02",
+          stage: "LAPISAN II // PANGGUNG SOSIAL & NARASI",
+          title: "SIMULAKRA & HIPERREALITAS",
+          vizType: "layers",
+          vizTitle: "Empat Tahap Citra Baudrillard: Dari Cerminan Realitas ke Simulakra Murni",
+          topics: [
+            "Simulakra (Simulacra)", "Hiperrealitas", "Tanda Tanpa Rujukan",
+            "Citra Menggantikan Substansi", "Gaya Hidup Terkurasi", "Ilusi Kelimpahan",
+            "Peta Mendahului Wilayah", "Kembali ke Substansi"
+          ],
+          essay: "Jean Baudrillard menjelaskan bahwa dunia modern telah melampaui sekadar penipuan biasa; kita hidup dalam Hiperrealitas, di mana tiruan dan citra di layar terasa jauh lebih memikat daripada kenyataan aslinya. Seseorang bisa tampak kaya raya lewat kredit dan foto terkurasi, tampak bijak lewat kutipan salin-tempel, atau tampak bahagia lewat filter digital—membangun istana megah di atas layar yang kosong di baliknya.",
+          caseStudy: {
+            title: "Gelembung Citra Korporasi & Produk Tanpa Fondasi Riil",
+            summary: "Sejarah mencatat berbagai perusahaan dan figur publik yang membangun valuasi raksasa hanya bermodalkan narasi visioner dan tampilan panggung futuristik, sebelum runtuh ketika realitas operasional di balik layar terungkap.",
+            lesson: "Di era hiperrealitas, ketahanan sejati dimiliki oleh mereka yang membangun substansi di balik layar."
+          },
+          practical: [
+            "Evaluasi aset, keterampilan, dan relasi Anda: mana yang bernilai di layar citra vs bernilai saat krisis?",
+            "Kurangi konsumsi konten pamer gaya hidup yang memicu perbandingan semu.",
+            "Fokus memperkuat fondasi kompetensi yang tidak terlihat orang lain (deep work).",
+            "Uji setiap tawaran atau klaim spektakuler dengan memeriksa bukti operasional di baliknya."
+          ]
+        },
+        {
+          num: 7,
+          deptId: "LAYER-02",
+          stage: "LAPISAN II // PANGGUNG SOSIAL & NARASI",
+          title: "MANUFAKTUR KONSENSUS & BINGKAI BERITA",
+          vizType: "layers",
+          vizTitle: "Filter Informasi: Peristiwa Mentah → Ruang Redaksi → Layar Opini Publik",
+          topics: [
+            "Framing & Agenda Setting", "Manufacturing Consent", "Jendela Overton",
+            "Rekayasa Emosi Massa", "Distraksi Publik", "Asimetri Informasi",
+            "Narasi Tunggal vs Konteks", "Literasi Media Kritis"
+          ],
+          essay: "Layar berita tidak pernah menampilkan seluruh peristiwa dunia; ia adalah sorot lampu panggung yang diarahkan pada sudut tertentu sambil membiarkan panggung lainnya gelap gulita. Melalui pemilihan diksi (framing), pengulangan narasi, dan pengaturan batas wacana yang dianggap 'wajar' (Jendela Overton), persepsi jutaan orang dapat digiring tanpa perlu paksaan fisik.",
+          caseStudy: {
+            title: "Anatomi Siklus Kepanikan Media & Pergeseran Fokus Publik",
+            summary: "Sebuah isu emosional dapat mendominasi seluruh layar informasi selama dua minggu hingga memicu reaksi massa, lalu menghilang seketika begitu isu baru dimunculkan—sementara kebijakan strategis disahkan tanpa sorotan.",
+            lesson: "Ketika seluruh layar menyorot satu arah dengan kemarahan seragam, periksa apa yang sedang terjadi di sisi lain panggung."
+          },
+          practical: [
+            "Bandingkan cara 3 sumber berita berbeda membingkai satu peristiwa yang sama.",
+            "Tanyakan dua pertanyaan kunci setiap membaca berita viral: 'Siapa yang diuntungkan?' dan 'Apa yang terlewat?'",
+            "Bedakan antara fakta kronologis dan kata sifat emosional dalam sebuah laporan.",
+            "Batasi paparan berita sensasional yang memicu kecemasan tanpa memberi pemahaman struktural."
+          ]
+        },
+        {
+          num: 8,
+          deptId: "LAYER-02",
+          stage: "LAPISAN II // PANGGUNG SOSIAL & NARASI",
+          title: "TEATER MORALITAS & SIMBOL STATUS",
+          vizType: "layers",
+          vizTitle: "Struktur Simbolik: Sinyal Kebajikan Permukaan vs Insentif Nyata",
+          topics: [
+            "Signaling Theory", "Virtue Signaling", "Simbol Status Sosial",
+            "Insentif Tersembunyi", "Kepatuhan Formal vs Etika", "Slogan vs Tindakan",
+            "Integritas Tanpa Penonton", "Membaca Karakter"
+          ],
+          essay: "Dalam biologi evolusioner maupun ekonomi, makhluk hidup menggunakan sinyal (signaling) untuk menunjukkan kekuatan atau kebaikan kepada lingkungan. Di layar sosial manusia, bahasa moral yang lantang dan simbol kemewahan sering kali berfungsi sebagai topeng untuk menutupi kerentanan atau mengejar keuntungan tersembunyi. Ukuran sejati integritas seseorang bukanlah apa yang ia ucapkan di atas podium terang, melainkan bagaimana ia bersikap saat tidak ada satu pun layar yang merekam.",
+          caseStudy: {
+            title: "Paradoks Filantropi Pencitraan vs Tata Kelola Korporasi",
+            summary: "Beberapa institusi historis menggunakan kampanye moral dan donasi publik di layar depan untuk membangun perisai reputasi, sementara di balik layar tetap menjalankan praktik yang merugikan publik.",
+            lesson: "Nilai manusia dan lembaga bukan dari slogan di dinding depan, melainkan dari konsistensi perbuatan saat sunyi."
+          },
+          practical: [
+            "Perhatikan konsistensi antara ucapan seseorang di depan umum dengan perlakuannya kepada pihak yang lemah.",
+            "Audit motivasi pribadi sebelum membagikan kebaikan di ruang publik.",
+            "Pelajari teori insentif (Charlie Munger): 'Tunjukkan insentifnya, maka akan terlihat hasilnya.'",
+            "Latih melakukan satu kebaikan atau perbaikan kualitas kerja tanpa menceritakannya kepada siapa pun."
+          ]
+        },
+        {
+          num: 9,
+          deptId: "LAYER-03",
+          stage: "LAPISAN III // ALGORITMA & PERHATIAN",
+          title: "CERMIN DUA ARAH DI GENGGAMAN",
+          vizType: "algorithm",
+          vizTitle: "Arsitektur Cermin Dua Arah: Input Perilaku → Profil Psikometrik → Kurasi Layar",
+          topics: [
+            "Cermin Dua Arah Digital", "Jejak Data Perilaku", "Profil Psikometrik",
+            "Prediksi Keinginan", "Asimetri Pengawasan", "Ilusi Kebebasan Memilih",
+            "Kedaulatan Perhatian", "Higiene Digital"
+          ],
+          essay: "Layar ponsel pintar di tangan manusia abad ke-21 adalah perwujudan paling harfiah dari 'layar di balik layar'. Di permukaan kaca yang licin, pengguna merasa bebas mengetuk, menggulir, dan memilih apa yang ingin dilihat. Namun di balik kaca itu, ribuan parameter pembelajaran mesin mencatat jeda milidetik tatapan mata, kecepatan guliran jari, jam kesepian malam, dan pemicu emosi Anda—lalu merakit cermin yang memantulkan kembali kelemahan kita sendiri.",
+          caseStudy: {
+            title: "Bagaimana Sistem Rekomendasi Memprediksi Perubahan Emosi Pengguna",
+            summary: "Analisis telemetri interaksi menunjukkan bahwa perubahan halus pada ritme pengetikan, waktu akses dini hari, dan durasi berhenti pada topik tertentu sudah cukup bagi mesin di balik layar untuk memetakan kerentanan psikologis pengguna.",
+            lesson: "Jika Anda tidak sadar bagaimana layar memetakan perhatian Anda, pilihan Anda perlahan menjadi hasil kurasi mesin."
+          },
+          practical: [
+            "Matikan seluruh notifikasi non-esensial agar Anda yang menentukan kapan membuka layar, bukan sebaliknya.",
+            "Amati bagaimana satu klik impulsif langsung mengubah seluruh komposisi beranda Anda dalam hitungan menit.",
+            "Tetapkan zona bebas layar (1 jam setelah bangun dan 1 jam sebelum tidur).",
+            "Gunakan perangkat sebagai alat produksi dan riset, bukan mesin pelarian emosi."
+          ]
+        },
+        {
+          num: 10,
+          deptId: "LAYER-03",
+          stage: "LAPISAN III // ALGORITMA & PERHATIAN",
+          title: "EKONOMI DOPAMIN & REKAYASA KEBIASAAN",
+          vizType: "algorithm",
+          vizTitle: "Siklus Dopamin: Pemicu → Antisipasi → Imbalan Variabel → Loop Tanpa Ujung",
+          topics: [
+            "Ekonomi Atensi", "Variable Reward Schedule", "Loop Dopamin",
+            "Infinite Scroll", "Kelelahan Kognitif", "Fragmentasi Fokus",
+            "Deep Work vs Shallow Distraction", "Detoks Stimulasi"
+          ],
+          essay: "Di balik antarmuka aplikasi yang berwarna cerah dan minimalis, bekerja prinsip psikologi perilaku yang sama dengan mesin slot: imbalan variabel tak terduga (variable rewards). Dopamin tidak dilepaskan saat kita menemukan kepuasan, melainkan saat otak mengantisipasi kejutan berikutnya di balik layar. Akibatnya, perhatian manusia terpecah menjadi serpihan detik, kehilangan kemampuan menyelami pemikiran yang dalam.",
+          caseStudy: {
+            title: "Eksperimen Kotak Skinner & Transformasi Desain Antarmuka Modern",
+            summary: "Penelitian B.F. Skinner membuktikan bahwa subjek akan menekan tuas jauh lebih obsesif ketika hadiah diberikan secara acak dibandingkan secara teratur—prinsip yang kini tertanam di balik fitur tarik-untuk-menyegarkan (pull-to-refresh).",
+            lesson: "Menguasai kembali fokus mendalam adalah keunggulan langka di era fragmentasi perhatian."
+          },
+          practical: [
+            "Ubah tampilan layar ponsel menjadi mode hitam-putih (grayscale) selama 3 hari untuk merasakan penurunan daya tarik impulsif.",
+            "Blokir waktu 90 menit setiap hari untuk fokus tunggal tanpa berpindah tab.",
+            "Kenali pemicu kebosanan yang membuat tangan otomatis meraih layar.",
+            "Ganti kebiasaan menggulir pasif dengan membaca buku utuh atau menulis catatan."
+          ]
+        },
+        {
+          num: 11,
+          deptId: "LAYER-03",
+          stage: "LAPISAN III // ALGORITMA & PERHATIAN",
+          title: "RUANG GEMA & ILUSI KEBENARAN MAYORITAS",
+          vizType: "algorithm",
+          vizTitle: "Dinamika Filter Bubble: Konfirmasi Berulang → Polarisasi → Realitas Terpisah",
+          topics: [
+            "Filter Bubble", "Echo Chamber (Ruang Gema)", "Polarisasi Algoritmik",
+            "Ilusi Konsensus Semu", "Bias Konfirmasi Kolektif", "Dinding Kaca Informasi",
+            "Sintesis Lintas Perspektif", "Kemandirian Berpikir"
+          ],
+          essay: "Ketika dua orang duduk berdampingan dan membuka layar ponsel masing-masing, mereka sesungguhnya sedang menatap dua alam semesta informasi yang sama sekali berbeda. Algoritma di balik layar menyuguhkan apa yang paling selaras dengan kecenderungan lama masing-masing pengguna, menciptakan Ruang Gema yang membuat setiap kelompok merasa bahwa seluruh dunia setuju dengan mereka—dan siapa pun di luar dinding kaca itu tampak tidak masuk akal.",
+          caseStudy: {
+            title: "Terbelahnya Persepsi Publik dalam Krisis Sosial & Pasar",
+            summary: "Dalam berbagai fenomena sosial maupun euforia investasi, kelompok yang terkurung di dalam satu ruang gema gagal melihat sinyal peringatan dini karena algoritma terus menyaring keluar data yang bertentangan.",
+            lesson: "Kebenaran jarang tinggal di dalam ruang gema yang hanya memantulkan suara kita sendiri."
+          },
+          practical: [
+            "Secara sengaja ikuti pemikir atau analis kredibel yang memiliki pandangan berseberangan dengan Anda.",
+            "Gunakan mode penyamaran atau mesin pencari netral saat melakukan riset awal suatu topik.",
+            "Waspadai kalimat 'semua orang juga tahu'—periksa apakah itu fakta luas atau sekadar gema lingkaran Anda.",
+            "Latih merangkum argumen pihak lawan dengan adil sebelum mengkritiknya."
+          ]
+        },
+        {
+          num: 12,
+          deptId: "LAYER-03",
+          stage: "LAPISAN III // ALGORITMA & PERHATIAN",
+          title: "KODE SUMBER DI BALIK ANTARMUKA",
+          vizType: "algorithm",
+          vizTitle: "Lapisan Sistem: Antarmuka Visual (UI) → Logika Bisnis → Kode & Protokol",
+          topics: [
+            "Lapisan Abstraksi Sistem", "User Interface vs Backend Logic", "Arsitektur Protokol",
+            "Literasi Sistemik", "Dari Konsumen ke Arsitek", "Automasi & Agen Cerdas",
+            "Transparansi Algoritma", "Kedaulatan Teknologi"
+          ],
+          essay: "Setiap layar aplikasi yang indah hanyalah lapisan kulit terluar (frontend) dari ribuan baris logika, basis data, dan protokol yang bekerja diam-diam di balik layar (backend). Manusia terbagi dua: mereka yang hanya menjadi penonton pasif di atas permukaan tombol, dan mereka yang memahami struktur sistem di baliknya sehingga mampu merancang, memodifikasi, dan mengendalikan alatnya sendiri.",
+          caseStudy: {
+            title: "Perbedaan Pengguna Ritel vs Pembangun Infrastruktur Digital",
+            summary: "Saat mayoritas orang sekadar bereaksi terhadap tampilan visual di layar, para insinyur dan pemikir sistemik membaca alur data, API, dan arsitektur insentif yang menentukan bagaimana layar itu berperilaku.",
+            lesson: "Memahami cara kerja di balik antarmuka mengubah Anda dari objek sistem menjadi subjek yang berdaulat."
+          },
+          practical: [
+            "Biasakan bertanya 'Bagaimana mekanisme di balik layar ini bekerja?' setiap menggunakan layanan digital atau finansial.",
+            "Pelajari dasar logika sistem, struktur data, dan otomasi untuk meningkatkan kemandirian kerja.",
+            "Dokumentasikan alur kerja pribadi Anda menjadi sistem terstruktur, bukan sekadar reaksi harian.",
+            "Bangun aset pengetahuan dan perangkat milik sendiri yang tidak bergantung pada satu platform."
+          ]
+        },
+        {
+          num: 13,
+          deptId: "LAYER-04",
+          stage: "LAPISAN IV // PASAR, MODAL & KEKUASAAN",
+          title: "GRAFIK HARGA VS ALIRAN LIKUIDITAS",
+          vizType: "liquidity",
+          vizTitle: "Permukaan Candlestick vs Kedalaman Order Book, Absorption & Dark Liquidity",
+          topics: [
+            "Candlestick Sebagai Jejak", "Kedalaman Order Book", "Buy-Side & Sell-Side Liquidity",
+            "Akumulasi & Distribusi", "Absorption Institusional", "Dark Pools & Block Trades",
+            "Liquidity Sweep", "Membaca Niat di Balik Harga"
+          ],
+          essay: "Di layar perdagangan finansial, jutaan mata terpaku pada garis harga dan batang candlestick yang berkedip setiap detik. Namun grafik harga hanyalah layar proyeksi; penggerak sebenarnya di balik layar adalah pertarungan likuiditas antara pelaku institusional yang membutuhkan volume besar untuk mengisi posisi tanpa menggerakkan harga terlalu dini, serta klaster pesanan ritel yang sering menjadi bahan bakar likuiditas.",
+          caseStudy: {
+            title: "Anatomi Liquidity Sweep & Akumulasi Tersembunyi di Balik Breakout Palsu",
+            summary: "Ketika harga menembus batas resistensi yang terlihat jelas oleh semua orang di layar grafik lalu berbalik turun tajam, yang terjadi di balik layar adalah penyerapan pesanan beli agresif oleh penyedia likuiditas besar yang mendistribusikan posisinya.",
+            lesson: "Jangan hanya melihat ke mana harga bergerak di layar; baca di mana likuiditas terkumpul dan siapa yang menyerapnya."
+          },
+          practical: [
+            "Bandingkan pergerakan harga dengan volume transaksi dan kedalaman antrean bid-ask.",
+            "Identifikasi area klaster likuiditas (Equal Highs / Equal Lows) sebelum mengambil keputusan.",
+            "Hindari mengejar pergerakan impulsif setelah berita rilis tanpa konfirmasi struktur likuiditas.",
+            "Catat perbedaan antara pergerakan harga yang didukung volume nyata dan pergerakan tipis."
+          ]
+        },
+        {
+          num: 14,
+          deptId: "LAYER-04",
+          stage: "LAPISAN IV // PASAR, MODAL & KEKUASAAN",
+          title: "PANGGUNG POLITIK & ARSITEKTUR KEPENTINGAN",
+          vizType: "liquidity",
+          vizTitle: "Dinamika Kebijakan: Panggung Retorika vs Lobi, Anggaran & Struktur Modal",
+          topics: [
+            "Ekonomi Politik", "Retorika vs Alokasi Anggaran", "Regulatory Capture",
+            "Rent-Seeking Behavior", "Lobi & Jaringan Kepentingan", "Konsentrasi Sumber Daya",
+            "Transparansi Publik", "Analisis Kebijakan Objektif"
+          ],
+          essay: "Layar politik sering menampilkan pertarungan ideologi dan pidato penuh semangat di hadapan publik. Namun di balik layar pengambilan kebijakan, bahasa yang digunakan jauh lebih tenang dan terukur: alokasi anggaran negara, hak konsesi sumber daya, insentif pajak, serta keseimbangan kekuatan antara negara, korporasi, dan modal. Mengikuti aliran anggaran dan regulasi jauh lebih jujur daripada sekadar mendengar janji di podium.",
+          caseStudy: {
+            title: "Studi Ekonomi Politik Mengenai Regulatory Capture",
+            summary: "Literatur ekonomi politik menunjukkan bahwa lembaga pengawas dapat perlahan mengadopsi sudut pandang industri yang diawasinya ketika asimetri keahlian dan lobi jangka panjang bekerja tanpa pengawasan publik yang kuat.",
+            lesson: "Untuk memahami arah kebijakan, periksa struktur insentif ekonomi di balik pasal regulasi."
+          },
+          practical: [
+            "Bandingkan pidato kebijakan publik dengan rincian realisasi anggaran atau isi peraturan teknisnya.",
+            "Pisahkan secara disiplin antara fakta dokumen publik, analisis struktural, dan dugaan.",
+            "Pelajari dampak perubahan regulasi sektoral terhadap peta persaingan industri.",
+            "Jaga kejernihan analitis tanpa terjebak fanatisme partisan di permukaan."
+          ]
+        },
+        {
+          num: 15,
+          deptId: "LAYER-04",
+          stage: "LAPISAN IV // PASAR, MODAL & KEKUASAAN",
+          title: "ILUSI UANG, UTANG & LIKUIDITAS GLOBAL",
+          vizType: "liquidity",
+          vizTitle: "Transmisi Moneter: Neraca Bank Sentral (QE/QT) → Arus Modal → Harga Aset",
+          topics: [
+            "Hakikat Uang Fiat & Kredit", "Ekspansi Neraca Bank Sentral", "Quantitative Easing & Tightening",
+            "Suku Bunga Sebagai Harga Uang", "Siklus Utang Jangka Panjang", "Inflasi & Daya Beli",
+            "Arus Modal Lintas Negara", "Ketahanan Nilai Aset"
+          ],
+          essay: "Sebagian besar manusia memandang uang sebagai benda tetap yang nilainya konstan di layar rekening. Padahal di balik layar sistem keuangan modern, uang diciptakan melalui ekspansi kredit perbankan dan dikendalikan kuantitasnya oleh neraca bank sentral. Ketika keran likuiditas global dibuka (QE), hampir semua harga aset naik di layar; ketika keran diketatkan (QT), ilusi kekayaan yang ditopang utang murah mulai surut.",
+          caseStudy: {
+            title: "Siklus Likuiditas Global 2020–2024 & Dampaknya pada Valuasi Aset",
+            summary: "Ekspansi neraca bank sentral utama dunia secara serentak pada 2020 mendorong lonjakan valuasi luas di berbagai kelas aset, diikuti penyesuaian tajam ketika suku bunga acuan dinaikkan untuk meredam inflasi.",
+            lesson: "Memahami siklus likuiditas makro membantu menjaga daya beli dan menghindari euforia di puncak siklus."
+          },
+          practical: [
+            "Pantau arah suku bunga kebijakan dan tren neraca bank sentral utama sebagai kompas makro.",
+            "Bedakan pertumbuhan nilai riil dari kenaikan nominal yang sekadar didorong inflasi moneter.",
+            "Jaga rasio utang pribadi tetap sehat terhadap arus kas konservatif.",
+            "Diversifikasikan aset melampaui sekadar simpanan tunai jangka panjang."
+          ]
+        },
+        {
+          num: 16,
+          deptId: "LAYER-04",
+          stage: "LAPISAN IV // PASAR, MODAL & KEKUASAAN",
+          title: "JARINGAN TERSEMBUNYI & JEJAK TRANSAKSI",
+          vizType: "network",
+          vizTitle: "Pemetaan Struktur Berlapis: Entitas Permukaan → Holding → Beneficial Owner",
+          topics: [
+            "Struktur Perusahaan Induk", "Kepemilikan Silang & Piramida", "Beneficial Ownership (UBO)",
+            "Akuntansi Forensik", "Arus Kas vs Laba Akuntansi", "Open-Source Intelligence (OSINT)",
+            "Verifikasi Bukti Empiris", "Etika Investigasi"
+          ],
+          essay: "Di dunia korporasi dan keuangan tingkat lanjut, nama merek yang tampil di layar publik sering kali hanyalah ujung paling depan dari rangkaian entitas induk, kepemilikan silang, dan struktur perwalian. Melalui akuntansi forensik dan intelijen sumber terbuka (OSINT), seorang peneliti belajar membaca laporan arus kas, catatan kaki laporan keuangan, dan registri kepemilikan untuk melihat arsitektur nyata di balik permukaan—dengan tetap berpegang teguh pada etika verifikasi bukti.",
+          caseStudy: {
+            title: "Pentingnya Arus Kas Operasi dalam Mendeteksi Anomali Laporan Keuangan",
+            summary: "Dalam berbagai studi kasus historis, perusahaan yang tampak mencatat pertumbuhan laba gemilang di layar laporan laba-rugi ternyata mengalami defisit arus kas operasi yang terus melebar di balik layar.",
+            lesson: "Laba akuntansi adalah opini berdasarkan asumsi pencatatan; arus kas adalah fakta yang jauh lebih sulit direkayasa."
+          },
+          practical: [
+            "Selalu bandingkan Laba Bersih dengan Arus Kas Operasi (Operating Cash Flow) saat menilai kesehatan entitas.",
+            "Baca catatan kaki laporan keuangan terkait transaksi pihak berelasi dan kewajiban kontinjensi.",
+            "Terapkan standar disiplin: pisahkan Fakta Terverifikasi, Analisis, dan Hipotesis.",
+            "Gunakan sumber resmi keterbukaan informasi publik sebelum mempercayai rumor pasar."
+          ]
+        },
+        {
+          num: 17,
+          deptId: "LAYER-05",
+          stage: "LAPISAN V // MENEMBUS LAYAR & KEBEBASAN BATIN",
+          title: "EPISTEMOLOGI KERAGUAN YANG JERNIH",
+          vizType: "network",
+          vizTitle: "Saringan Kebenaran: Klaim Permukaan → Verifikasi Sumber → Konteks → Sintesis",
+          topics: [
+            "Keraguan Metodologis", "Fakta vs Interpretasi", "Skeptisisme Sehat vs Sinisme",
+            "Triangulasi Sumber", "Prinsip Pertama (First Principles)", "Kerendahan Hati Epistemik",
+            "Kejernihan Nalar", "Anti-Dogmatisme"
+          ],
+          essay: "Menyadari bahwa dunia penuh layar di balik layar membawa dua persimpangan jalan: jalan pertama adalah sinisme gelap yang mencurigai segala sesuatu tanpa bukti (paranoia), sedangkan jalan kedua adalah kejernihan epistemik—kemampuan menyaring informasi dengan tenang, membedakan mana fakta primer, mana opini, dan mana proyeksi, tanpa kehilangan rasa percaya pada kebenaran yang teruji.",
+          caseStudy: {
+            title: "Metode Berpikir First Principles dalam Membedah Masalah Kompleks",
+            summary: "Alih-alih meniru asumsi yang beredar di permukaan layar sosial, pemikir prinsip pertama memecah persoalan hingga ke kebenaran dasar yang paling fundamental lalu membangun solusi dari bawah ke atas.",
+            lesson: "Tujuan menyingkap layar bukan untuk membenci dunia, melainkan untuk melihatnya dengan mata yang jernih dan adil."
+          },
+          practical: [
+            "Terapkan aturan 3 lapisan setiap menerima informasi penting: Apa faktanya? Apa konteksnya? Apa motif penyampainya?",
+            "Latih mengatakan 'Saya belum memiliki cukup data untuk menyimpulkan' dengan tenang.",
+            "Bedakan antara skeptisisme ilmiah (meminta bukti) dengan sinisme emosional (menolak semua hal).",
+            "Gunakan pendekatan First Principles untuk mengevaluasi ulang satu target hidup Anda tahun ini."
+          ]
+        },
+        {
+          num: 18,
+          deptId: "LAYER-05",
+          stage: "LAPISAN V // MENEMBUS LAYAR & KEBEBASAN BATIN",
+          title: "MENJADI PENGAMAT DI BALIK LAYAR (LUCID OBSERVER)",
+          vizType: "waves",
+          vizTitle: "Transformasi Kesadaran: Reaksi Otomatis → Jeda Kesadaran → Pengamat Jernih",
+          topics: [
+            "Metakognisi", "Lucid Observer (Saksi Batin)", "Ruang Antara Stimulus & Respons",
+            "Detasemen Sehat", "Ketenangan di Tengah Badai", "Penguasaan Emosi",
+            "Kesadaran Hadir Utuh", "Kedaulatan Batin"
+          ],
+          essay: "Ketika seseorang menonton film yang menegangkan dan lupa bahwa ia sedang duduk di kursi bioskop, jantungnya berdebar panik seolah ia sendiri yang dikejar di dalam layar. Begitu ia ingat bahwa gambar itu hanyalah cahaya di atas layar putih, ketenangannya kembali seketika tanpa harus mematikan filmnya. Menjadi Lucid Observer berarti hadir sepenuhnya dalam drama kehidupan, namun kesadaran inti Anda duduk tenang di kursi pengamat di balik layar.",
+          caseStudy: {
+            title: "Ruang Kebebasan Viktor Frankl Antara Stimulus dan Respons",
+            summary: "Di tengah situasi eksternal paling ekstrem sekalipun, manusia tetap memiliki satu ruang terakhir yang tidak dapat dirampas oleh panggung luar: kebebasan memilih sikap batin di balik layar kesadarannya.",
+            lesson: "Anda tidak selalu bisa mengendalikan gambar apa yang muncul di layar dunia, tetapi Anda selalu berdaulat atas cara meresponsnya."
+          },
+          practical: [
+            "Saat emosi kuat muncul, ucapkan dalam hati: 'Saya sedang mengamati rasa marah/cemas muncul' alih-alih 'Saya marah'.",
+            "Latih pernapasan sadar selama 2 menit sebelum mengambil keputusan finansial atau personal yang besar.",
+            "Amati pikiran Anda seperti awan yang melintas di langit—langit tidak pernah terluka oleh bentuk awan.",
+            "Evaluasi harian: momen mana hari ini Anda bertindak sebagai pengamat sadar vs bereaksi otomatis?"
+          ]
+        },
+        {
+          num: 19,
+          deptId: "LAYER-05",
+          stage: "LAPISAN V // MENEMBUS LAYAR & KEBEBASAN BATIN",
+          title: "FANA-NYA PANGGUNG & KEKALNYA MAKNA",
+          vizType: "waves",
+          vizTitle: "Dimensi Eksistensial: Waktu Fana di Permukaan vs Nilai Abadi di Balik Tirai",
+          topics: [
+            "Kefanaan Panggung Dunia", "La'ibun wa Lahwun (Sendau Gurau)", "Perspektif Sub Specie Aeternitatis",
+            "Makna di Balik Ujian", "Melepas Kemelekatan Semu", "Warisan Karakter",
+            "Kebijaksanaan Lintas Zaman", "Kedamaian Eksistensial"
+          ],
+          essay: "Dalam khazanah hikmah spiritual Timur maupun filsafat klasik, kehidupan dunia sering digambarkan sebagai panggung persinggahan sementara—tempat cahaya bayangan silih berganti antara kejayaan dan keruntuhan, pujian dan celaan. Menyadari bahwa panggung ini sementara tidak membuat kita malas berkarya; justru kesadaran itu membebaskan kita dari ketakutan berlebihan terhadap kehilangan hal-hal yang fana, sehingga kita dapat mencintai dan berbuat baik dengan tulus.",
+          caseStudy: {
+            title: "Refleksi Kaisar Marcus Aurelius dalam 'Meditations'",
+            summary: "Sebagai penguasa kekaisaran terbesar di masanya, Marcus Aurelius setiap malam menulis pengingat bagi dirinya sendiri bahwa seluruh kemegahan istana, tepuk tangan senat, dan gelar kekuasaan hanyalah bayangan singkat di panggung waktu.",
+            lesson: "Ketika kita berdamai dengan kefanaan layar dunia, kita memperoleh keberanian tertinggi untuk hidup bermakna."
+          },
+          practical: [
+            "Tanyakan pada diri sendiri: 'Apakah masalah yang membuat saya cemas hari ini masih akan berarti 5 tahun lagi?'",
+            "Tulis 3 nilai atau warisan kebaikan yang ingin Anda tinggalkan di balik layar kehidupan.",
+            "Lepaskan kebutuhan untuk selalu dipahami atau dipuji oleh penonton di panggung luar.",
+            "Syukuri satu hal sederhana hari ini yang sering luput karena mata terlalu sibuk menatap layar ambisi."
+          ]
+        },
+        {
+          num: 20,
+          deptId: "LAYER-05",
+          stage: "LAPISAN V // MENEMBUS LAYAR & KEBEBASAN BATIN",
+          title: "HIDUP TANPA TERTIPU LAYAR",
+          vizType: "projection",
+          vizTitle: "Sintesis Paripurna: Mata Terbuka di Panggung Dunia, Hati Berpijak pada Hakikat",
+          topics: [
+            "Sintesis Lima Lapisan", "Kejernihan dalam Berkarya", "Kompas Etika & Nalar",
+            "Ketangguhan di Era Ilusi", "Membangun Substansi Nyata", "Kebebasan dari Manipulasi",
+            "Kebijaksanaan Praktis", "Menjadi Cahaya di Balik Layar"
+          ],
+          essay: "Di akhir perjalanan dua puluh bab ini, makna 'dunia ini hanyalah layar di balik layar' menemukan bentuknya yang paling utuh. Dunia bukan untuk dijauhi dengan ketakutan, melainkan untuk dibaca dengan mata yang terjaga. Anda kini memahami bahwa di balik warna ada cahaya, di balik topeng ada jiwa, di balik beranda ada algoritma, di balik grafik ada likuiditas, dan di balik seluruh panggung semesta ada kebenaran yang menuntut kejujuran hati. Melangkahlah di atas panggung dunia dengan tenang—tanpa pernah lagi tertipu oleh bayangannya.",
+          caseStudy: {
+            title: "Arsitek Kehidupan yang Terjaga: Memadukan Ketajaman Intelijensi & Kedalaman Hikmah",
+            summary: "Individu yang mampu membaca mekanisme pasar, teknologi, dan psikologi sosial secara tajam—sekaligus menjaga kejernihan batin dan integritas moral—tidak mudah goyah oleh gejolak narasi zaman.",
+            lesson: "Kemenangan sejati bukan menguasai layar orang lain, melainkan menguasai kesadaran di balik layar diri sendiri."
+          },
+          practical: [
+            "Susun Piagam Kejernihan Pribadi berisi 5 prinsip keputusan yang tidak boleh digadaikan oleh tekanan layar luar.",
+            "Tinjau kembali seluruh catatan refleksi Anda dari Bab 01 hingga Bab 20.",
+            "Terapkan lensa 'Layar di Balik Layar' dalam setiap proyek, investasi, dan hubungan sosial Anda.",
+            "Bagikan kejernihan dan ketenangan kepada lingkungan sekitar melalui karya nyata yang bermanfaat."
+          ]
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+         ---------------------------------------------------------------------- */
+      const STORAGE_KEY = "orixtron_layar_di_balik_layar_v1";
+
+      const defaultState = {
+        isOpen: false,
+        currentPage: "atlas-1",
+        activeTab: "theory",
+        completedChapters: [],
+        bookmarkedPage: null,
+        researchChecks: {},
+        researchNotes: {},
+        theme: "ivory",
+        thinkerFilter: "ALL",
+        vizSeed: 1
+      };
+
+      let appState = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultState };
+          return { ...defaultState, ...JSON.parse(raw) };
+        } catch (e) {
+          return { ...defaultState };
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (e) {}
+      }
+
+      const PAGE_SEQUENCE = ["atlas-1", "atlas-2", ...CHAPTERS.map(c => c.num)];
+
+      /* ----------------------------------------------------------------------
+         3. SPECIFIC CONCEPT LEXICON FOR TOPIC CARDS
+         ---------------------------------------------------------------------- */
+      const SPECIFIC_TOPIC_LEXICON = {
+        "Alegori Gua Plato": {
+          def: "Perumpamaan filosofis tentang para tahanan yang hanya melihat bayangan di dinding gua dan menganggapnya sebagai satu-satunya kenyataan.",
+          mech: "Di balik punggung para tahanan terdapat api dan benda-benda asli yang dipanggul; layar dinding hanya menampilkan proyeksi dua dimensi dari realitas yang lebih utuh.",
+          ind: "Selalu tanyakan: 'Api dan objek apa di belakang layar yang sedang memantulkan bayangan peristiwa ini?'"
+        },
+        "The Map is Not the Territory": {
+          def: "Prinsip semantik Alfred Korzybski bahwa representasi simbolik, angka, atau kata-kata tentang sesuatu bukanlah benda atau kenyataan itu sendiri.",
+          mech: "Pikiran manusia memadatkan realitas yang tak terbatas ke dalam label terbatas agar mudah diproses, namun sering lupa bahwa label tersebut hanyalah penyederhanaan.",
+          ind: "Jangan berhenti pada gelar, rating, atau grafik; verifikasi langsung substansi di lapangan."
+        },
+        "Teori Dramaturgi Goffman": {
+          def: "Kerangka sosiologi yang memandang interaksi manusia sebagai pementasan teater yang terbagi menjadi Panggung Depan dan Panggung Belakang.",
+          mech: "Di panggung depan, aktor mengelola kesan sesuai ekspektasi penonton; di panggung belakang, topeng dilepas dan strategi sebenarnya dirumuskan.",
+          ind: "Amati perbedaan antara pernyataan resmi di ruang publik dengan pola keputusan nyata di ruang tertutup."
+        },
+        "Simulakra (Simulacra)": {
+          def: "Salinan atau representasi yang tidak lagi memiliki rujukan pada realitas asli, namun beredar dan dipercaya sebagai kenyataan.",
+          mech: "Pengulangan citra di layar media menciptakan 'hiperrealitas' yang terasa lebih meyakinkan daripada fakta empiris.",
+          ind: "Uji setiap narasi populer dengan menelusuri sumber primer dan bukti fisik di baliknya."
+        },
+        "Cermin Dua Arah Digital": {
+          def: "Metafora layar perangkat modern yang tampak transparan bagi pengguna, namun sekaligus menjadi alat pengamatan balik oleh sistem di baliknya.",
+          mech: "Setiap jeda guliran, klik, dan pola waktu akses direkam untuk membangun profil psikometrik pengguna.",
+          ind: "Kendalikan jadwal interaksi dengan layar agar fokus tidak dikendalikan oleh notifikasi otomatis."
+        },
+        "Candlestick Sebagai Jejak": {
+          def: "Grafik harga di layar perdagangan hanyalah catatan visual dari transaksi yang telah terjadi, bukan penyebab pergerakan pasar.",
+          mech: "Di balik bentuk candle terdapat antrean buku order, penyerapan likuiditas institusional (absorption), dan eksekusi blok tersembunyi.",
+          ind: "Baca struktur likuiditas dan volume di balik candle sebelum mengambil keputusan posisi."
+        },
+        "Lucid Observer (Saksi Batin)": {
+          def: "Keadaan kesadaran terjaga di mana seseorang mampu mengamati pikiran, emosi, dan panggung dunia tanpa larut secara impulsif di dalamnya.",
+          mech: "Menciptakan jeda metakognitif antara rangsangan luar (layar peristiwa) dan respons batin sehingga keputusan lahir dari kejernihan.",
+          ind: "Latih mengamati munculnya emosi sebagai fenomena sementara di layar batin, bukan identitas mutlak."
+        },
+        "La'ibun wa Lahwun (Sendau Gurau)": {
+          def: "Konsep reflektif dalam tradisi hikmah Timur bahwa panggung kehidupan duniawi bersifat sementara seperti permainan sandiwara yang akan usai.",
+          mech: "Menyadari sifat sementara panggung dunia melepaskan manusia dari keserakahan dan ketakutan semu, mengarahkan energi pada makna yang kekal.",
+          ind: "Gunakan panggung dunia sebagai ladang amal, kejujuran, dan karya nyata tanpa diperbudak oleh gemerlapnya."
+        }
+      };
+
+      function getTopicDetail(chapter, topic) {
+        if (SPECIFIC_TOPIC_LEXICON[topic]) {
+          return SPECIFIC_TOPIC_LEXICON[topic];
+        }
+        const layer = LAYERS.find(l => l.id === chapter.deptId);
+        return {
+          def: `Di permukaan layar kehidupan, "${topic}" tampak sebagai fenomena biasa dalam ranah ${chapter.title.toLowerCase()}, yang sering diterima begitu saja tanpa dipertanyakan.`,
+          mech: `Namun di balik layar (${layer.name}), "${topic}" digerakkan oleh struktur persepsi, insentif tersembunyi, dan pola sebab-akibat yang membentuk bagaimana realitas itu dialami manusia.`,
+          ind: `Kunci kejernihan Bab ${String(chapter.num).padStart(2, "0")}: amati "${topic}" dengan memisahkan tampilan lahiriah di permukaan dari mekanisme penggerak di baliknya.`
+        };
+      }
+
+      /* ----------------------------------------------------------------------
+         4. DOM REFERENCES & THEME ENGINE
+         ---------------------------------------------------------------------- */
+      const coverStage = document.getElementById("cover-stage");
+      const bookCoverCard = document.getElementById("book-cover-card");
+      const bookWorkspace = document.getElementById("book-workspace");
+      const leftPageContent = document.getElementById("left-page-content");
+      const rightPageContent = document.getElementById("right-page-content");
+      const pageFlipLeaf = document.getElementById("page-flip-leaf");
+
+      function applyTheme(themeName) {
+        appState.theme = themeName;
+        document.body.classList.remove("theme-ivory", "theme-sepia", "theme-night");
+        document.body.classList.add(`theme-${themeName}`);
+
+        document.querySelectorAll(".theme-btn").forEach(btn => {
+          const isMatch = btn.getAttribute("data-theme-btn") === themeName;
+          btn.className = isMatch
+            ? "theme-btn px-2 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer bg-amber-500 text-slate-950"
+            : "theme-btn px-2 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer text-slate-300 hover:text-white";
+        });
+        saveState();
+        if (typeof appState.currentPage === "number" && appState.activeTab === "data") {
+          const ch = CHAPTERS.find(c => c.num === appState.currentPage);
+          if (ch) setTimeout(() => renderChapterVisualization(ch), 30);
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         5. 3D BOOK COVER OPEN / CLOSE TRANSITIONS
+         ---------------------------------------------------------------------- */
+      function openBook(targetPage) {
+        if (targetPage) appState.currentPage = targetPage;
+        appState.isOpen = true;
+        saveState();
+
+        bookCoverCard.classList.add("is-opening");
+        setTimeout(() => {
+          coverStage.classList.add("hidden");
+          bookWorkspace.classList.remove("hidden");
+          renderCurrentPage();
+          updateProgressUI();
+        }, 620);
+      }
+
+      function closeBookToCover() {
+        appState.isOpen = false;
+        saveState();
+        bookWorkspace.classList.add("hidden");
+        coverStage.classList.remove("hidden");
+        bookCoverCard.classList.remove("is-opening");
+        updateResumeButton();
+      }
+
+      function updateResumeButton() {
+        const resumeBtn = document.getElementById("btn-resume-book");
+        if (appState.bookmarkedPage || appState.completedChapters.length > 0 || appState.currentPage !== "atlas-1") {
+          resumeBtn.classList.remove("hidden");
+          const label = typeof appState.currentPage === "number"
+            ? `Lanjutkan Bab ${String(appState.currentPage).padStart(2, "0")}`
+            : (appState.currentPage === "atlas-2" ? "Lanjutkan Atlas II" : "Lanjutkan Kitab");
+          resumeBtn.textContent = label;
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         6. 3D PAGE TURN ANIMATION & NAVIGATION
+         ---------------------------------------------------------------------- */
+      let isFlipping = false;
+
+      function navigateToPage(targetPage, direction = "next") {
+        if (isFlipping || targetPage === appState.currentPage) return;
+        isFlipping = true;
+
+        pageFlipLeaf.classList.remove("flip-next", "flip-prev");
+        void pageFlipLeaf.offsetWidth;
+        pageFlipLeaf.classList.add(direction === "prev" ? "flip-prev" : "flip-next");
+
+        setTimeout(() => {
+          appState.currentPage = targetPage;
+          saveState();
+          renderCurrentPage();
+          document.getElementById("left-page").scrollTop = 0;
+          document.getElementById("right-page").scrollTop = 0;
+        }, 230);
+
+        setTimeout(() => {
+          pageFlipLeaf.classList.remove("flip-next", "flip-prev");
+          isFlipping = false;
+        }, 580);
+      }
+
+      function stepPage(delta) {
+        const idx = PAGE_SEQUENCE.indexOf(appState.currentPage);
+        const nextIdx = idx + delta;
+        if (nextIdx >= 0 && nextIdx < PAGE_SEQUENCE.length) {
+          navigateToPage(PAGE_SEQUENCE[nextIdx], delta > 0 ? "next" : "prev");
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         7. RENDERERS: ATLAS I, ATLAS II, AND CHAPTERS 01-20
+         ---------------------------------------------------------------------- */
+      function renderCurrentPage() {
+        updateNavigationChrome();
+        const page = appState.currentPage;
+
+        if (page === "atlas-1") {
+          renderAtlasOne();
+        } else if (page === "atlas-2") {
+          renderAtlasTwo();
+        } else {
+          const chapter = CHAPTERS.find(c => c.num === Number(page)) || CHAPTERS[0];
+          renderChapterSpread(chapter);
+        }
+      }
+
+      function updateNavigationChrome() {
+        const idx = PAGE_SEQUENCE.indexOf(appState.currentPage);
+        document.getElementById("btn-prev-page").disabled = idx <= 0;
+        document.getElementById("btn-next-page").disabled = idx >= PAGE_SEQUENCE.length - 1;
+
+        const footerIndicator = document.getElementById("footer-page-indicator");
+        const leftFolio = document.getElementById("left-folio-label");
+        const leftNum = document.getElementById("left-page-number");
+        const rightFolio = document.getElementById("right-folio-label");
+        const rightNum = document.getElementById("right-page-number");
+
+        if (appState.currentPage === "atlas-1") {
+          footerIndicator.textContent = "ATLAS I — MANIFESTO & PETA LIMA LAPISAN LAYAR";
+          leftFolio.textContent = "ORIXTRON // PROLOG & HAKIKAT MAKNA";
+          leftNum.textContent = "ATLAS I-A";
+          rightFolio.textContent = "ARSITEKTUR 5 LAPISAN REALITAS";
+          rightNum.textContent = "ATLAS I-B";
+        } else if (appState.currentPage === "atlas-2") {
+          footerIndicator.textContent = "ATLAS II — DELAPAN PEMIKIR & ENAM PANGGUNG ILUSI";
+          leftFolio.textContent = "KHAZANAH PEMIKIR LINTAS ZAMAN";
+          leftNum.textContent = "ATLAS II-A";
+          rightFolio.textContent = "LAYAR PERMUKAAN VS DI BALIK LAYAR";
+          rightNum.textContent = "ATLAS II-B";
+        } else {
+          const ch = CHAPTERS.find(c => c.num === appState.currentPage);
+          const layer = LAYERS.find(l => l.id === ch.deptId);
+          footerIndicator.textContent = `BAB ${String(ch.num).padStart(2, "0")} / 20 — ${ch.title}`;
+          leftFolio.textContent = `${layer.code} // ${layer.level}`;
+          leftNum.textContent = `HAL. ${ch.num * 2 - 1}`;
+          rightFolio.textContent = `RUANG BEDAH & KONTEMPLASI`;
+          rightNum.textContent = `HAL. ${ch.num * 2}`;
+        }
+
+        const isBookmarked = appState.bookmarkedPage === appState.currentPage;
+        const ribbon = document.getElementById("btn-toggle-bookmark");
+        const star = document.getElementById("bookmark-star-icon");
+        if (isBookmarked) {
+          ribbon.classList.remove("bg-red-700");
+          ribbon.classList.add("bg-amber-500", "text-slate-950");
+          star.classList.remove("opacity-60");
+          star.classList.add("opacity-100");
+        } else {
+          ribbon.classList.add("bg-red-700");
+          ribbon.classList.remove("bg-amber-500", "text-slate-950");
+          star.classList.add("opacity-60");
+          star.classList.remove("opacity-100");
+        }
+      }
+
+      /* --- ATLAS I: PROLOG MAKNA + PETA 5 LAPISAN LAYAR --- */
+      function renderAtlasOne() {
+        leftPageContent.innerHTML = `
+          <div class="content-reveal space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-gold-soft)] border border-[var(--border-strong)]">
+              <span class="font-mono-code text-[11px] font-bold text-[var(--accent-gold)] tracking-widest">PROLOG // HAKIKAT MAKNA</span>
+            </div>
+
+            <div>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-wide text-[var(--ink-primary)]">
+                DUNIA HANYALAH LAYAR DI BALIK LAYAR
+              </h2>
+              <p class="font-mono-code text-xs text-[var(--accent-gold)] font-semibold mt-1">
+                20 BAB • 5 LAPISAN REALITAS • KONTEMPLASI &amp; ANALISIS
+              </p>
+              <p class="font-serif-editorial italic text-base sm:text-lg text-[var(--ink-secondary)] mt-3 pl-3.5 border-l-2 border-[var(--accent-gold)]">
+                “Mata hanya menangkap pantulan cahaya di atas tirai; kebijaksanaan dimulai ketika kita berani menengok siapa dan apa yang menyalakan proyektor di belakangnya.”
+              </p>
+            </div>
+
+            <div class="text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed space-y-2.5">
+              <p>
+                Kalimat <strong>“dunia ini hanyalah layar di balik layar”</strong> merangkum sebuah kebenaran berlapis yang melintasi batas filsafat, psikologi, teknologi, hingga arsitektur kekuasaan modern. Apa yang hadir di hadapan kita—warna benda, senyum pergaulan, grafik harga yang berkedip, berita viral, hingga gemerlap status—bukanlah kenyataan akhir, melainkan <em>antarmuka permukaan</em>.
+              </p>
+              <p>
+                Di balik setiap layar selalu ada layar berikutnya yang lebih sunyi dan menentukan: di balik indra ada otak, di balik perilaku ada alam bawah sadar, di balik beranda digital ada algoritma, di balik harga ada likuiditas, dan di balik seluruh sandiwara dunia ada kesadaran sejati yang mengamati.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="font-mono-code text-xs uppercase tracking-wider text-[var(--ink-muted)] font-semibold mb-2">
+                6 Dimensi Pembacaan Realitas
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${CORE_PILLARS.map((f, i) => `
+                  <div class="p-2.5 rounded-xl bg-[var(--paper-card)] border border-[var(--border-subtle)] flex items-center gap-2.5">
+                    <span class="font-mono-code text-[11px] font-bold text-[var(--accent-gold)]">0${i + 1}</span>
+                    <span class="text-xs sm:text-sm font-semibold text-[var(--ink-primary)]">${f}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+
+        rightPageContent.innerHTML = `
+          <div class="content-reveal space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="font-mono-code text-[11px] text-[var(--accent-gold)] font-bold uppercase tracking-wider">STRUKTUR PENYINGKAPAN</span>
+                <h2 class="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--ink-primary)]">
+                  Peta Lima Lapisan Layar
+                </h2>
+              </div>
+              <button type="button" onclick="window.__orixJump('atlas-2')"
+                class="px-3 py-1.5 rounded-xl bg-[var(--accent-gold-soft)] border border-[var(--border-strong)] text-xs font-semibold text-[var(--accent-gold)] hover:opacity-80 cursor-pointer">
+                Ke Atlas II →
+              </button>
+            </div>
+
+            <p class="text-xs text-[var(--ink-secondary)]">
+              Setiap lapisan menyingkap tirai yang lebih dalam. Pilih salah satu lapisan di bawah ini untuk langsung melompat ke bab pembukanya:
+            </p>
+
+            <div class="space-y-2.5">
+              ${LAYER_STAGES.map(st => `
+                <button type="button" onclick="window.__orixJump(${st.startChapter})"
+                  class="w-full text-left p-3.5 rounded-xl bg-[var(--paper-card)] hover:bg-[var(--paper-card-hover)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition group cursor-pointer">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="font-mono-code text-xs font-bold text-[var(--accent-gold)]">${st.stage}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-[var(--accent-gold-soft)] font-mono-code text-[11px] font-semibold text-[var(--ink-primary)] group-hover:bg-amber-500 group-hover:text-slate-950 transition">
+                      ${st.range} →
+                    </span>
+                  </div>
+                  <p class="text-xs text-[var(--ink-secondary)] leading-relaxed">${st.desc}</p>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      /* --- ATLAS II: 8 PEMIKIR & 6 PANGGUNG ILUSI --- */
+      function renderAtlasTwo() {
+        const categories = ["ALL", "Filsafat & Persepsi", "Sosiologi & Psikologi", "Media & Kekuasaan", "Spiritualitas & Makna"];
+        const filteredThinkers = appState.thinkerFilter === "ALL"
+          ? THINKERS_ARCHIVE
+          : THINKERS_ARCHIVE.filter(i => i.category === appState.thinkerFilter);
+
+        leftPageContent.innerHTML = `
+          <div class="content-reveal space-y-4">
+            <div>
+              <span class="font-mono-code text-[11px] font-bold text-[var(--accent-gold)] uppercase tracking-wider">KHAZANAH LINTAS ZAMAN // ATLAS II-A</span>
+              <h2 class="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--ink-primary)]">
+                Delapan Pemikir Penyingkap Layar Realitas
+              </h2>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              ${categories.map(cat => {
+                const active = appState.thinkerFilter === cat;
+                return `
+                  <button type="button" onclick="window.__setThinkerFilter('${cat}')"
+                    class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${
+                      active
+                        ? "bg-amber-500 text-slate-950 shadow-sm"
+                        : "bg-[var(--paper-card)] border border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:border-[var(--accent-gold)]"
+                    }">
+                    ${cat === "ALL" ? "Semua (8)" : cat}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="space-y-2">
+              ${filteredThinkers.map(t => `
+                <div class="p-3 rounded-xl bg-[var(--paper-card)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <span class="font-mono-code text-xs font-bold text-[var(--accent-gold)]">${t.name}</span>
+                      <span class="text-[11px] text-[var(--ink-muted)] ml-1.5">• ${t.era}</span>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-md bg-[var(--accent-gold-soft)] font-mono-code text-[10px] font-semibold text-[var(--ink-primary)]">
+                      ${t.focus}
+                    </span>
+                  </div>
+                  <p class="text-[11px] sm:text-xs text-[var(--ink-secondary)] mt-1.5 leading-relaxed">${t.detail}</p>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+
+        rightPageContent.innerHTML = `
+          <div class="content-reveal space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="font-mono-code text-[11px] font-bold text-[var(--accent-gold)] uppercase tracking-wider">DUALITAS REALITAS // ATLAS II-B</span>
+                <h2 class="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--ink-primary)]">
+                  Enam Layar Permukaan &amp; Di Baliknya
+                </h2>
+              </div>
+              <button type="button" onclick="window.__orixJump(1)"
+                class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold hover:bg-amber-400 cursor-pointer shadow">
+                Mulai Bab 01 →
+              </button>
+            </div>
+
+            <p class="text-xs text-[var(--ink-secondary)]">
+              Perbandingan langsung antara apa yang tampak di permukaan layar kehidupan dengan mekanisme sejati yang bekerja di baliknya:
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${ILLUSION_STAGES.map(item => `
+                <div class="p-3.5 rounded-xl bg-[var(--paper-card)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition flex flex-col justify-between space-y-2">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-slate-900 border border-amber-400/50 flex items-center justify-center shrink-0 shadow">
+                      <span class="font-display text-[11px] font-bold text-amber-300 tracking-wider">${item.monogram}</span>
+                    </div>
+                    <h3 class="font-bold text-sm text-[var(--ink-primary)] leading-tight">${item.name}</h3>
+                  </div>
+                  <div class="text-[11px] space-y-1.5">
+                    <div class="p-2 rounded-lg bg-slate-500/10 text-[var(--ink-secondary)]">
+                      <strong class="font-mono-code text-[10px] uppercase text-[var(--ink-muted)] block">Di Layar:</strong>
+                      ${item.surface}
+                    </div>
+                    <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)] text-[var(--ink-primary)]">
+                      <strong class="font-mono-code text-[10px] uppercase text-[var(--accent-gold)] block">Di Balik Layar:</strong>
+                      ${item.behind}
+                    </div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      /* --- CHAPTER SPREAD (BAB 01 - BAB 20) --- */
+      function renderChapterSpread(chapter) {
+        const layer = LAYERS.find(l => l.id === chapter.deptId);
+        const isCompleted = appState.completedChapters.includes(chapter.num);
+        const babCode = `BAB ${String(chapter.num).padStart(2, "0")}`;
+
+        leftPageContent.innerHTML = `
+          <div class="content-reveal space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-[var(--accent-gold-soft)] border border-[var(--border-strong)] font-mono-code text-[10px] sm:text-[11px] font-bold text-[var(--accent-gold)]">
+                ${layer.code} — ${layer.name}
+              </span>
+              <span class="font-mono-code text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+                ${layer.level}
+              </span>
+            </div>
+
+            <div class="pb-4 border-b border-[var(--border-subtle)]">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="font-mono-code text-xs sm:text-sm font-bold text-[var(--accent-gold)] tracking-widest">
+                    ${babCode} // ANATOMI KONSEP
+                  </div>
+                  <h1 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] mt-1 leading-tight">
+                    ${chapter.title}
+                  </h1>
+                </div>
+
+                <button type="button" onclick="window.__toggleChapterComplete(${chapter.num})"
+                  class="shrink-0 px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
+                    isCompleted
+                      ? "bg-emerald-600/20 border-emerald-500 text-emerald-700 dark:text-emerald-300"
+                      : "bg-[var(--paper-card)] border-[var(--border-strong)] text-[var(--ink-secondary)] hover:border-[var(--accent-gold)]"
+                  }">
+                  <span>${isCompleted ? "✓ Diresapi" : "○ Tandai Selesai"}</span>
+                </button>
+              </div>
+              <p class="text-xs text-[var(--ink-muted)] mt-2">
+                Klik salah satu dari <strong>${chapter.topics.length} kunci makna</strong> di bawah ini untuk membedah permukaan layar vs realitas di baliknya:
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${chapter.topics.map((topic, idx) => `
+                <button type="button" onclick="window.__openTopicModal(${chapter.num}, ${idx})"
+                  class="group text-left p-3 rounded-xl bg-[var(--paper-card)] hover:bg-[var(--paper-card-hover)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition flex items-center justify-between gap-2 cursor-pointer shadow-xs">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] shrink-0">
+                      ${String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span class="text-xs sm:text-[13px] font-medium text-[var(--ink-primary)] truncate group-hover:text-[var(--accent-gold)] transition">
+                      ${topic}
+                    </span>
+                  </div>
+                  <span class="text-[11px] text-[var(--ink-muted)] group-hover:translate-x-0.5 transition shrink-0">↗</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+
+        const tabs = [
+          { id: "theory", label: "01 // Esai Makna" },
+          { id: "case", label: "02 // Cermin Realitas" },
+          { id: "data", label: "03 // Visualisasi" },
+          { id: "research", label: "04 // Audit Diri" }
+        ];
+
+        rightPageContent.innerHTML = `
+          <div class="content-reveal space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-xl bg-[var(--paper-card)] border border-[var(--border-subtle)]">
+              ${tabs.map(t => {
+                const active = appState.activeTab === t.id;
+                return `
+                  <button type="button" onclick="window.__switchResearchTab('${t.id}')"
+                    class="py-2 px-2 rounded-lg font-mono-code text-[11px] font-semibold transition cursor-pointer ${
+                      active
+                        ? "bg-amber-500 text-slate-950 shadow-sm"
+                        : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                    }">
+                    ${t.label}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <div id="workbench-tab-body" class="space-y-4">
+              ${renderWorkbenchTabHTML(chapter)}
+            </div>
+          </div>
+        `;
+
+        if (appState.activeTab === "data") {
+          setTimeout(() => renderChapterVisualization(chapter), 25);
+        }
+      }
+
+      function renderWorkbenchTabHTML(chapter) {
+        if (appState.activeTab === "theory") {
+          return `
+            <div class="p-4 sm:p-5 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-3.5">
+              <div class="font-mono-code text-xs font-bold text-[var(--accent-gold)] uppercase tracking-wider">
+                Bedah Filosofis &amp; Struktural
+              </div>
+              <p class="text-xs sm:text-sm text-[var(--ink-primary)] leading-relaxed">
+                ${chapter.essay}
+              </p>
+              <div class="pt-3 border-t border-[var(--border-subtle)] grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <div class="p-3 rounded-xl bg-[var(--accent-gold-soft)]">
+                  <div class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase">Fokus Penyingkapan</div>
+                  <div class="text-[var(--ink-primary)] font-medium mt-0.5">${chapter.title}</div>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--accent-gold-soft)]">
+                  <div class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase">Kunci Konsep</div>
+                  <div class="text-[var(--ink-primary)] font-medium mt-0.5">${chapter.topics.length} Lensa Pemahaman</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (appState.activeTab === "case") {
+          return `
+            <div class="p-4 sm:p-5 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-3.5">
+              <div class="flex items-center justify-between">
+                <span class="font-mono-code text-xs font-bold text-[var(--accent-gold)] uppercase tracking-wider">
+                  Cermin Empiris &amp; Perumpamaan Nyata
+                </span>
+                <span class="px-2 py-0.5 rounded bg-[var(--accent-gold-soft)] font-mono-code text-[10px] text-[var(--accent-gold)]">
+                  REALITY MIRROR
+                </span>
+              </div>
+              <h3 class="font-serif-editorial text-lg font-bold text-[var(--ink-primary)] leading-snug">
+                ${chapter.caseStudy.title}
+              </h3>
+              <p class="text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed">
+                ${chapter.caseStudy.summary}
+              </p>
+              <div class="p-3.5 rounded-xl bg-[var(--accent-gold-soft)] border-l-4 border-[var(--accent-gold)]">
+                <div class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase mb-1">Intisari di Balik Layar</div>
+                <p class="text-xs text-[var(--ink-primary)] font-medium leading-relaxed">${chapter.caseStudy.lesson}</p>
+              </div>
+            </div>
+          `;
+        }
+
+        if (appState.activeTab === "data") {
+          return `
+            <div class="p-4 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase">DIAGRAM INTERAKTIF LAPISAN REALITAS</span>
+                  <h3 class="font-bold text-xs sm:text-sm text-[var(--ink-primary)]">${chapter.vizTitle}</h3>
+                </div>
+                <button type="button" onclick="window.__regenerateViz()"
+                  class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-mono-code text-[11px] font-bold transition cursor-pointer shadow-xs">
+                  ↻ Ubah Sudut Proyeksi
+                </button>
+              </div>
+
+              <div class="w-full h-56 sm:h-64 rounded-xl border border-[var(--border-subtle)] bg-slate-950/5 dark:bg-slate-950/40 relative overflow-hidden">
+                <canvas id="lab-data-canvas" class="w-full h-full block"></canvas>
+              </div>
+
+              <div id="viz-caption-metrics" class="grid grid-cols-3 gap-2 text-center font-mono-code text-[11px]"></div>
+            </div>
+          `;
+        }
+
+        if (appState.activeTab === "research") {
+          const noteVal = appState.researchNotes[chapter.num] || "";
+          return `
+            <div class="space-y-3.5">
+              <div class="p-4 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-2.5">
+                <div class="font-mono-code text-xs font-bold text-[var(--accent-gold)] uppercase tracking-wider">
+                  Latihan Kontemplasi &amp; Observasi Harian
+                </div>
+                <div class="space-y-2">
+                  ${chapter.practical.map((step, i) => {
+                    const key = `${chapter.num}-${i}`;
+                    const checked = !!appState.researchChecks[key];
+                    return `
+                      <label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] cursor-pointer transition bg-[var(--paper-card-hover)]/40">
+                        <input type="checkbox" ${checked ? "checked" : ""}
+                          onchange="window.__toggleResearchCheck('${key}')"
+                          class="mt-0.5 accent-amber-500 w-4 h-4 rounded cursor-pointer" />
+                        <span class="text-xs text-[var(--ink-primary)] leading-relaxed ${checked ? "line-through opacity-60" : ""}">
+                          ${step}
+                        </span>
+                      </label>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono-code text-[11px] font-bold text-[var(--accent-gold)] uppercase">
+                    Jurnal Renungan Pribadi (Tersimpan Otomatis)
+                  </span>
+                  <span class="font-mono-code text-[10px] text-emerald-600 dark:text-emerald-400">✓ Tersimpan</span>
+                </div>
+                <textarea rows="3"
+                  oninput="window.__saveResearchNote(${chapter.num}, this.value)"
+                  placeholder="Tuliskan kesadaran baru, pengamatan, atau refleksi batin Anda untuk Bab ${String(chapter.num).padStart(2, "0")}..."
+                  class="w-full p-2.5 rounded-xl bg-transparent border border-[var(--border-strong)] focus:border-[var(--accent-gold)] focus:outline-none text-xs text-[var(--ink-primary)] placeholder-[var(--ink-muted)]">${noteVal}</textarea>
+              </div>
+            </div>
+          `;
+        }
+        return "";
+      }
+
+      /* ----------------------------------------------------------------------
+         8. DYNAMIC INTERACTIVE VISUALIZATION ENGINE (CANVAS)
+         ---------------------------------------------------------------------- */
+      function seededRandom(seed) {
+        let s = seed % 2147483647;
+        if (s <= 0) s += 2147483646;
+        return function () {
+          s = (s * 16807) % 2147483647;
+          return (s - 1) / 2147483646;
+        };
+      }
+
+      function renderChapterVisualization(chapter) {
+        const canvas = document.getElementById("lab-data-canvas");
+        const metricsEl = document.getElementById("viz-caption-metrics");
+        if (!canvas || !metricsEl) return;
+
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = Math.max(300, rect.width * dpr);
+        canvas.height = Math.max(200, rect.height * dpr);
+
+        const ctx = canvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+        const W = rect.width;
+        const H = rect.height;
+
+        const isNight = appState.theme === "night";
+        const gridColor = isNight ? "rgba(148,163,184,0.14)" : "rgba(120,113,102,0.16)";
+        const textColor = isNight ? "#cbd5e1" : "#4a453e";
+        const goldColor = isNight ? "#e5b94c" : "#b48628";
+
+        ctx.clearRect(0, 0, W, H);
+
+        ctx.strokeStyle = gridColor;
+        ctx.lineWidth = 1;
+        for (let x = 40; x < W; x += 55) {
+          ctx.beginPath(); ctx.moveTo(x, 12); ctx.lineTo(x, H - 22); ctx.stroke();
+        }
+        for (let y = 24; y < H - 20; y += 38) {
+          ctx.beginPath(); ctx.moveTo(16, y); ctx.lineTo(W - 16, y); ctx.stroke();
+        }
+
+        const rand = seededRandom(chapter.num * 89 + appState.vizSeed * 41);
+        const type = chapter.vizType;
+
+        if (type === "projection") {
+          // Projection Cone: Light Source -> Hidden Object -> Shadow on Screen
+          const sourceX = W * 0.14;
+          const sourceY = H * (0.35 + rand() * 0.3);
+          const objX = W * 0.46;
+          const objY = H * 0.5;
+          const objR = 16 + rand() * 10;
+          const screenX = W * 0.84;
+
+          // Light Rays
+          const topSlope = (objY - objR - sourceY) / (objX - sourceX);
+          const botSlope = (objY + objR - sourceY) / (objX - sourceX);
+          const projTopY = Math.max(22, sourceY + topSlope * (screenX - sourceX));
+          const projBotY = Math.min(H - 28, sourceY + botSlope * (screenX - sourceX));
+
+          ctx.fillStyle = "rgba(212, 175, 55, 0.14)";
+          ctx.beginPath();
+          ctx.moveTo(sourceX, sourceY);
+          ctx.lineTo(screenX, projTopY);
+          ctx.lineTo(screenX, projBotY);
+          ctx.closePath();
+          ctx.fill();
+
+          // Screen Plane
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(screenX, 20); ctx.lineTo(screenX, H - 26); ctx.stroke();
+
+          // Shadow on Screen
+          ctx.strokeStyle = "#ef4444";
+          ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.moveTo(screenX, projTopY); ctx.lineTo(screenX, projBotY); ctx.stroke();
+
+          // True Object
+          ctx.fillStyle = "#0f172a";
+          ctx.strokeStyle = goldColor;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(objX, objY, objR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+          // Light Source
+          ctx.fillStyle = goldColor;
+          ctx.beginPath(); ctx.arc(sourceX, sourceY, 8, 0, Math.PI * 2); ctx.fill();
+
+          ctx.fillStyle = textColor;
+          ctx.font = "700 10px 'JetBrains Mono'";
+          ctx.fillText("SUMBER CAHAYA", sourceX - 10, H - 10);
+          ctx.fillText("HAKIKAT OBJEK", objX - 34, H - 10);
+          ctx.fillText("BAYANGAN LAYAR", screenX - 55, H - 10);
+
+          const mag = ((projBotY - projTopY) / (objR * 2)).toFixed(2);
+          metricsEl.innerHTML = `
+            <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">DISTORSI BAYANGAN</span><strong class="text-[var(--accent-gold)]">${mag}x Skala</strong></div>
+            <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">DIMENSI LAYAR</span><strong class="text-[var(--ink-primary)]">2D Proyeksi</strong></div>
+            <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">DIMENSI ASLI</span><strong class="text-emerald-600 dark:text-emerald-400">Utuh &amp; Nyata</strong></div>
+          `;
+        } else if (type === "layers") {
+          // Concentric / Parallel Veil Layers (Surface -> Narrative -> Reality)
+          const layerNames = ["LAYAR PUBLIK (CITRA)", "BINGKAI NARASI", "INSENTIF TERSEMBUNYI", "SUBSTANSI INTI"];
+          const colors = ["#ef4444", "#f59e0b", "#38bdf8", goldColor];
+          const stepW = (W - 80) / 4;
+          layerNames.forEach((lbl, i) => {
+            const x = 40 + i * stepW;
+            const h = H - 56 - i * 16;
+            const y = (H - h) / 2 - 4;
+            ctx.fillStyle = "rgba(15, 23, 42, 0.12)";
+            ctx.strokeStyle = colors[i];
+            ctx.lineWidth = 2;
+            ctx.fillRect(x, y, stepW - 14, h);
+            ctx.strokeRect(x, y, stepW - 14, h);
+
+            ctx.fillStyle = textColor;
+            ctx.font = "700 9px 'JetBrains Mono'";
+            ctx.fillText(`0${i + 1}`, x + 8, y + 16);
+            ctx.fillText(lbl.split(" ")[0], x + 8, y + 30);
+            ctx.fillText(lbl.split(" ")[1] || "", x + 8, y + 42);
+          });
+
+          metricsEl.innerHTML = `
+            <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">LAPISAN TIRAI</span><strong class="text-[var(--ink-primary)]">4 Lapis Filter</strong></div>
+            <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">KONSUMSI MASSA</span><strong class="text-rose-500">Lapisan 01</strong></div>
+            <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">KEBENARAN RIIL</span><strong class="text-[var(--accent-gold)]">Lapisan 04</strong></div>
+          `;
+        } else if (type === "algorithm") {
+          // Attention & Dopamine Feedback Loop
+          const cx = W * 0.5;
+          const cy = H * 0.48;
+          const rx = W * 0.32;
+          const ry = H * 0.3;
+
+          ctx.strokeStyle = goldColor;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          const nodes = [
+            { angle: -Math.PI / 2, label: "LAYAR & PEMICU", col: "#38bdf8" },
+            { angle: 0, label: "ANTISIPASI DOPAMIN", col: goldColor },
+            { angle: Math.PI / 2, label: "GULIRAN IMPULSIF", col: "#ef4444" },
+            { angle: Math.PI, label: "PROFIL ALGORITMA", col: "#10b981" }
+          ];
+          nodes.forEach(n => {
+            const nx = cx + Math.cos(n.angle) * rx;
+            const ny = cy + Math.sin(n.angle) * ry;
+            ctx.fillStyle = "#0f172a";
+            ctx.strokeStyle = n.col;
+            ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.arc(nx, ny, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+            ctx.fillStyle = textColor;
+            ctx.font = "700 9px 'JetBrains Mono'";
+            ctx.textAlign = "center";
+            ctx.fillText(n.label, nx, ny + (n.angle === -Math.PI / 2 ? -15 : 22));
+          });
+          ctx.textAlign = "left";
+
+          metricsEl.innerHTML = `
+            <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">MEKANISME</span><strong class="text-[var(--accent-gold)]">Variable Reward</strong></div>
+            <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">ARAH ARUS</span><strong class="text-sky-600 dark:text-sky-400">Cermin 2 Arah</strong></div>
+            <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">PEMUTUS LOOP</span><strong class="text-emerald-600 dark:text-emerald-400">Jeda Sadar</strong></div>
+          `;
+        } else if (type === "liquidity") {
+          // Surface Price Line vs Hidden Liquidity Volume Bars
+          const bars = 18;
+          const slotW = (W - 60) / bars;
+          for (let i = 0; i < bars; i++) {
+            const v = (rand() - 0.35) * 75;
+            const x = 32 + i * slotW;
+            const midY = H * 0.56;
+            const barH = (Math.abs(v) / 75) * (H * 0.32);
+            ctx.fillStyle = v >= 0 ? "rgba(16, 185, 129, 0.55)" : "rgba(239, 68, 68, 0.55)";
+            ctx.fillRect(x + 2, v >= 0 ? midY - barH : midY, slotW - 5, barH);
+          }
+
+          ctx.beginPath();
+          ctx.strokeStyle = goldColor;
+          ctx.lineWidth = 2.4;
+          let py = H * 0.5;
+          for (let i = 0; i < bars; i++) {
+            const x = 32 + i * slotW + slotW / 2;
+            py += (rand() - 0.48) * 20;
+            py = Math.max(24, Math.min(H - 28, py));
+            if (i === 0) ctx.moveTo(x, py);
+            else ctx.lineTo(x, py);
+          }
+          ctx.stroke();
+
+          ctx.fillStyle = textColor;
+          ctx.font = "700 10px 'JetBrains Mono'";
+          ctx.fillText("GRAFIK PERMUKAAN (EMAS) VS ARUS LIKUIDITAS DI BALIK LAYAR (BAR)", 30, 18);
+
+          metricsEl.innerHTML = `
+            <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">PERMUKAAN</span><strong class="text-[var(--ink-primary)]">Jejak Harga</strong></div>
+            <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">PENGGERAK</span><strong class="text-[var(--accent-gold)]">Likuiditas &amp; Modal</strong></div>
+            <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">STATUS</span><strong class="text-emerald-600 dark:text-emerald-400">Terbaca Jernih</strong></div>
+          `;
+        } else if (type === "network") {
+          // Network Graph: Surface Entity -> Layered Structure -> Core Truth
+          const nodes = [
+            { x: W * 0.18, y: H * 0.32, label: "TAMPILAN LUAR", color: "#38bdf8" },
+            { x: W * 0.5, y: H * 0.22, label: "STRUKTUR ANTARA", color: goldColor },
+            { x: W * 0.82, y: H * 0.32, label: "LAPISAN KEDUA", color: "#f59e0b" },
+            { x: W * 0.34, y: H * 0.72, label: "JEJAK EMPIRIS", color: "#10b981" },
+            { x: W * 0.68, y: H * 0.74, label: "AKAR PENGENDALI", color: "#ef4444" }
+          ];
+          const edges = [[0, 1], [1, 2], [0, 3], [1, 3], [2, 4], [3, 4], [1, 4]];
+
+          edges.forEach(([a, b], idx) => {
+            ctx.beginPath();
+            ctx.strokeStyle = idx % 2 === 0 ? goldColor : "rgba(148,163,184,0.55)";
+            ctx.setLineDash(idx % 2 === 1 ? [4, 4] : []);
+            ctx.lineWidth = 1.6;
+            ctx.moveTo(nodes[a].x, nodes[a].y);
+            ctx.lineTo(nodes[b].x, nodes[b].y);
+            ctx.stroke();
+          });
+          ctx.setLineDash([]);
+
+          nodes.forEach(n => {
+            ctx.beginPath();
+            ctx.fillStyle = "#0f172a";
+            ctx.strokeStyle = n.color;
+            ctx.lineWidth = 2.5;
+            ctx.arc(n.x, n.y, 13, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = textColor;
+            ctx.font = "700 9px 'JetBrains Mono'";
+            ctx.textAlign = "center";
+            ctx.fillText(n.label, n.x, n.y + 25);
+          });
+          ctx.textAlign = "left";
+
+          metricsEl.innerHTML = `
+            <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">TITIK HUBUNG</span><strong class="text-[var(--ink-primary)]">5 Simpul / 7 Jalur</strong></div>
+            <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">METODE</span><strong class="text-[var(--accent-gold)]">Triangulasi Fakta</strong></div>
+            <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">HASIL</span><strong class="text-sky-600 dark:text-sky-400">Peta Utuh</strong></div>
+          `;
+        } else {
+          // Consciousness Waves: Noisy Surface Thoughts vs Calm Lucid Baseline
+          ctx.beginPath();
+          ctx.strokeStyle = "rgba(239, 68, 68, 0.75)";
+          ctx.lineWidth = 1.6;
+          for (let x = 24; x < W - 24; x += 4) {
+            const y = H * 0.48 + Math.sin(x * 0.08 + appState.vizSeed) * 28 + (rand() - 0.5) * 24;
+            if (x === 24) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.strokeStyle = goldColor;
+          ctx.lineWidth = 2.6;
+          for (let x = 24; x < W - 24; x += 4) {
+            const y = H * 0.48 + Math.sin(x * 0.015) * 10;
+            if (x === 24) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          ctx.fillStyle = textColor;
+          ctx.font = "700 10px 'JetBrains Mono'";
+          ctx.fillText("RIAK PIKIRAN DI LAYAR (MERAH) VS KESADARAN PENGAMAT DI BALIKNYA (EMAS)", 28, 18);
+
+          metricsEl.innerHTML = `
+            <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">PERMUKAAN BATIN</span><strong class="text-rose-500">Reaksi &amp; Riak</strong></div>
+            <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">KEDALAMAN INTI</span><strong class="text-[var(--accent-gold)]">Hening &amp; Jernih</strong></div>
+            <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">POSISI DIRI</span><strong class="text-emerald-600 dark:text-emerald-400">Lucid Observer</strong></div>
+          `;
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         9. TABLE OF CONTENTS DRAWER & INSTANT SEARCH
+         ---------------------------------------------------------------------- */
+      function renderTOCDrawer() {
+        const container = document.getElementById("toc-list-container");
+        container.innerHTML = LAYERS.map(layer => {
+          const layerChapters = CHAPTERS.filter(c => c.deptId === layer.id);
+          return `
+            <div class="space-y-2">
+              <div class="px-2">
+                <div class="font-mono-code text-[10px] text-amber-400 font-bold tracking-wider">${layer.code} • ${layer.level}</div>
+                <div class="text-xs font-bold text-slate-200">${layer.name}</div>
+              </div>
+              <div class="space-y-1">
+                ${layerChapters.map(ch => {
+                  const active = appState.currentPage === ch.num;
+                  const done = appState.completedChapters.includes(ch.num);
+                  return `
+                    <button type="button" onclick="window.__orixJump(${ch.num}); window.__closeTOC();"
+                      class="w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between gap-2 transition cursor-pointer ${
+                        active
+                          ? "bg-amber-500 text-slate-950 font-bold"
+                          : "bg-slate-900/80 hover:bg-slate-800 text-slate-300"
+                      }">
+                      <span class="truncate">
+                        <span class="font-mono-code mr-1.5 ${active ? "text-slate-950" : "text-amber-400"}">
+                          ${String(ch.num).padStart(2, "0")}
+                        </span>
+                        ${ch.title}
+                      </span>
+                      <span class="shrink-0 text-[11px]">${done ? "✓" : ""}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const bmBanner = document.getElementById("drawer-bookmark-banner");
+        if (appState.bookmarkedPage) {
+          bmBanner.classList.remove("hidden");
+          const label = typeof appState.bookmarkedPage === "number"
+            ? `Pita Pembatas: Bab ${String(appState.bookmarkedPage).padStart(2, "0")}`
+            : `Pita Pembatas: ${appState.bookmarkedPage.toUpperCase()}`;
+          document.getElementById("drawer-bookmark-label").textContent = label;
+        } else {
+          bmBanner.classList.add("hidden");
+        }
+      }
+
+      function handleInstantSearch(query) {
+        const dropdown = document.getElementById("search-results-dropdown");
+        const clearBtn = document.getElementById("btn-clear-search");
+        const q = query.trim().toLowerCase();
+
+        if (!q) {
+          dropdown.classList.add("hidden");
+          clearBtn.classList.add("hidden");
+          return;
+        }
+        clearBtn.classList.remove("hidden");
+
+        const matches = [];
+        CHAPTERS.forEach(ch => {
+          const babStr = `bab ${String(ch.num).padStart(2, "0")}`;
+          if (ch.title.toLowerCase().includes(q) || babStr.includes(q)) {
+            matches.push({ chapter: ch.num, label: `BAB ${String(ch.num).padStart(2, "0")} // ${ch.title}`, sub: "Judul Bab Kitab" });
+          }
+          ch.topics.forEach((topic, tIdx) => {
+            if (topic.toLowerCase().includes(q)) {
+              matches.push({
+                chapter: ch.num,
+                topicIdx: tIdx,
+                label: topic,
+                sub: `BAB ${String(ch.num).padStart(2, "0")} — ${ch.title}`
+              });
+            }
+          });
+        });
+
+        if (matches.length === 0) {
+          dropdown.innerHTML = `<div class="p-3.5 text-xs text-slate-400">Tidak ditemukan konsep yang cocok dengan "${query}".</div>`;
+        } else {
+          dropdown.innerHTML = matches.slice(0, 14).map(m => `
+            <button type="button"
+              onclick="window.__selectSearchResult(${m.chapter}, ${m.topicIdx !== undefined ? m.topicIdx : -1})"
+              class="w-full text-left px-3.5 py-2.5 hover:bg-slate-800 transition flex flex-col cursor-pointer">
+              <span class="text-xs font-semibold text-amber-300">${m.label}</span>
+              <span class="font-mono-code text-[10px] text-slate-400">${m.sub}</span>
+            </button>
+          `).join("");
+        }
+        dropdown.classList.remove("hidden");
+      }
+
+      function updateProgressUI() {
+        const count = appState.completedChapters.length;
+        const pct = Math.round((count / 20) * 100);
+        document.getElementById("progress-bar-fill").style.width = `${pct}%`;
+        document.getElementById("progress-text").textContent = `${count}/20 Bab`;
+      }
+
+      /* ----------------------------------------------------------------------
+         10. GLOBAL WINDOW INTERACTION HANDLERS
+         ---------------------------------------------------------------------- */
+      window.__orixJump = function (page) {
+        const curIdx = PAGE_SEQUENCE.indexOf(appState.currentPage);
+        const nxtIdx = PAGE_SEQUENCE.indexOf(page);
+        navigateToPage(page, nxtIdx >= curIdx ? "next" : "prev");
+      };
+
+      window.__setThinkerFilter = function (cat) {
+        appState.thinkerFilter = cat;
+        renderAtlasTwo();
+      };
+
+      window.__toggleChapterComplete = function (chNum) {
+        const idx = appState.completedChapters.indexOf(chNum);
+        if (idx >= 0) appState.completedChapters.splice(idx, 1);
+        else appState.completedChapters.push(chNum);
+        saveState();
+        updateProgressUI();
+        const ch = CHAPTERS.find(c => c.num === chNum);
+        if (ch) renderChapterSpread(ch);
+      };
+
+      window.__switchResearchTab = function (tabId) {
+        appState.activeTab = tabId;
+        saveState();
+        const ch = CHAPTERS.find(c => c.num === appState.currentPage);
+        if (ch) renderChapterSpread(ch);
+      };
+
+      window.__regenerateViz = function () {
+        appState.vizSeed += 1;
+        const ch = CHAPTERS.find(c => c.num === appState.currentPage);
+        if (ch) renderChapterVisualization(ch);
+      };
+
+      window.__toggleResearchCheck = function (key) {
+        appState.researchChecks[key] = !appState.researchChecks[key];
+        saveState();
+        const ch = CHAPTERS.find(c => c.num === appState.currentPage);
+        if (ch) renderChapterSpread(ch);
+      };
+
+      window.__saveResearchNote = function (chNum, val) {
+        appState.researchNotes[chNum] = val;
+        saveState();
+      };
+
+      window.__openTopicModal = function (chNum, topicIdx) {
+        const ch = CHAPTERS.find(c => c.num === chNum);
+        if (!ch) return;
+        const topic = ch.topics[topicIdx];
+        const info = getTopicDetail(ch, topic);
+
+        document.getElementById("topic-modal-badge").textContent = `BAB ${String(ch.num).padStart(2, "0")} // ${ch.title}`;
+        document.getElementById("topic-modal-title").textContent = topic;
+        document.getElementById("topic-modal-def").textContent = info.def;
+        document.getElementById("topic-modal-mech").textContent = info.mech;
+        document.getElementById("topic-modal-ind").textContent = info.ind;
+
+        const modal = document.getElementById("topic-modal-backdrop");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      };
+
+      window.__closeTOC = function () {
+        document.getElementById("toc-drawer-backdrop").classList.add("hidden");
+      };
+
+      window.__selectSearchResult = function (chNum, topicIdx) {
+        document.getElementById("search-results-dropdown").classList.add("hidden");
+        window.__orixJump(chNum);
+        if (topicIdx >= 0) {
+          setTimeout(() => window.__openTopicModal(chNum, topicIdx), 300);
+        }
+      };
+
+      /* ----------------------------------------------------------------------
+         11. EVENT LISTENERS
+         ---------------------------------------------------------------------- */
+      document.getElementById("btn-open-book").addEventListener("click", () => openBook("atlas-1"));
+      document.getElementById("btn-resume-book").addEventListener("click", () => openBook(appState.currentPage));
+      document.getElementById("btn-close-book").addEventListener("click", closeBookToCover);
+
+      document.getElementById("btn-prev-page").addEventListener("click", () => stepPage(-1));
+      document.getElementById("btn-next-page").addEventListener("click", () => stepPage(1));
+
+      document.getElementById("btn-goto-atlas1").addEventListener("click", () => window.__orixJump("atlas-1"));
+      document.getElementById("btn-goto-atlas2").addEventListener("click", () => window.__orixJump("atlas-2"));
+
+      document.getElementById("btn-toggle-bookmark").addEventListener("click", () => {
+        appState.bookmarkedPage = appState.bookmarkedPage === appState.currentPage ? null : appState.currentPage;
+        saveState();
+        updateNavigationChrome();
+      });
+
+      document.getElementById("btn-open-toc").addEventListener("click", () => {
+        renderTOCDrawer();
+        document.getElementById("toc-drawer-backdrop").classList.remove("hidden");
+      });
+      document.getElementById("btn-close-toc").addEventListener("click", window.__closeTOC);
+      document.getElementById("toc-backdrop-clickarea").addEventListener("click", window.__closeTOC);
+
+      document.querySelectorAll(".toc-jump-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-jump-page");
+          window.__orixJump(target);
+          window.__closeTOC();
+        });
+      });
+
+      document.getElementById("btn-jump-bookmark").addEventListener("click", () => {
+        if (appState.bookmarkedPage) {
+          window.__orixJump(appState.bookmarkedPage);
+          window.__closeTOC();
+        }
+      });
+
+      const searchInput = document.getElementById("global-search-input");
+      searchInput.addEventListener("input", e => handleInstantSearch(e.target.value));
+      document.getElementById("btn-clear-search").addEventListener("click", () => {
+        searchInput.value = "";
+        handleInstantSearch("");
+      });
+
+      function closeTopicModal() {
+        const modal = document.getElementById("topic-modal-backdrop");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+      document.getElementById("btn-close-topic-modal").addEventListener("click", closeTopicModal);
+      document.getElementById("btn-done-topic-modal").addEventListener("click", closeTopicModal);
+      document.getElementById("topic-modal-backdrop").addEventListener("click", e => {
+        if (e.target.id === "topic-modal-backdrop") closeTopicModal();
+      });
+
+      document.querySelectorAll(".theme-btn").forEach(btn => {
+        btn.addEventListener("click", () => applyTheme(btn.getAttribute("data-theme-btn")));
+      });
+
+      document.addEventListener("keydown", e => {
+        if (!appState.isOpen) return;
+        const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea") return;
+
+        if (e.key === "ArrowRight") stepPage(1);
+        else if (e.key === "ArrowLeft") stepPage(-1);
+        else if (e.key === "Escape") {
+          closeTopicModal();
+          window.__closeTOC();
+        }
+      });
+
+      let touchStartX = 0;
+      let touchStartY = 0;
+      const spreadContainer = document.getElementById("book-spread-container");
+      spreadContainer.addEventListener("touchstart", e => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+      }, { passive: true });
+
+      spreadContainer.addEventListener("touchend", e => {
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        const dy = e.changedTouches[0].screenY - touchStartY;
+        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          if (dx < 0) stepPage(1);
+          else stepPage(-1);
+        }
+      }, { passive: true });
+
+      window.addEventListener("resize", () => {
+        if (appState.isOpen && typeof appState.currentPage === "number" && appState.activeTab === "data") {
+          const ch = CHAPTERS.find(c => c.num === appState.currentPage);
+          if (ch) renderChapterVisualization(ch);
+        }
+      });
+
+      window.onload = function () {
+        applyTheme(appState.theme || "ivory");
+        updateResumeButton();
+        updateProgressUI();
+      };
+    })();
+  </script>
+</body>
+</html>
