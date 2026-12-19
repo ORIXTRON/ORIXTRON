@@ -1,0 +1,2875 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE COMPLETE TRADING CODEX — The Complete Multi-Asset Trading Monograph | ORIXTRON</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel, Playfair Display, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & READING PAPER THEMES (GADING, SEPIA, MALAM)
+       ========================================================================== */
+    :root {
+      --desk-bg: radial-gradient(circle at 50% 25%, #1e2538 0%, #0a0e18 75%, #05070d 100%);
+      --paper-left: linear-gradient(90deg, #f3ece0 0%, #faf6ee 12%, #fcf9f2 94%, #ebe2d3 100%);
+      --paper-right: linear-gradient(270deg, #f3ece0 0%, #faf6ee 12%, #fcf9f2 94%, #e8decb 100%);
+      --paper-card: rgba(255, 252, 245, 0.9);
+      --paper-card-hover: #ffffff;
+      --ink-primary: #1a1816;
+      --ink-secondary: #4a453e;
+      --ink-muted: #787166;
+      --border-subtle: rgba(166, 138, 86, 0.28);
+      --border-strong: rgba(166, 138, 86, 0.55);
+      --accent-gold: #b48628;
+      --accent-gold-soft: rgba(180, 134, 40, 0.12);
+      --accent-navy: #14243b;
+      --spine-shadow: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(20,15,10,0.06) 45%, rgba(20,15,10,0.22) 50%, rgba(20,15,10,0.06) 55%, rgba(0,0,0,0) 100%);
+      --page-edge-color: #dfd5c3;
+    }
+
+    body.theme-sepia {
+      --desk-bg: radial-gradient(circle at 50% 25%, #2b2118 0%, #17110c 75%, #0d0906 100%);
+      --paper-left: linear-gradient(90deg, #e2d2b5 0%, #efe3cc 12%, #f3e8d3 94%, #d8c5a3 100%);
+      --paper-right: linear-gradient(270deg, #e2d2b5 0%, #efe3cc 12%, #f3e8d3 94%, #d4c09c 100%);
+      --paper-card: rgba(246, 236, 217, 0.9);
+      --paper-card-hover: #fbf3e4;
+      --ink-primary: #291d12;
+      --ink-secondary: #54412e;
+      --ink-muted: #7d664f;
+      --border-subtle: rgba(138, 98, 48, 0.3);
+      --border-strong: rgba(138, 98, 48, 0.58);
+      --accent-gold: #96631c;
+      --accent-gold-soft: rgba(150, 99, 28, 0.14);
+      --accent-navy: #3b2614;
+      --spine-shadow: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(35,20,5,0.08) 45%, rgba(35,20,5,0.28) 50%, rgba(35,20,5,0.08) 55%, rgba(0,0,0,0) 100%);
+      --page-edge-color: #cbb692;
+    }
+
+    body.theme-night {
+      --desk-bg: radial-gradient(circle at 50% 25%, #131c31 0%, #070b14 75%, #04060b 100%);
+      --paper-left: linear-gradient(90deg, #0e1525 0%, #131c30 12%, #162036 94%, #0b111e 100%);
+      --paper-right: linear-gradient(270deg, #0e1525 0%, #131c30 12%, #162036 94%, #0a0f1c 100%);
+      --paper-card: rgba(24, 35, 58, 0.9);
+      --paper-card-hover: #1e2c49;
+      --ink-primary: #f1f5f9;
+      --ink-secondary: #cbd5e1;
+      --ink-muted: #8494ad;
+      --border-subtle: rgba(212, 175, 55, 0.22);
+      --border-strong: rgba(212, 175, 55, 0.48);
+      --accent-gold: #e5b94c;
+      --accent-gold-soft: rgba(229, 185, 76, 0.14);
+      --accent-navy: #38bdf8;
+      --spine-shadow: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.25) 45%, rgba(0,0,0,0.65) 50%, rgba(0,0,0,0.25) 55%, rgba(0,0,0,0) 100%);
+      --page-edge-color: #1e293b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--desk-bg);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.45s ease;
+    }
+
+    .font-display { font-family: 'Cinzel', serif; }
+    .font-serif-editorial { font-family: 'Playfair Display', serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* ==========================================================================
+       2. GOLD FOIL EMBOSSED TYPOGRAPHY & LEATHER HARDCOVER
+       ========================================================================== */
+    .gold-foil-text {
+      background: linear-gradient(135deg, #b8892a 0%, #f5df96 28%, #d4af37 52%, #fff3c4 75%, #9c711c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.65));
+    }
+
+    .gold-foil-border {
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      box-shadow:
+        inset 0 0 18px rgba(212, 175, 55, 0.12),
+        0 0 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .publisher-imprint {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(6, 10, 18, 0.92) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 243, 196, 0.22),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.85),
+        0 4px 14px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .publisher-imprint::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 243, 196, 0.22), transparent);
+      transition: left 0.75s ease;
+      pointer-events: none;
+    }
+
+    .publisher-imprint:hover {
+      border-color: rgba(245, 223, 150, 0.8);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 243, 196, 0.35),
+        0 0 18px rgba(212, 175, 55, 0.28);
+    }
+
+    .publisher-imprint:hover::after { left: 150%; }
+
+    .leather-cover {
+      background-color: #0b1120;
+      background-image:
+        radial-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0),
+        linear-gradient(145deg, #171d2f 0%, #0b0f1b 55%, #060810 100%);
+      background-size: 16px 16px, 24px 24px, 100% 100%;
+      background-position: 0 0, 8px 8px, 0 0;
+    }
+
+    /* ==========================================================================
+       3. 3D BOOK COVER STAGE & PAGE FLIP ANIMATIONS
+       ========================================================================== */
+    .book-perspective { perspective: 2400px; }
+
+    .cover-wrapper {
+      transform-style: preserve-3d;
+      transition: transform 0.95s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.75s ease;
+      transform-origin: left center;
+    }
+
+    .cover-wrapper.is-opening {
+      transform: rotateY(-165deg) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cover-spine-ridge {
+      background: linear-gradient(90deg,
+        #05080f 0%,
+        #1e2947 18%,
+        #090e1a 38%,
+        #1b2642 56%,
+        #070b14 82%,
+        rgba(212, 175, 55, 0.35) 98%,
+        #05080f 100%
+      );
+    }
+
+    .gilded-edges-right {
+      background: repeating-linear-gradient(
+        90deg,
+        #d4af37 0px,
+        #f7e49c 1px,
+        #8f6b18 2px,
+        #e5c158 3px
+      );
+    }
+
+    .book-hardcover-casing {
+      background: linear-gradient(145deg, #182338 0%, #0b111e 100%);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow:
+        0 28px 65px -12px rgba(0, 0, 0, 0.82),
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    }
+
+    .book-page-left {
+      background: var(--paper-left);
+      color: var(--ink-primary);
+      box-shadow:
+        -6px 0 0 var(--page-edge-color),
+        -11px 2px 0 rgba(0, 0, 0, 0.14),
+        -12px 0 0 var(--page-edge-color);
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    .book-page-right {
+      background: var(--paper-right);
+      color: var(--ink-primary);
+      box-shadow:
+        6px 0 0 var(--page-edge-color),
+        11px 2px 0 rgba(0, 0, 0, 0.14),
+        12px 0 0 var(--page-edge-color);
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    .paper-texture::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.25;
+      background-image: radial-gradient(rgba(140, 120, 90, 0.15) 0.75px, transparent 0.75px);
+      background-size: 14px 14px;
+      border-radius: inherit;
+    }
+
+    .book-spine-center {
+      background: var(--spine-shadow);
+      pointer-events: none;
+    }
+
+    .page-flip-leaf {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      z-index: 35;
+      pointer-events: none;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      border-radius: 0.75rem;
+      display: none;
+    }
+
+    .page-flip-leaf.flip-next {
+      display: block;
+      right: 0;
+      transform-origin: left center;
+      background: var(--paper-right);
+      border-left: 1px solid var(--border-strong);
+      box-shadow: -15px 0 35px rgba(0, 0, 0, 0.28);
+      animation: flipForward 0.52s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+    }
+
+    .page-flip-leaf.flip-prev {
+      display: block;
+      left: 0;
+      transform-origin: right center;
+      background: var(--paper-left);
+      border-right: 1px solid var(--border-strong);
+      box-shadow: 15px 0 35px rgba(0, 0, 0, 0.28);
+      animation: flipBackward 0.52s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+    }
+
+    @keyframes flipForward {
+      0% { transform: rotateY(0deg); filter: brightness(1); }
+      45% { filter: brightness(0.92); }
+      100% { transform: rotateY(-178deg); filter: brightness(0.82); opacity: 0.12; }
+    }
+
+    @keyframes flipBackward {
+      0% { transform: rotateY(0deg); filter: brightness(1); }
+      45% { filter: brightness(0.92); }
+      100% { transform: rotateY(178deg); filter: brightness(0.82); opacity: 0.12; }
+    }
+
+    .bookmark-ribbon {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease;
+    }
+    .bookmark-ribbon:hover { transform: translateY(4px); }
+
+    .page-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .page-scroll::-webkit-scrollbar-track { background: transparent; }
+    .page-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 9999px; }
+
+    .content-reveal { animation: contentFadeIn 0.3s ease-out; }
+    @keyframes contentFadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 1023px) {
+      .book-page-left, .book-page-right { box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35); }
+      .page-flip-leaf { width: 100%; }
+    }
+  </style>
+</head>
+<body class="theme-ivory antialiased selection:bg-amber-500/30">
+
+  <!-- ========================================================================
+       STAGE 1: 3D INTERACTIVE HARDCOVER BOOK COVER
+       ======================================================================== -->
+  <section id="cover-stage" class="min-h-screen flex items-center justify-center p-4 sm:p-6 md:p-10 book-perspective relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+      <div class="w-[540px] h-[540px] rounded-full bg-amber-500/10 blur-[130px]"></div>
+    </div>
+
+    <!-- 3D Hardcover Book Artifact -->
+    <div id="book-cover-card" class="cover-wrapper relative w-full max-w-[690px] rounded-r-2xl rounded-l-md leather-cover gold-foil-border shadow-[0_35px_90px_rgba(0,0,0,0.88)] overflow-hidden flex">
+      <!-- Realistic Book Spine Ridge -->
+      <div class="w-6 sm:w-9 shrink-0 cover-spine-ridge border-r border-amber-500/30 relative flex flex-col justify-between py-8 items-center">
+        <span class="w-4 h-[2px] bg-amber-400/50"></span>
+        <span class="w-4 h-[2px] bg-amber-400/50"></span>
+        <span class="font-mono-code text-[9px] tracking-[0.25em] text-amber-300/60 -rotate-90 whitespace-nowrap">CODEX 08 • ZERO TO INSTITUTIONAL</span>
+        <span class="w-4 h-[2px] bg-amber-400/50"></span>
+        <span class="w-4 h-[2px] bg-amber-400/50"></span>
+      </div>
+
+      <!-- Front Cover Board -->
+      <div class="flex-1 p-5 sm:p-9 md:p-11 relative flex flex-col justify-between min-h-[670px] sm:min-h-[750px]">
+        <div class="pointer-events-none absolute inset-3 sm:inset-5 border border-amber-400/35 rounded-lg"></div>
+        <div class="pointer-events-none absolute inset-4 sm:inset-6 border border-amber-400/15 rounded-md"></div>
+
+        <!-- Corner Gold Filigree Ornaments -->
+        <svg class="pointer-events-none absolute top-4 left-4 sm:top-6 sm:left-6 w-8 h-8 text-amber-400/70" viewBox="0 0 32 32" fill="none">
+          <path d="M2 24V2H24M2 10H10V2" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="6" cy="6" r="1.5" fill="currentColor"/>
+        </svg>
+        <svg class="pointer-events-none absolute top-4 right-4 sm:top-6 sm:right-6 w-8 h-8 text-amber-400/70 rotate-90" viewBox="0 0 32 32" fill="none">
+          <path d="M2 24V2H24M2 10H10V2" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="6" cy="6" r="1.5" fill="currentColor"/>
+        </svg>
+        <svg class="pointer-events-none absolute bottom-4 left-4 sm:bottom-6 sm:left-6 w-8 h-8 text-amber-400/70 -rotate-90" viewBox="0 0 32 32" fill="none">
+          <path d="M2 24V2H24M2 10H10V2" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="6" cy="6" r="1.5" fill="currentColor"/>
+        </svg>
+        <svg class="pointer-events-none absolute bottom-4 right-4 sm:bottom-6 sm:right-6 w-8 h-8 text-amber-400/70 rotate-180" viewBox="0 0 32 32" fill="none">
+          <path d="M2 24V2H24M2 10H10V2" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="6" cy="6" r="1.5" fill="currentColor"/>
+        </svg>
+
+        <!-- Top Crest & Title -->
+        <div class="relative z-10 text-center pt-2">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-amber-400/40 bg-amber-500/10 mb-5">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+            <span class="font-mono-code text-[10px] sm:text-xs tracking-[0.16em] text-amber-200 uppercase">
+              FOREX • GOLD (XAUUSD) • CRYPTO • INDICES
+            </span>
+          </div>
+
+          <!-- Custom Gold Foil Trading Crest SVG -->
+          <div class="mx-auto w-20 h-20 sm:w-24 sm:h-24 mb-4 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_4px_12px_rgba(212,175,55,0.35)]">
+              <defs>
+                <linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f7e49c"/>
+                  <stop offset="50%" stop-color="#d4af37"/>
+                  <stop offset="100%" stop-color="#8f6b18"/>
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="44" fill="none" stroke="url(#crestGold)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <circle cx="50" cy="50" r="36" fill="none" stroke="url(#crestGold)" stroke-width="2"/>
+              <polygon points="50,14 82,68 18,68" fill="none" stroke="url(#crestGold)" stroke-width="1.4"/>
+              <circle cx="50" cy="50" r="19" fill="rgba(11,17,32,0.92)" stroke="url(#crestGold)" stroke-width="1.8"/>
+              <text x="50" y="54" text-anchor="middle" fill="url(#crestGold)" font-family="Cinzel, serif" font-weight="800" font-size="10">0 → PRO</text>
+            </svg>
+          </div>
+
+          <p class="font-mono-code text-xs tracking-[0.28em] text-amber-400/90 uppercase mb-2">
+            MONOGRAF MULTI-ASET ORIXTRON
+          </p>
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-wider gold-foil-text leading-tight">
+            THE COMPLETE TRADING CODEX
+          </h1>
+          <p class="font-mono-code text-xs sm:text-sm text-amber-200/80 tracking-wide mt-2">
+            From Zero to Institutional, Alchemist &amp; Quant Mastery
+          </p>
+          <div class="w-32 h-[1.5px] mx-auto my-4 bg-gradient-to-r from-transparent via-amber-400 to-transparent"></div>
+          <p class="font-serif-editorial italic text-sm sm:text-base text-amber-100/90 max-w-lg mx-auto leading-relaxed">
+            “A study of market mechanics, execution architecture, macroeconomic catalysts, smart money liquidity, order flow, time-price alchemy, and mathematical survival.”
+          </p>
+        </div>
+
+        <!-- Middle 4-Metric Gold Embossed Grid -->
+        <div class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 my-6">
+          <div class="rounded-xl border border-amber-400/30 bg-slate-950/60 p-3 text-center backdrop-blur-sm">
+            <div class="font-display text-xl sm:text-2xl font-bold text-amber-300 tabular-nums">10 • 36</div>
+            <div class="text-[11px] text-slate-300 font-medium mt-0.5">Bagian &amp; Bab Lengkap</div>
+          </div>
+          <div class="rounded-xl border border-amber-400/30 bg-slate-950/60 p-3 text-center backdrop-blur-sm">
+            <div class="font-display text-xl sm:text-2xl font-bold text-amber-300 tabular-nums">4 Aset</div>
+            <div class="text-[11px] text-slate-300 font-medium mt-0.5">Forex, Gold, Crypto, Index</div>
+          </div>
+          <div class="rounded-xl border border-amber-400/30 bg-slate-950/60 p-3 text-center backdrop-blur-sm">
+            <div class="font-display text-lg sm:text-xl font-bold text-amber-300 pt-0.5">5 Mazhab</div>
+            <div class="text-[11px] text-slate-300 font-medium mt-0.5">Klasik ke Quant</div>
+          </div>
+          <div class="rounded-xl border border-amber-400/30 bg-slate-950/60 p-3 text-center backdrop-blur-sm">
+            <div class="font-display text-lg sm:text-xl font-bold text-amber-300 pt-0.5">News &amp; Risk</div>
+            <div class="text-[11px] text-slate-300 font-medium mt-0.5">NFP, CPI, FOMC &amp; Lot</div>
+          </div>
+        </div>
+
+        <!-- Bottom Action Bar & Publisher Attribution -->
+        <div class="relative z-10 text-center pb-2">
+          <p class="font-mono-code text-[10px] tracking-[0.16em] text-slate-400 uppercase mb-4">
+            10 Bagian Utama • 36 Bab Lengkap • MT4/MT5 &amp; Broker Guide • 4 Animasi Grafik • Kalkulator Lot &amp; News
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button id="btn-open-book" type="button"
+              class="group w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 font-bold text-sm sm:text-base tracking-wide shadow-[0_10px_30px_rgba(212,175,55,0.4)] hover:shadow-[0_14px_38px_rgba(212,175,55,0.65)] transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer">
+              <span>Buka Kitab Trading</span>
+              <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+              </svg>
+            </button>
+
+            <button id="btn-resume-book" type="button"
+              class="hidden w-full sm:w-auto px-5 py-3.5 rounded-xl border border-amber-400/50 bg-slate-900/80 text-amber-200 hover:bg-amber-500/15 font-medium text-sm transition-all cursor-pointer">
+              Lanjutkan Terakhir Dibaca
+            </button>
+          </div>
+
+          <!-- Gold-Foil Publisher Stamp -->
+          <div class="mt-6 pt-4 border-t border-amber-400/20 flex flex-col items-center justify-center">
+            <div class="publisher-imprint inline-flex items-center gap-2.5 px-5 py-2 rounded-full">
+              <span class="w-1.5 h-1.5 bg-amber-400/80"></span>
+              <span class="font-display text-xs sm:text-sm font-bold tracking-[0.22em] gold-foil-text lowercase">
+                created by orixtron tech.
+              </span>
+              <span class="w-1.5 h-1.5 bg-amber-400/80"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gilded Gold Page Fore-Edge -->
+      <div class="w-2.5 sm:w-3.5 shrink-0 gilded-edges-right opacity-90"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       STAGE 2: OPEN HARDCOVER BOOK SPREAD (TWO-PAGE EDITORIAL WORKBENCH)
+       ======================================================================== -->
+  <main id="book-workspace" class="hidden min-h-screen flex flex-col justify-between py-3 px-2 sm:px-5 md:px-8 max-w-[1640px] mx-auto">
+
+    <!-- TOP EDITORIAL CONTROL BAR -->
+    <header class="w-full rounded-2xl bg-slate-900/90 backdrop-blur-md border border-amber-500/25 px-3 sm:px-5 py-2.5 mb-3 flex flex-wrap items-center justify-between gap-2.5 shadow-xl">
+      <!-- Left: TOC Drawer & 3 Atlas Shortcuts -->
+      <div class="flex items-center gap-2">
+        <button id="btn-open-toc" type="button"
+          class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
+          </svg>
+          <span>Daftar Isi (36 Bab)</span>
+        </button>
+
+        <button id="btn-goto-atlas1" type="button"
+          class="hidden xl:inline-flex px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition cursor-pointer">
+          Peta 10 Bagian
+        </button>
+
+        <button id="btn-goto-atlas2" type="button"
+          class="hidden xl:inline-flex px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition cursor-pointer">
+          Lab Lot &amp; News
+        </button>
+
+        <button id="btn-goto-atlas3" type="button"
+          class="hidden xl:inline-flex px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition cursor-pointer">
+          5 Mazhab &amp; Quiz
+        </button>
+      </div>
+
+      <!-- Center: Instant Search Input -->
+      <div class="relative flex-1 max-w-md min-w-[180px]">
+        <div class="relative flex items-center">
+          <svg class="w-4 h-4 text-amber-400/80 absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+          </svg>
+          <input id="global-search-input" type="text" autocomplete="off"
+            placeholder="Cari 36 bab, XAUUSD, SMC, FVG, NFP, CPI, Alchemist, Quant..."
+            class="w-full pl-9 pr-8 py-1.5 sm:py-2 rounded-xl bg-slate-950/85 border border-slate-700 focus:border-amber-400 focus:outline-none text-xs sm:text-sm text-slate-100 placeholder-slate-400 transition" />
+          <button id="btn-clear-search" type="button" class="hidden absolute right-2.5 text-slate-400 hover:text-white text-xs cursor-pointer">✕</button>
+        </div>
+        <div id="search-results-dropdown"
+          class="hidden absolute left-0 right-0 mt-2 max-h-80 overflow-y-auto rounded-xl bg-slate-900 border border-amber-500/40 shadow-2xl z-50 divide-y divide-slate-800">
+        </div>
+      </div>
+
+      <!-- Right: Progress Counter, Theme Switcher & Close Cover -->
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/70 border border-slate-800">
+          <div class="w-16 h-1.5 rounded-full bg-slate-800 overflow-hidden">
+            <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <span id="progress-text" class="font-mono-code text-[11px] text-amber-300 font-semibold">0/36 Bab</span>
+        </div>
+
+        <div class="flex items-center rounded-xl bg-slate-950/80 p-1 border border-slate-800" title="Tema Kertas Bacaan">
+          <button type="button" data-theme-btn="ivory"
+            class="theme-btn px-2 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer bg-amber-500 text-slate-950">
+            Gading
+          </button>
+          <button type="button" data-theme-btn="sepia"
+            class="theme-btn px-2 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer text-slate-300 hover:text-white">
+            Sepia
+          </button>
+          <button type="button" data-theme-btn="night"
+            class="theme-btn px-2 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer text-slate-300 hover:text-white">
+            Malam
+          </button>
+        </div>
+
+        <button id="btn-close-book" type="button" title="Tutup Sampul Buku"
+          class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-amber-300 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         HARDCOVER OPEN BOOK CASING & TWO-PAGE SPREAD
+         ====================================================================== -->
+    <div id="book-spread-container" class="book-perspective relative flex-1 flex items-stretch my-1">
+      <div class="book-hardcover-casing w-full rounded-2xl p-1.5 sm:p-3 md:p-4 relative flex flex-col lg:flex-row gap-3 lg:gap-0 shadow-2xl">
+
+        <!-- Hanging Silk Bookmark Ribbon -->
+        <button id="btn-toggle-bookmark" type="button" title="Pasang / Lepas Pita Pembatas Halaman"
+          class="bookmark-ribbon absolute -top-1 right-8 sm:right-14 z-30 w-7 h-12 bg-red-700 hover:bg-red-600 shadow-lg flex items-start justify-center pt-1.5 text-amber-200 cursor-pointer">
+          <svg id="bookmark-star-icon" class="w-3.5 h-3.5 opacity-60" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+          </svg>
+        </button>
+
+        <!-- 3D Animated Turning Leaf Overlay -->
+        <div id="page-flip-leaf" class="page-flip-leaf"></div>
+
+        <!-- Central Spine Crease Shadow -->
+        <div class="hidden lg:block book-spine-center absolute top-3 bottom-3 left-1/2 -translate-x-1/2 w-12 z-20"></div>
+
+        <!-- LEFT PAGE -->
+        <article id="left-page"
+          class="book-page-left paper-texture relative w-full lg:w-1/2 rounded-xl lg:rounded-r-none lg:rounded-l-xl p-5 sm:p-7 md:p-8 flex flex-col justify-between lg:min-h-[690px] lg:max-h-[78vh] overflow-y-auto page-scroll">
+          <div id="left-page-content" class="relative z-10 flex-1 flex flex-col"></div>
+
+          <div class="relative z-10 pt-4 mt-5 border-t border-[var(--border-subtle)] flex items-center justify-between text-[11px] font-mono-code text-[var(--ink-muted)]">
+            <span id="left-folio-label">THE COMPLETE TRADING CODEX</span>
+            <span id="left-page-number">FOLIO L-01</span>
+          </div>
+        </article>
+
+        <!-- RIGHT PAGE -->
+        <article id="right-page"
+          class="book-page-right paper-texture relative w-full lg:w-1/2 rounded-xl lg:rounded-l-none lg:rounded-r-xl p-5 sm:p-7 md:p-8 flex flex-col justify-between lg:min-h-[690px] lg:max-h-[78vh] overflow-y-auto page-scroll">
+          <div id="right-page-content" class="relative z-10 flex-1 flex flex-col"></div>
+
+          <div class="relative z-10 pt-4 mt-5 border-t border-[var(--border-subtle)] flex items-center justify-between text-[11px] font-mono-code text-[var(--ink-muted)]">
+            <span id="right-folio-label">MEKANIKA, ANIMASI &amp; PROTOKOL EKSEKUSI</span>
+            <span id="right-page-number">FOLIO R-01</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- BOTTOM PAGE TURN NAVIGATION BAR -->
+    <footer class="w-full rounded-2xl bg-slate-900/90 backdrop-blur-md border border-amber-500/25 px-3 sm:px-6 py-2.5 mt-3 flex items-center justify-between gap-3 shadow-xl">
+      <button id="btn-prev-page" type="button"
+        class="px-3.5 sm:px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-100 text-xs sm:text-sm font-semibold flex items-center gap-2 border border-slate-700 transition cursor-pointer">
+        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+        </svg>
+        <span>Halaman Sebelumnya</span>
+      </button>
+
+      <div class="flex flex-col sm:flex-row items-center gap-1 sm:gap-3 text-center">
+        <span id="footer-page-indicator" class="font-mono-code text-xs sm:text-sm font-semibold text-amber-300">
+          ATLAS I — ARSITEKTUR PASAR MULTI-ASET &amp; 10 BAGIAN UTAMA
+        </span>
+        <span class="hidden md:inline text-[11px] text-slate-400">
+          (Gunakan tombol ← / → atau geser layar)
+        </span>
+      </div>
+
+      <button id="btn-next-page" type="button"
+        class="px-3.5 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 disabled:opacity-40 disabled:pointer-events-none text-slate-950 text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md transition cursor-pointer">
+        <span>Halaman Berikutnya</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </footer>
+  </main>
+
+  <!-- ========================================================================
+       TABLE OF CONTENTS & 36-CHAPTER SYLLABUS DRAWER
+       ======================================================================== -->
+  <div id="toc-drawer-backdrop" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex">
+    <aside class="w-full max-w-lg bg-slate-950 border-r border-amber-500/35 h-full flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <p class="font-mono-code text-[10px] tracking-[0.25em] text-amber-400 uppercase">ORIXTRON // TRADING CODEX INDEX</p>
+          <h2 class="font-display text-xl font-bold text-white">Daftar Isi (10 Bagian • 36 Bab)</h2>
+        </div>
+        <button id="btn-close-toc" type="button" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 cursor-pointer">✕</button>
+      </div>
+
+      <!-- Quick Atlas Links -->
+      <div class="p-3.5 bg-slate-900/75 border-b border-slate-800 grid grid-cols-3 gap-2">
+        <button type="button" data-jump-page="atlas-1"
+          class="toc-jump-btn p-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-left transition cursor-pointer">
+          <div class="font-mono-code text-[9px] text-amber-300">ATLAS I</div>
+          <div class="text-[11px] font-semibold text-white">Peta 10 Bagian</div>
+        </button>
+        <button type="button" data-jump-page="atlas-2"
+          class="toc-jump-btn p-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-left transition cursor-pointer">
+          <div class="font-mono-code text-[9px] text-amber-300">ATLAS II</div>
+          <div class="text-[11px] font-semibold text-white">Lab Lot &amp; News</div>
+        </button>
+        <button type="button" data-jump-page="atlas-3"
+          class="toc-jump-btn p-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-left transition cursor-pointer">
+          <div class="font-mono-code text-[9px] text-amber-300">ATLAS III</div>
+          <div class="text-[11px] font-semibold text-white">5 Mazhab &amp; Quiz</div>
+        </button>
+      </div>
+
+      <!-- Filter Arc & Search inside Drawer -->
+      <div class="px-4 py-3 bg-slate-900/40 border-b border-slate-800 space-y-2">
+        <input id="toc-filter-input" type="text" placeholder="Filter nomor bab, indikator, SMC, FVG, NFP, atau Quant (1–36)..."
+          class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-slate-100 placeholder-slate-400" />
+        <div class="grid grid-cols-4 gap-1.5" id="toc-arc-filters">
+          <button type="button" data-toc-arc="ALL" class="toc-arc-btn py-1 rounded-lg bg-amber-500 text-slate-950 font-mono-code text-[11px] font-bold cursor-pointer">Semua</button>
+          <button type="button" data-toc-arc="FONDASI" class="toc-arc-btn py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 font-mono-code text-[11px] cursor-pointer">Bab 1–16</button>
+          <button type="button" data-toc-arc="TEKNIKAL" class="toc-arc-btn py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 font-mono-code text-[11px] cursor-pointer">Bab 17–28</button>
+          <button type="button" data-toc-arc="ELIT" class="toc-arc-btn py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 font-mono-code text-[11px] cursor-pointer">Bab 29–36</button>
+        </div>
+      </div>
+
+      <!-- Bookmark shortcut if saved -->
+      <div id="drawer-bookmark-banner" class="hidden px-4 py-2.5 bg-red-950/60 border-b border-red-500/30 flex items-center justify-between">
+        <span id="drawer-bookmark-label" class="text-xs text-red-200 font-medium">Pita Pembatas: Bab 001</span>
+        <button id="btn-jump-bookmark" type="button" class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-xs font-semibold cursor-pointer">Buka</button>
+      </div>
+
+      <!-- Scrollable List of 10 Parts & 36 Chapters -->
+      <div id="toc-list-container" class="flex-1 overflow-y-auto p-4 space-y-4 page-scroll"></div>
+    </aside>
+    <div id="toc-backdrop-clickarea" class="flex-1"></div>
+  </div>
+
+  <!-- ========================================================================
+       CHAPTER DEEP-DIVE MODAL (CONCEPT, TRAP & EXECUTION PROTOCOL)
+       ======================================================================== -->
+  <div id="topic-modal-backdrop" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 items-center justify-center p-4">
+    <div class="w-full max-w-2xl rounded-2xl bg-slate-900 border border-amber-400/45 shadow-2xl overflow-hidden content-reveal">
+      <div class="px-6 py-4 bg-gradient-to-r from-slate-950 to-slate-900 border-b border-amber-500/25 flex items-start justify-between gap-4">
+        <div>
+          <span id="topic-modal-badge" class="font-mono-code text-[11px] text-amber-400 uppercase tracking-wider">BAB 001 // BEDAH MATERI</span>
+          <h3 id="topic-modal-title" class="font-serif-editorial text-xl sm:text-2xl font-bold text-white mt-0.5">Judul</h3>
+        </div>
+        <button id="btn-close-topic-modal" type="button" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-sm text-slate-200 leading-relaxed max-h-[75vh] overflow-y-auto page-scroll">
+        <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+          <div class="font-mono-code text-[11px] text-amber-400 uppercase mb-1">01 // Mekanika Pasar &amp; Penjelasan Inti</div>
+          <p id="topic-modal-def" class="text-slate-200"></p>
+        </div>
+        <div class="p-4 rounded-xl bg-rose-950/30 border border-rose-500/30">
+          <div class="font-mono-code text-[11px] text-rose-400 uppercase mb-1">02 // Kesalahan Fatal &amp; Jebakan Ritel</div>
+          <p id="topic-modal-mech" class="text-slate-300"></p>
+        </div>
+        <div class="p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/30">
+          <div class="font-mono-code text-[11px] text-emerald-400 uppercase mb-1">03 // Standar Operasional Eksekusi (SOP Profesional)</div>
+          <p id="topic-modal-ind" class="text-emerald-100/90"></p>
+        </div>
+      </div>
+      <div class="px-6 py-3.5 bg-slate-950/80 border-t border-slate-800 flex justify-end">
+        <button id="btn-done-topic-modal" type="button"
+          class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm cursor-pointer">
+          Tutup Bedah Bab
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION DATA & INTERACTIVE BOOK ENGINE (10 PARTS • 36 CHAPTERS)
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. COMPLETE CURRICULUM DATA: 10 PARTS & ALL 36 CHAPTERS
+         ---------------------------------------------------------------------- */
+      const PARTS_DATA = [
+        {
+          id: "I",
+          title: "FONDASI DARI NOL",
+          subtitle: "Arsitektur pasar multi-aset tanpa jargon membingungkan",
+          babRange: "Bab 1–5",
+          arcGroup: "FONDASI",
+          vizType: "spread",
+          materials: [
+            "Ekosistem pasar finansial global ($7,5 triliun/hari).",
+            "4 kelas aset: Forex, Komoditas (XAUUSD/USOIL), Kripto, Indeks.",
+            "Mekanika Bid, Ask, Spread, Pip, Point & Contract Size.",
+            "Daya ungkit Lot, Leverage, Margin, Free Margin & Stop Out.",
+            "Sesi pasar global (Asia, London, NY) & Golden Overlap 19:00–23:00 WIB.",
+            "Waspada jam transisi Rollover / Swap pukul 04:00–05:30 WIB."
+          ],
+          coreLesson: "Tugas seorang trader bukan meramal masa depan dengan bola kristal, melainkan membaca siapa yang memegang kendali di ruang lelang harga dan menjaga ukuran risiko tetap terukur.",
+          chapters: [
+            {
+              num: 1,
+              title: "Ekosistem Pasar Finansial Dunia",
+              summary: "Memahami pasar finansial sebagai ruang lelang global tempat bank sentral, korporasi multinasional, institusi, dan trader ritel mempertukarkan nilai mata uang, emas, minyak, dan aset digital dalam milidetik.",
+              analogy: "Perumpamaan Lelang Ikan Raksasa: Ketika pembeli jauh lebih agresif daripada penjual, harga terdorong naik mencari penjual baru; ketika penjual membanjiri pasar, harga turun mencari pembeli murah.",
+              trap: "Menganggap grafik harga sebagai garis mistis atau tebak-tebakan judi tanpa memahami arus permintaan dan penawaran di balik setiap pergerakan.",
+              sop: "Selalu identifikasi tiga penggerak utama sebelum masuk pasar: kebutuhan korporasi, kebijakan suku bunga bank sentral, dan arus lindung nilai institusi."
+            },
+            {
+              num: 2,
+              title: "Forex, Komoditas, Kripto & Indeks",
+              summary: "Mengenal 4 medan tempur utama dalam satu akun trading: Forex (EURUSD, GBPUSD, USDJPY), Komoditas (XAUUSD Emas, USOIL), Kripto (BTCUSD, ETHUSD 24/7), dan Indeks AS (US30, NAS100).",
+              analogy: "Pasangan Mata Uang EUR/USD = 1.1050: Base Currency (EUR = 1 unit) di depan, Quote Currency (USD) di belakang. Tekan BUY berarti bertaruh Euro menguat atas Dolar AS.",
+              trap: "Memperlakukan Emas (XAUUSD) dengan ukuran lot yang sama seperti EURUSD—menyebabkan akun langsung terbakar karena volatilitas XAUUSD jauh lebih agresif.",
+              sop: "Sesuaikan ukuran posisi dan jam transaksi dengan karakter tiap instrumen (misal Indeks AS meledak saat pembukaan Wall Street 20:30 WIB)."
+            },
+            {
+              num: 3,
+              title: "Bid, Ask, Spread, Pip & Contract Size",
+              summary: "Memahami dua harga di layar: Ask (harga Buy) dan Bid (harga Sell), selisih Spread sebagai biaya transaksi langsung, satuan Pip/Point, serta Contract Size (1 Lot Forex = 100.000 unit; 1 Lot XAUUSD = 100 oz).",
+              analogy: "Loket Money Changer: Selisih harga jual dan harga beli di loket membuat transaksi baru selalu dimulai dari minus tipis sebesar Spread.",
+              trap: "Membuka posisi saat Spread melebar ekstrem (misal detik rilis berita atau jam pergantian hari) dengan Stop Loss terlalu sempit sehingga langsung tersentuh.",
+              sop: "Aktifkan garis Ask Line di chart dan hitung nilai 1 pip/poin instrumen sebelum menekan tombol eksekusi."
+            },
+            {
+              num: 4,
+              title: "Lot, Leverage, Margin & Stop Out",
+              summary: "Mengendalikan daya ungkit Leverage (1:100 berarti jaminan Margin 1%) melalui pemilihan ukuran Lot (Standard 1.00, Mini 0.10, Micro 0.01, hingga Cent) serta menjaga Margin Level jauh di atas batas Stop Out.",
+              analogy: "Uang Jaminan Sewa Mobil Mewah: Leverage memperbesar kapasitas beli modal Anda, tetapi seluruh kerugian tetap ditanggung penuh oleh saldo Equity Anda.",
+              trap: "Menggunakan leverage maksimal dengan lot kebesaran (over-leverage) sehingga koreksi normal 20 pips saja sudah memicu Margin Call dan Stop Out.",
+              sop: "Gunakan ukuran lot berbasis risiko 1%–2% per posisi, bukan berdasarkan batas maksimal leverage yang ditawarkan broker."
+            },
+            {
+              num: 5,
+              title: "Sesi Pasar Dunia & Golden Overlap",
+              summary: "Memetakan denyut likuiditas global dalam WIB: Sesi Asia (04:00–14:00), Sesi London (14:00–23:00), Sesi New York (19:00–04:00), serta Golden Overlap London–NY pukul 19:00–23:00 WIB.",
+              analogy: "Golden Overlap (19:00–23:00 WIB): Dua pusat keuangan terbesar dunia buka bersamaan—likuiditas tertinggi, spread paling rapat, dan pergerakan tren paling bersih.",
+              trap: "Membuka posisi baru pada jam transisi Rollover/Swap (04:00–05:30 WIB) ketika likuiditas kering dan spread melebar 5x–15x lipat.",
+              sop: "Konsentrasikan jam analisa dan eksekusi utama pada pembukaan London (14:00 WIB) dan Golden Overlap (19:00–23:00 WIB)."
+            }
+          ]
+        },
+        {
+          id: "II",
+          title: "BROKER & EKSEKUSI",
+          subtitle: "Memilih broker sah, aman & memulai transaksi pertama",
+          babRange: "Bab 6–8",
+          arcGroup: "FONDASI",
+          vizType: "news",
+          materials: [
+            "Model eksekusi ECN/STP (A-Book) vs Market Maker (B-Book).",
+            "Checklist 6 langkah verifikasi lisensi regulator (Bappebti, FCA, ASIC, MAS).",
+            "Segregated Account & Negative Balance Protection.",
+            "Peta evolusi modal: Akun Demo → Akun Cent → Akun Standar → Prop Firm.",
+            "Jenis order: Market Execution, Buy/Sell Limit, Buy/Sell Stop.",
+            "Sabuk pengaman wajib: Stop Loss (SL) & Take Profit (TP)."
+          ],
+          coreLesson: "Stop Loss bukan tanda kekalahan; Stop Loss adalah biaya asuransi wajib agar satu kesalahan analisa tidak menghancurkan seluruh akun Anda.",
+          chapters: [
+            {
+              num: 6,
+              title: "Memilih Broker Aman (A-Book vs B-Book)",
+              summary: "Membedakan broker B-Book (Dealing Desk) dan A-Book (STP/ECN langsung ke penyedia likuiditas dengan komisi tetap + raw spread) serta cara memeriksa nomor lisensi regulator secara mandiri.",
+              analogy: "Gerbang Utama Pasar: Salah memilih broker membuat dana hilang bukan karena analisa salah, melainkan karena manipulasi spike atau pencairan dana yang dipersulit.",
+              trap: "Tergiur promo bonus deposit tidak masuk akal atau skema titip dana 'profit pasti 1% per hari' dari broker tanpa regulasi jelas.",
+              sop: "Verifikasi nomor izin di situs resmi regulator (Bappebti/OJK atau FCA/ASIC), pastikan ada Segregated Account & Negative Balance Protection, lalu uji deposit-withdrawal kecil."
+            },
+            {
+              num: 7,
+              title: "Peta Modal: Demo, Cent, Std & Prop Firm",
+              summary: "Tahapan kenaikan kelas yang sehat: Akun Demo (2–4 minggu hafal tombol), Akun Cent/Micro ($20 = 2.000 Cent untuk melatih psikologi uang asli), Akun Standar/Raw ECN, hingga evaluasi Prop Firm.",
+              analogy: "Melatih Dua Otot Berbeda: Akun Demo melatih otot teknis membaca chart, sedangkan Akun Cent melatih otot emosional saat uang asli dipertaruhkan dengan risiko seharga segelas kopi.",
+              trap: "Langsung menyetor tabungan besar ke akun Standar hanya karena merasa sudah profit di akun Demo selama tiga hari.",
+              sop: "Atur saldo akun Demo sesuai modal riil Anda kelak, dan lulus dari Akun Cent hanya setelah disiplin aturan risiko selama minimal 50 transaksi."
+            },
+            {
+              num: 8,
+              title: "Jenis Order: Market, Limit, Stop, SL & TP",
+              summary: "Menguasai eksekusi instan (Market Execution) dan empat jenis Pending Order (Buy Limit, Sell Limit, Buy Stop, Sell Stop) beserta pemasangan Stop Loss dan Take Profit otomatis.",
+              analogy: "Order Otomatis Tanpa Pelototi Layar: Limit order untuk menangkap pantulan di harga murah/mahal; Stop order untuk mengonfirmasi penembusan level penting.",
+              trap: "Membuka transaksi tanpa memasang Stop Loss dengan alasan 'nanti saya tutup manual jika berbalik arah'.",
+              sop: "Tentukan level invalidasi (Stop Loss) dan target rasio Risk-to-Reward minimal 1:2 sebelum menekan tombol order."
+            }
+          ]
+        },
+        {
+          id: "III",
+          title: "PLATFORM MT4 / MT5",
+          subtitle: "Panduan praktis MetaTrader 4/5, TradingView & cTrader",
+          babRange: "Bab 9–11",
+          arcGroup: "FONDASI",
+          vizType: "spread",
+          materials: [
+            "Instalasi, login server broker & Market Watch (Ctrl+M) di MT4/MT5.",
+            "Pengaturan tampilan chart bersih (Properties F8 & Show Ask Line).",
+            "Eksekusi New Order (F9) & pengukuran jarak pips dengan Crosshair (Ctrl+F).",
+            "Manajemen posisi aktif: Geser SL ke Breakeven (BEP / Risk-Free).",
+            "Teknik Partial Close untuk mengunci separuh profit sambil menahan sisa lot.",
+            "Sinergi kanvas analisa TradingView dan eksekusi cTrader Depth of Market."
+          ],
+          coreLesson: "Trader pemula hanya tahu tombol buka dan tutup posisi; trader profesional mengendalikan posisi aktif secara dinamis dengan Breakeven dan Partial Close.",
+          chapters: [
+            {
+              num: 9,
+              title: "Panduan Lengkap MT4 & MT5 dari Nol",
+              summary: "Langkah operasional lengkap mulai dari Login ke server broker, menampilkan simbol di Market Watch (Ctrl+M), membersihkan tampilan chart (F8), memasang indikator, hingga membuka order pertama (F9).",
+              analogy: "Kokpit Pesawat Tempur: Menghafal pintasan dasar seperti F8, F9, Ctrl+M, dan Ctrl+T mencegah kesalahan klik fatal saat pasar bergerak cepat.",
+              trap: "Salah mengetik angka Volume (misal mengetik 1.00 lot padahal bermaksud 0.01 lot) karena terburu-buru.",
+              sop: "Periksa ulang 4 parameter sebelum klik Buy/Sell: Simbol aset, Volume lot, harga Stop Loss, dan harga Take Profit."
+            },
+            {
+              num: 10,
+              title: "Partial Close, BEP & Manajemen Posisi",
+              summary: "Mengamankan transaksi berjalan melalui tab Terminal/Toolbox (Ctrl+T): menggeser SL ke Breakeven (BEP), melakukan Partial Close sebagian volume lot, Trailing Stop, dan mengukur pips dengan Crosshair.",
+              analogy: "Mengamankan Modal di Tengah Perjalanan: Dengan menutup 50% lot di target pertama dan menggeser SL ke titik entry, sisa posisi Anda berjalan bebas risiko (0% rugi).",
+              trap: "Menggeser SL ke Breakeven terlalu dini saat harga baru bergerak 3–5 pips sehingga tersentuh koreksi normal sebelum terbang ke TP.",
+              sop: "Geser SL ke BEP hanya setelah harga menembus struktur minor terdekat atau mencapai minimal rasio 1:1."
+            },
+            {
+              num: 11,
+              title: "Sinergi TradingView & cTrader DOM",
+              summary: "Memisahkan fungsi kanvas pemetaan struktur di TradingView (Replay Mode, Fibonacci, Multi-layout) dengan alat eksekusi presisi di MT4/MT5 atau cTrader yang dilengkapi Depth of Market (Level II).",
+              analogy: "Peta Arsitek vs Pelatuk Penembak: Gambar zona strategis di layar TradingView yang bersih, lalu eksekusi angkanya di platform broker Anda.",
+              trap: "Memenuhi layar chart dengan 8 indikator bertumpuk sehingga pergerakan harga (candlestick) aslinya justru tertutup.",
+              sop: "Pertahankan ruang kerja bersih: maksimal 1–2 alat bantu konfirmasi di atas struktur harga utama."
+            }
+          ]
+        },
+        {
+          id: "IV",
+          title: "FUNDAMENTAL & NEWS",
+          subtitle: "Suku bunga bank sentral & SOP eksekusi saat NFP, CPI, PPI, FOMC",
+          babRange: "Bab 12–16",
+          arcGroup: "FONDASI",
+          vizType: "news",
+          materials: [
+            "Kebijakan suku bunga The Fed (Hawkish vs Dovish) & indeks Dolar AS (DXY).",
+            "Korelasi terbalik DXY terhadap Emas (XAUUSD), EURUSD, dan Kripto.",
+            "Membaca angka kalender ekonomi: Previous, Forecast (Consensus), Actual.",
+            "Data inflasi konsumen (Core CPI) & inflasi produsen (PPI) sebagai leading indicator.",
+            "Paket data tenaga kerja NFP (Non-Farm Payrolls, Unemployment, Wage Growth).",
+            "Dua gelombang FOMC & SOP jeda 10–15 menit pasca-berita."
+          ],
+          coreLesson: "Jangan berjudi menebak warna candle 1 menit sebelum berita merah dirilis; biarkan badai algoritma menyapu likuiditas terlebih dahulu lalu masuk pada pullback terkonfirmasi.",
+          chapters: [
+            {
+              num: 12,
+              title: "Suku Bunga Bank Sentral, Yield & DXY",
+              summary: "Memahami hukum gravitasi finansial: kenaikan suku bunga dan imbal hasil obligasi AS menarik modal global ke Dolar AS (DXY naik) dan menekan Emas serta mata uang lawan turun.",
+              analogy: "Kompas Arus Modal Global: Fundamental adalah bahan bakar dan cuaca badai, sedangkan teknikal adalah peta jalan di lapangan.",
+              trap: "Melawan tren makro besar hanya karena indikator osilator jangka pendek sudah terlihat 'murah'.",
+              sop: "Periksa kalender ekonomi (ForexFactory/Investing) dan arah DXY setiap pagi sebelum menyusun rencana harian."
+            },
+            {
+              num: 13,
+              title: "Inflasi: CPI & PPI Secara Mendalam",
+              summary: "Membedah Consumer Price Index (terutama Core CPI) dan Producer Price Index (PPI) sebagai indikator peringatan dini tekanan inflasi yang menentukan keputusan suku bunga bank sentral.",
+              analogy: "Termometer Suhu Ekonomi: Jika Actual CPI jauh lebih panas daripada Forecast, pasar langsung memprediksi suku bunga bertahan tinggi sehingga DXY melonjak dan XAUUSD tertekan.",
+              trap: "Hanya melihat angka Headline CPI dan mengabaikan Core CPI atau revisi bulan sebelumnya.",
+              sop: "Bandingkan selisih Actual terhadap Forecast pada Core CPI dan tunggu stabilisasi struktur harga M5/M15 sebelum entry."
+            },
+            {
+              num: 14,
+              title: "NFP (Non-Farm Payrolls) & Tenaga Kerja",
+              summary: "Membaca paket tiga data tenaga kerja AS setiap Jumat pertama awal bulan pukul 19:30/20:30 WIB: NFP, Tingkat Pengangguran, dan Pertumbuhan Upah Per Jam.",
+              analogy: "Mesin Tiga Variabel: Kombinasi angka NFP tinggi namun tingkat pengangguran naik memicu sapuan harga dua arah dalam 2 menit pertama sebelum tren sejati muncul.",
+              trap: "Masuk posisi 30 detik sebelum rilis NFP dengan harapan menebak arah lonjakan pertama.",
+              sop: "Tunggu 10–15 menit pasca-NFP agar ketiga komponen data dicerna pasar dan spread kembali normal."
+            },
+            {
+              num: 15,
+              title: "FOMC, Dot Plot & Konferensi Pers Fed",
+              summary: "Menavigasi dua gelombang guncangan rapat The Fed (01:00/02:00 WIB): gelombang pertama saat rilis keputusan suku bunga & Dot Plot, serta gelombang kedua 30 menit kemudian saat konferensi pers Ketua The Fed.",
+              analogy: "Pembalikan 180 Derajat Gelombang Kedua: Pernyataan nada bicara Ketua The Fed saat tanya jawab wartawan sering membalikkan arah pergerakan awal rilis suku bunga.",
+              trap: "Mengejar candle lonjakan pertama pada pukul 01:00/02:00 WIB tanpa menyadari konferensi pers belum dimulai.",
+              sop: "Tutup atau amankan posisi aktif sebelum FOMC dimulai, dan evaluasi ulang setelah konferensi pers selesai."
+            },
+            {
+              num: 16,
+              title: "SOP Eksekusi Saat Red-Folder News",
+              summary: "Protokol Post-News Reaction: menghindari jebakan Straddle (Buy Stop + Sell Stop bersamaan), menerapkan aturan jeda 10–15 menit, dan masuk di area pullback FVG/Supply-Demand.",
+              analogy: "Jebakan Straddle Trap: Pelebaran spread saat detik rilis berita dapat menyentuh order Buy Stop dan Sell Stop sekaligus lalu menghantam kedua Stop Loss Anda.",
+              trap: "Memasang pending order mengapit harga tepat sebelum rilis CPI, NFP, atau FOMC.",
+              sop: "Gunakan aturan 3 langkah: (1) Tunggu 15 menit, (2) Pastikan struktur baru menembus level kunci, (3) Entry di koreksi wajar dengan spread normal."
+            }
+          ]
+        },
+        {
+          id: "V",
+          title: "TEKNIKAL LV.1 (SIMPEL)",
+          subtitle: "Mazhab klasik: Market Structure, Price Action, EMA & Indikator",
+          babRange: "Bab 17–20",
+          arcGroup: "TEKNIKAL",
+          vizType: "structure",
+          materials: [
+            "Market Structure dasar: Uptrend (HH/HL), Downtrend (LH/LL) & Sideways.",
+            "Hukum Role Reversal: Resistance Become Support (RBS) & SBR.",
+            "Pure Price Action: Pin Bar, Engulfing & strategi Break–Retest.",
+            "Filter tren dinamis dengan sistem Moving Average (EMA 20 / 50 / 200).",
+            "Penggunaan benar osilator RSI (Hidden Divergence) & MACD.",
+            "Kompresi volatilitas Bollinger Bands Squeeze sebelum breakout."
+          ],
+          coreLesson: "Jangan mengejar harga saat baru menembus Resistance; tunggu harga menguji kembali bekas atap tersebut sebagai lantai baru (RBS) dengan konfirmasi candlestick.",
+          chapters: [
+            {
+              num: 17,
+              title: "Market Structure, Trendline & SnR",
+              summary: "Membaca ayunan puncak dan lembah harga (Higher High/Higher Low vs Lower High/Lower Low) serta hukum pertukaran peran Support dan Resistance (RBS & SBR).",
+              analogy: "Tangga Naik & Tangga Turun: Dalam Uptrend, area pantulan terbaik selalu berada di anak tangga Higher Low yang selaras dengan bekas atap Resistance (RBS).",
+              trap: "Menggambar puluhan garis horizontal acak di seluruh chart hingga kebingungan menentukan area kunci.",
+              sop: "Tandai hanya 2–3 level Support/Resistance mayor pada timeframe H4/Daily lalu turunkan ke H1 untuk mencari struktur eksekusi."
+            },
+            {
+              num: 18,
+              title: "Pure Price Action & Candlestick",
+              summary: "Membaca psikologi pertempuran pembeli dan penjual di dalam candlestick Jepang melalui pola penolakan Pin Bar, Engulfing, dan eksekusi Break–Retest.",
+              analogy: "Sumbu Panjang adalah Jejak Penolakan: Ekor bawah panjang di area Support menunjukkan pembeli masuk menyerap seluruh tekanan jual.",
+              trap: "Masuk hanya karena melihat bentuk Pin Bar di tengah ruang kosong tanpa berada di area Support/Resistance kunci.",
+              sop: "Kombinasikan Lokasi (zona SnR/RBS) + Konfirmasi (Pin Bar / Engulfing) sebelum membuka posisi."
+            },
+            {
+              num: 19,
+              title: "Sistem Moving Average (EMA 20/50/200)",
+              summary: "Membangun kompas tren dinamis menggunakan EMA 200 sebagai filter bias utama serta area antara EMA 20 dan EMA 50 sebagai zona pullback tren sehat.",
+              analogy: "Rel Kereta Tren: Selama harga berada di atas EMA 200 yang menanjak, fokuslah mencari peluang Buy saat harga menyentuh area dinamis EMA 20/50.",
+              trap: "Menggunakan Moving Average di pasar yang sedang datar/sideways sehingga terkena sinyal silang palsu berulang kali.",
+              sop: "Gunakan kemiringan (slope) EMA 200 sebagai syarat wajib: datar berarti hindari trading tren."
+            },
+            {
+              num: 20,
+              title: "RSI, MACD, Bollinger & Divergence",
+              summary: "Menggunakan osilator momentum secara profesional melalui Bullish/Bearish Hidden Divergence untuk penerusan tren serta Bollinger Bands Squeeze untuk mendeteksi ledakan volatilitas.",
+              analogy: "Pegas Terkompresi: Ketika pita Bollinger Bands menyempit rapat seperti leher botol, pasar sedang mengumpulkan energi untuk pergerakan impulsif besar.",
+              trap: "Langsung menekan Sell setiap kali RSI menyentuh 70 di tengah tren naik yang sangat kuat.",
+              sop: "Gunakan RSI Hidden Divergence searah tren EMA 200 sebagai pemicu entry lanjutan."
+            }
+          ]
+        },
+        {
+          id: "VI",
+          title: "TEKNIKAL LV.2 (GEOMETRI)",
+          subtitle: "Mazhab geometris: Chart Patterns, Fibonacci, Harmonik & Elliott Wave",
+          babRange: "Bab 21–24",
+          arcGroup: "TEKNIKAL",
+          vizType: "structure",
+          materials: [
+            "Chart Patterns Reversal (Double Top/Bottom, Head & Shoulders, Wedge).",
+            "Chart Patterns Continuation (Flag, Pennant, Ascending/Descending Triangle).",
+            "Proyeksi target profit otomatis berdasarkan tinggi pola ke titik Neckline.",
+            "Fibonacci Retracement (Golden Ratio 0.50 – 0.618 – 0.786) & Extension.",
+            "Harmonic Patterns X-A-B-C-D (Gartley, Bat, Butterfly, Crab) & zona PRZ.",
+            "Elliott Wave Theory: 5 gelombang impulsif (1-2-3-4-5) & 3 koreksi (A-B-C)."
+          ],
+          coreLesson: "Rasio emas Fibonacci 0.618 menjadi jauh lebih akurat ketika berimpitan (confluence) dengan struktur RBS, EMA 50, atau batas gelombang koreksi.",
+          chapters: [
+            {
+              num: 21,
+              title: "Chart Patterns Reversal & Continuation",
+              summary: "Mengenali formasi psikologi massa seperti Double Bottom, Head and Shoulders, dan Bullish Flag beserta cara mengukur target Take Profit dari jarak vertikal pola.",
+              analogy: "Kunci Pembuka Pola adalah Neckline: Pola Head and Shoulders belum sah sebelum garis lehernya tertembus dengan penutupan candle.",
+              trap: "Menebak pembentukan pola pembalikan sebelum Neckline benar-benar ditembus.",
+              sop: "Tunggu penembusan Neckline dan ukur tinggi pola dari kepala ke leher sebagai proyeksi target TP konservatif."
+            },
+            {
+              num: 22,
+              title: "Fibonacci Retracement & Extension",
+              summary: "Mengukur kedalaman koreksi sehat menggunakan rasio emas 0.50–0.618 untuk zona entry diskon dan level ekstensi -0.272 serta -0.618 untuk target keluar.",
+              analogy: "Zona Diskon Institusi: Pemain besar jarang membeli di pucuk tertinggi; mereka menunggu harga terkoreksi ke rentang diskon 50%–61,8%.",
+              trap: "Menarik garis Fibonacci pada ayunan harga kecil yang tidak signifikan atau terbalik arah tariknya.",
+              sop: "Tarik Fibonacci dari Swing Low ke Swing High impulsif yang berhasil menembus struktur sebelumnya."
+            },
+            {
+              num: 23,
+              title: "Harmonic Patterns (Gartley–Crab)",
+              summary: "Memetakan struktur geometris 5 titik (X-A-B-C-D) untuk menghitung koordinat presisi Potential Reversal Zone (PRZ) pada pola Gartley (0.786), Bat (0.886), Butterfly (1.272), dan Crab (1.618).",
+              analogy: "Koordinat GPS Pembalikan Harga: Rasio harmonik menyelaraskan panjang kaki gelombang sehingga titik berbaliknya harga dapat dihitung sebelum menyentuh zona.",
+              trap: "Memaksakan gambar pola harmonik dengan rasio yang melenceng jauh dari standar Scott Carney.",
+              sop: "Gunakan batas Stop Loss ketat tepat di luar titik X (untuk Gartley/Bat) atau di luar ekstensi PRZ."
+            },
+            {
+              num: 24,
+              title: "Elliott Wave Theory (1–5 & A–B–C)",
+              summary: "Memahami struktur fraktal gelombang psikologi pasar: gelombang 1–5 searah tren utama (dengan gelombang 3 paling eksplosif) diikuti fase koreksi A–B–C.",
+              analogy: "Gelombang 3 adalah Mesin Utama: Gelombang ke-3 tidak pernah menjadi yang terpendek di antara gelombang 1, 3, dan 5—di sinilah momentum publik bergabung dengan institusi.",
+              trap: "Terjebak menghitung ulang label gelombang setiap jam hingga ragu mengambil keputusan.",
+              sop: "Fokus menangkap akhir koreksi Gelombang 2 atau Gelombang 4 untuk menunggangi dorongan Gelombang 3 atau Gelombang 5."
+            }
+          ]
+        },
+        {
+          id: "VII",
+          title: "TEKNIKAL LV.3 (SMART MONEY)",
+          subtitle: "Mazhab institusi: Supply & Demand, SMC/ICT, Liquidity & Wyckoff",
+          babRange: "Bab 25–28",
+          arcGroup: "TEKNIKAL",
+          vizType: "smc",
+          materials: [
+            "Zona ketidakseimbangan institusi Supply & Demand (RBR, DBD, DBR, RBD).",
+            "Kriteria zona berkualitas: Fresh, kepergian eksplosif & menembus struktur.",
+            "SMC & ICT: BOS (Break of Structure) vs CHoCH (Change of Character).",
+            "Order Block (OB) & Fair Value Gap (FVG / Imbalance) sebagai magnet harga.",
+            "Liquidity Engineering: Buy-Side Liquidity (BSL) & Sell-Side Liquidity (SSL).",
+            "Siklus Power of 3 (AMD: Accumulation, Manipulation, Distribution) & Wyckoff Spring."
+          ],
+          coreLesson: "Institusi membutuhkan kumpulan Stop Loss ritel di atas puncak kembar atau di bawah lembah kembar sebagai bahan bakar likuiditas sebelum menggerakkan harga ke arah sebenarnya.",
+          chapters: [
+            {
+              num: 25,
+              title: "Supply & Demand (RBR, DBD, DBR, RBD)",
+              summary: "Mengidentifikasi zona asal dorongan harga eksplosif institusi yang menyisakan unfilled orders melalui empat formasi dasar: Rally-Base-Rally, Drop-Base-Drop, Drop-Base-Rally, dan Rally-Base-Drop.",
+              analogy: "Gudang Pesanan Tertinggal: Karena order institusi terlalu besar untuk terisi sekali jalan, sisa pesanan menunggu di zona Base hingga harga kembali menjemputnya.",
+              trap: "Masuk di zona Supply/Demand yang sudah berkali-kali disentuh (tidak lagi Fresh).",
+              sop: "Prioritaskan zona Fresh yang mampu menjebol struktur lawan dengan candle impulsif besar."
+            },
+            {
+              num: 26,
+              title: "SMC & ICT: BOS, CHoCH, OB & FVG",
+              summary: "Membedah struktur pengiriman harga algoritmik melalui Break of Structure (BOS), Change of Character (CHoCH), Order Block (OB), dan celah ketidakseimbangan Fair Value Gap (FVG).",
+              analogy: "Jejak Kaki Raksasa: FVG adalah celah ketidakseimbangan 3 candle akibat dorongan terlalu cepat yang sering diisi kembali sebelum tren berlanjut.",
+              trap: "Membeli setiap Order Block secara buta tanpa melihat apakah likuiditas di sekitarnya sudah disapu atau belum.",
+              sop: "Tunggu urutan lengkap: Sapuan likuiditas → CHoCH yang meninggalkan FVG → Entry saat harga kembali menyentuh FVG/OB."
+            },
+            {
+              num: 27,
+              title: "Liquidity Sweep & Power of 3 (AMD)",
+              summary: "Memahami bagaimana sesi Asia membangun akumulasi rentang sempit, sesi London/NY melakukan manipulasi palsu (Judas Swing) untuk menyapu Stop Loss ritel, lalu melepaskan distribusi tren utama.",
+              analogy: "Bahan Bakar Likuiditas: Tepat di bawah Equal Lows tertumpuk ribuan Stop Loss Buy ritel; menyapu area tersebut memberi institusi penjual dalam jumlah masif untuk mengisi order Buy mereka.",
+              trap: "Menaruh Stop Loss tepat di bawah garis Support kembar yang sangat rapi dan terlihat semua orang.",
+              sop: "Jadikan Equal Highs dan Equal Lows sebagai target tujuan harga atau area untuk menunggu sapuan likuiditas selesai."
+            },
+            {
+              num: 28,
+              title: "Metode Wyckoff & Volume Spread (VSA)",
+              summary: "Membaca skema Akumulasi (Selling Climax, Spring, Sign of Strength) dan Distribusi (UTAD) dari sudut pandang Composite Man untuk mengenali fase perpindahan barang.",
+              analogy: "Wyckoff Spring: Jebakan penembusan palsu di dasar rentang akumulasi untuk mengguncang penjual terakhir agar menyerahkan asetnya sebelum markup dimulai.",
+              trap: "Menjual breakdown di dasar rentang konsolidasi panjang tepat ketika fase Spring sedang terjadi.",
+              sop: "Tunggu harga kembali masuk ke dalam rentang setelah Spring disertai dorongan volume kuat (SOS)."
+            }
+          ]
+        },
+        {
+          id: "VIII",
+          title: "TEKNIKAL LV.4 (ORDER FLOW)",
+          subtitle: "Mazhab mikrostruktur: Volume Profile (POC/VAH/VAL), VWAP & CVD",
+          babRange: "Bab 29–30",
+          arcGroup: "ELIT",
+          vizType: "smc",
+          materials: [
+            "Volume Profile horizontal vs histogram volume vertikal biasa.",
+            "Point of Control (POC) sebagai titik harga wajar (fair value) tertinggi.",
+            "Value Area High (VAH) & Value Area Low (VAL) yang mencakup 70% volume.",
+            "VWAP (Volume Weighted Average Price) sebagai tolok ukur eksekusi institusi.",
+            "Footprint Chart: membelah tekanan Bid (penjual agresif) vs Ask (pembeli agresif).",
+            "Cumulative Volume Delta (CVD) & deteksi Absorption (Iceberg Orders)."
+          ],
+          coreLesson: "Ketika harga turun menyentuh Support, CVD terus turun tajam tetapi harga berhenti jatuh—itulah bukti nyata institusi sedang menyerap seluruh penjualan dengan Buy Limit raksasa.",
+          chapters: [
+            {
+              num: 29,
+              title: "Volume Profile (POC, VAH, VAL) & VWAP",
+              summary: "Memetakan distribusi volume transaksi pada setiap tingkat harga untuk menemukan Point of Control (POC), batas 70% Value Area (VAH/VAL), serta harga rata-rata tertimbang VWAP.",
+              analogy: "Peta Kepadatan Lelang: Harga bergerak cepat melewati area bervolume tipis (Low Volume Node) dan cenderung melambat atau memantul di area bervolume tebal (POC).",
+              trap: "Mengabaikan posisi harga relatif terhadap VWAP dan Value Area saat melakukan transaksi intraday.",
+              sop: "Gunakan VAH, VAL, POC, dan VWAP sebagai batas objektif area mahal (premium) dan area murah (discount)."
+            },
+            {
+              num: 30,
+              title: "Order Flow, Footprint Chart & CVD",
+              summary: "Melihat pertarungan nyata di dalam batang candle melalui Footprint Chart dan Cumulative Volume Delta (CVD) untuk mendeteksi Absorption dan kelelahan momentum.",
+              analogy: "Sinar-X di Dalam Candle: Candlestick biasa hanya memperlihatkan kulit luar; Footprint memperlihatkan apakah pembeli atau penjual yang benar-benar terjebak di pucuk atau dasar.",
+              trap: "Menggunakan Order Flow pada timeframe jangka panjang tanpa menyelaraskannya dengan struktur sesi harian.",
+              sop: "Gunakan konfirmasi Absorption pada CVD tepat di level kunci VAH/VAL atau zona likuiditas harian."
+            }
+          ]
+        },
+        {
+          id: "IX",
+          title: "TEKNIKAL LV.5 (ALCHEMIST & QUANT)",
+          subtitle: "Mazhab elit: Time & Price (Gann/QT), Statistik, Arbitrase & Backtest",
+          babRange: "Bab 31–33",
+          arcGroup: "ELIT",
+          vizType: "alchemist",
+          materials: [
+            "Mazhab Alchemist: menyelaraskan sumbu Waktu (Time) dengan sumbu Harga (Price).",
+            "Filosofi W.D. Gann (Square of 9 & sudut keseimbangan 1x1).",
+            "Quarterly Theory (siklus fraktal Q1 Accumulation – Q2 Manipulation – Q3 Distribution – Q4).",
+            "SMT Divergence (Smart Money Technique) antar-aset berkorelasi (EURUSD vs GBPUSD).",
+            "Mazhab Quant Trader: Mean Reversion Z-Score, Pairs Trading & Volatility Regime.",
+            "Validasi statistik: Expectancy, Profit Factor, Out-of-Sample & Monte Carlo."
+          ],
+          coreLesson: "Sebuah level harga tidak akan memantul kecuali waktunya sudah selaras; dan sebuah sistem tidak layak diberi modal sebelum lolos uji statistik Out-of-Sample tanpa overfitting.",
+          chapters: [
+            {
+              num: 31,
+              title: "Mazhab Alchemist: Time & Price (Gann/QT)",
+              summary: "Menggabungkan dimensi waktu dan harga melalui sudut keseimbangan W.D. Gann, siklus fraktal Quarterly Theory (Q1–Q4), serta deteksi keretakan korelasi SMT Divergence.",
+              analogy: "Konvergensi Waktu dan Harga: Ketika EURUSD mencetak Lower Low pada jendela waktu manipulasi Q2 sementara GBPUSD tetap membuat Higher Low, SMT Divergence membongkar pembalikan institusi.",
+              trap: "Mencari pola teknikal di tengah jam sepi di luar siklus jendela waktu aktif.",
+              sop: "Petakan pembagian siklus Q1–Q4 harian/sesi dan konfirmasi entri Q3 hanya saat harga menyentuh zona kunci tepat di jendela waktunya."
+            },
+            {
+              num: 32,
+              title: "Mazhab Quant Trader: Statistik & Arbitrase",
+              summary: "Memperlakukan pasar sebagai mesin probabilitas melalui pemodelan Z-Score Mean Reversion, Pairs Trading (Cointegration), Volatility Breakout berbasis ATR, dan Cross-Sectional Momentum.",
+              analogy: "Tanpa Tebakan Emosional: Quant menerjemahkan keunggulan pasar menjadi persamaan matematis terukur sehingga keputusan entry dan exit berjalan konsisten.",
+              trap: "Menerapkan model Mean Reversion saat pasar sedang berada dalam rezim tren makro ekstrem.",
+              sop: "Gunakan filter rezim volatilitas (ATR) untuk memisahkan strategi tren dari strategi pembalikan rata-rata."
+            },
+            {
+              num: 33,
+              title: "Backtesting, Expectancy & Anti-Overfitting",
+              summary: "Menguji ketahanan strategi secara objektif dengan rumus Expectancy, Profit Factor (>1,50), pembagian data In-Sample vs Out-of-Sample, serta simulasi acak Monte Carlo.",
+              analogy: "Uji Terowongan Angin Sebelum Terbang: Jangan mempertaruhkan uang sungguhan pada strategi yang hanya terlihat indah di 3 contoh gambar masa lalu.",
+              trap: "Mengotak-atik parameter indikator hingga terlihat sempurna pada data masa lalu (Overfitting / Curve-Fitting) namun hancur saat dijalankan live.",
+              sop: "Uji setiap sistem minimal pada 200 sampel transaksi dan validasi pada data Out-of-Sample yang belum pernah disentuh."
+            }
+          ]
+        },
+        {
+          id: "X",
+          title: "RISIKO, PSIKOLOGI & BLUEPRINT",
+          subtitle: "Menjaga modal tetap hidup & memilih mazhab strategi yang paling cocok",
+          babRange: "Bab 34–36",
+          arcGroup: "ELIT",
+          vizType: "alchemist",
+          materials: [
+            "Asimetri matematika pemulihan kerugian (rugi 50% butuh profit 100%).",
+            "Fixed Fractional Risk (1% per trade) & penyesuaian ukuran lot otomatis.",
+            "Neuropsikologi trader: menaklukkan FOMO, Revenge Trading & Disposition Effect.",
+            "Aturan Circuit Breaker: berhenti trading setelah 2x loss beruntun dalam sehari.",
+            "Matriks pemilihan 5 mazhab strategi sesuai waktu luang & gaya berpikir.",
+            "Blueprint eksekusi 90 hari pertama menuju trader mandiri."
+          ],
+          coreLesson: "Strategi terbaik bukanlah yang paling rumit, melainkan strategi dengan risiko 1% per posisi yang selaras dengan waktu luang dan karakter berpikir Anda.",
+          chapters: [
+            {
+              num: 34,
+              title: "Position Sizing, Risk-of-Ruin & Kelly",
+              summary: "Menguasai matematika bertahan hidup: mengapa kerugian 50% membutuhkan profit 100% untuk impas, serta cara menghitung ukuran lot presisi dengan batas risiko 1% per transaksi.",
+              analogy: "Sabuk Pengaman Matematis: Baik jarak Stop Loss Anda 15 pips maupun 50 pips, ukuran lot-lah yang menyesuaikan sehingga kerugian maksimal tetap terkunci di 1% saldo.",
+              trap: "Mempertahankan lot besar saat jarak Stop Loss melebar sehingga satu kali salah analisa menghapus profit berminggu-minggu.",
+              sop: "Gunakan rumus: Ukuran Lot = (Saldo × %Risiko) ÷ (Jarak SL × Nilai per Pip/Poin) sebelum setiap entry."
+            },
+            {
+              num: 35,
+              title: "Neuropsikologi & Menaklukkan FOMO",
+              summary: "Mengendalikan pembajakan emosi amigdala di depan grafik yang berkedip melalui protokol anti-FOMO, Circuit Breaker anti-Revenge Trading, dan disiplin jurnal transaksi.",
+              analogy: "Rem Darurat Circuit Breaker: Setelah terkena 2 kali Stop Loss berturut-turut dalam sehari, tutup aplikasi—otak yang sedang emosional tidak mampu membaca probabilitas secara objektif.",
+              trap: "Menahan posisi rugi berhari-hari tanpa Stop Loss sementara menutup posisi profit terlalu cepat.",
+              sop: "Catat alasan entry, kondisi emosi, dan hasil setiap transaksi dalam jurnal untuk evaluasi setiap akhir pekan."
+            },
+            {
+              num: 36,
+              title: "Matriks Pilih Strategi & Rencana 90 Hari",
+              summary: "Memilih satu spesialisasi dari 5 mazhab teknikal (Level 1 Klasik hingga Level 5 Alchemist & Quant) dan menjalankan peta jalan disiplin 90 hari pertama.",
+              analogy: "Satu Jurus Terlatih 1.000 Kali: Konsistensi lahir dari menguji satu sistem terukur minimal pada 50–100 transaksi tanpa melompat-lompat mengganti indikator.",
+              trap: "Mengganti strategi setiap minggu hanya karena mengalami 2 atau 3 kali kekalahan normal.",
+              sop: "Jalankan Blueprint 90 Hari: Hari 1–30 mekanika & lot 1%, Hari 31–60 spesialisasi 1 mazhab, Hari 61–90 audit statistik jurnal."
+            }
+          ]
+        }
+      ];
+
+      /* Build flat list of all 36 chapters */
+      const ALL_CHAPTERS = [];
+      PARTS_DATA.forEach((part, partIdx) => {
+        part.chapters.forEach((ch, chIdxInPart) => {
+          ALL_CHAPTERS.push({
+            num: ch.num,
+            title: ch.title,
+            summary: ch.summary,
+            analogy: ch.analogy,
+            trap: ch.trap,
+            sop: ch.sop,
+            partId: part.id,
+            partNum: partIdx + 1,
+            partTitle: part.title,
+            partSubtitle: part.subtitle,
+            babRange: part.babRange,
+            arcGroup: part.arcGroup,
+            vizType: part.vizType,
+            materials: part.materials,
+            coreLesson: part.coreLesson,
+            focusTopic: part.materials[chIdxInPart % part.materials.length],
+            dimensions: [
+              `01 // Mekanika Pasar: ${ch.title}`,
+              `02 // Jebakan Umum & Titik Gagal: ${ch.title}`,
+              `03 // Protokol Eksekusi Profesional (SOP)`
+            ]
+          });
+        });
+      });
+
+      const FIVE_MAZHAB_LEVELS = [
+        {
+          id: 1,
+          level: "Level 1 • Klasik & Simpel",
+          name: "SnR + Price Action + EMA 20/50/200",
+          tf: "Timeframe H1 – H4 (Intraday & Swing)",
+          fit: "Pemula maupun pekerja sibuk yang hanya bisa mengecek chart 1–2 kali sehari.",
+          rule: "Gunakan EMA 200 sebagai filter tren utama, tunggu pullback ke area RBS/SBR yang berimpitan dengan EMA 20/50, dan entry setelah konfirmasi Pin Bar atau Engulfing."
+        },
+        {
+          id: 2,
+          level: "Level 2 • Geometri & Rasio",
+          name: "Fibonacci (0.618), Harmonik & Elliott Wave",
+          tf: "Timeframe H1 – Daily",
+          fit: "Pemikir visual-struktural yang menyukai pengukuran rasio koreksi presisi dan pemetaan fase gelombang.",
+          rule: "Tarik Fibonacci Retracement pada ayunan impulsif, bidik zona diskon 0.50–0.618 (atau titik D pola Bat/Gartley), dan keluar di ekstensi -0.272 hingga -0.618."
+        },
+        {
+          id: 3,
+          level: "Level 3 • Institutional",
+          name: "Supply & Demand, SMC / ICT & Wyckoff",
+          tf: "Peta H1, Eksekusi M15 / M5 (Killzone)",
+          fit: "Trader sesi London/NY (19:00–23:00 WIB) yang ingin menangkap pembalikan tajam dengan R:R 1:3 hingga 1:6.",
+          rule: "Identifikasi Equal Highs/Lows (BSL/SSL), tunggu Liquidity Sweep di jendela Killzone, konfirmasi CHoCH, lalu entry saat harga retest ke Order Block atau Fair Value Gap (FVG)."
+        },
+        {
+          id: 4,
+          level: "Level 4 • Mikrostruktur",
+          name: "Volume Profile (POC/VAH/VAL), VWAP & Order Flow",
+          tf: "Timeframe M5 – H1 (Scalping & Intraday)",
+          fit: "Trader aktif yang mengutamakan data distribusi volume transaksi riil dibandingkan garis indikator lagging.",
+          rule: "Petakan Value Area (70% volume) dan VWAP, lalu cari Absorption pada Footprint/CVD saat harga menguji batas VAH/VAL atau level likuiditas harian."
+        },
+        {
+          id: 5,
+          level: "Level 5 • Elit Matematis",
+          name: "The Alchemist (Time & Price) & Quant Trader",
+          tf: "Siklus 90 Menit / H1 / Daily (Multi-Aset)",
+          fit: "Analis sistematis yang menyukai sinkronisasi waktu (Quarterly Theory/Gann), SMT Divergence, atau pemodelan statistik Z-Score & Backtest.",
+          rule: "Selaraskan jendela waktu Q1–Q4 dengan zona harga kunci (atau jalankan aturan statistik tervalidasi Out-of-Sample) dengan disiplin risiko 1%."
+        }
+      ];
+
+      const THREE_BOOKS_LIBRARY = [
+        {
+          code: "KITAB 06",
+          title: "THE ANATOMY OF STOCK GAINERS",
+          role: "Membedah struktur likuiditas, akumulasi institusi, dan anatomi saham berpotensi multi-bagger.",
+          question: "Bagaimana mendeteksi akumulasi & peluang asimetris di pasar?"
+        },
+        {
+          code: "KITAB 07",
+          title: "THE PSYCHOLOGY OF MONEY & FROM ZERO TO EVERYTHING",
+          role: "Memahami bias perilaku manusia, neuroekonomi, dan transformasi kapasitas dari 0 menuju 100.",
+          question: "Bagaimana mengendalikan pikiran dan membangun kebebasan memilih?"
+        },
+        {
+          code: "KITAB 08",
+          title: "THE COMPLETE TRADING CODEX",
+          role: "Panduan operasional menyeluruh pasar Forex, Emas (XAUUSD), Kripto, dan Indeks dari nol hingga tingkat Quant.",
+          question: "Bagaimana mengeksekusi pasar multi-aset dengan presisi dan manajemen risiko?"
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. APPLICATION STATE & STORAGE
+         ---------------------------------------------------------------------- */
+      const STORAGE_KEY = "orixtron_complete_trading_codex_v1";
+
+      const defaultState = {
+        isOpen: false,
+        currentPage: "atlas-1", // 'atlas-1' | 'atlas-2' | 'atlas-3' | 1..36
+        activeTab: "theory",    // 'theory' | 'case' | 'data' | 'research'
+        completedChapters: [],
+        bookmarkedPage: null,
+        researchChecks: {},
+        researchNotes: {},
+        theme: "ivory",
+        tocArcFilter: "ALL",
+        tocQuery: "",
+        activeMazhab: 1,
+        // Interactive Lab States
+        calcAsset: "XAUUSD",
+        calcBalance: 1000,
+        calcRiskPct: 1,
+        calcSlDist: 5,
+        newsEvent: "CPI",
+        newsOutcome: "hot",
+        qTime: "session",
+        qMind: "logic",
+        qAssetPref: "gold",
+        // Animation Sub-modes
+        spreadMode: "normal",
+        structMode: "uptrend",
+        smcStep: "1",
+        alchMode: "quarterly"
+      };
+
+      let appState = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultState };
+          return { ...defaultState, ...JSON.parse(raw) };
+        } catch (e) {
+          return { ...defaultState };
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (e) {}
+      }
+
+      const PAGE_SEQUENCE = ["atlas-1", "atlas-2", "atlas-3", ...ALL_CHAPTERS.map(c => c.num)];
+
+      /* ----------------------------------------------------------------------
+         3. THEME & BOOK COVER CONTROLS
+         ---------------------------------------------------------------------- */
+      const coverStage = document.getElementById("cover-stage");
+      const bookCoverCard = document.getElementById("book-cover-card");
+      const bookWorkspace = document.getElementById("book-workspace");
+      const leftPageContent = document.getElementById("left-page-content");
+      const rightPageContent = document.getElementById("right-page-content");
+      const pageFlipLeaf = document.getElementById("page-flip-leaf");
+
+      function applyTheme(themeName) {
+        appState.theme = themeName;
+        document.body.classList.remove("theme-ivory", "theme-sepia", "theme-night");
+        document.body.classList.add(`theme-${themeName}`);
+
+        document.querySelectorAll(".theme-btn").forEach(btn => {
+          const isMatch = btn.getAttribute("data-theme-btn") === themeName;
+          btn.className = isMatch
+            ? "theme-btn px-2 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer bg-amber-500 text-slate-950"
+            : "theme-btn px-2 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer text-slate-300 hover:text-white";
+        });
+        saveState();
+        if (typeof appState.currentPage === "number" && appState.activeTab === "data") {
+          const ch = ALL_CHAPTERS.find(c => c.num === appState.currentPage);
+          if (ch) setTimeout(() => mountChapterAnimation(ch), 30);
+        }
+      }
+
+      function openBook(targetPage) {
+        if (targetPage) appState.currentPage = targetPage;
+        appState.isOpen = true;
+        saveState();
+
+        bookCoverCard.classList.add("is-opening");
+        setTimeout(() => {
+          coverStage.classList.add("hidden");
+          bookWorkspace.classList.remove("hidden");
+          renderCurrentPage();
+          updateProgressUI();
+        }, 580);
+      }
+
+      function closeBookToCover() {
+        appState.isOpen = false;
+        saveState();
+        stopSpreadLoop();
+        bookWorkspace.classList.add("hidden");
+        coverStage.classList.remove("hidden");
+        bookCoverCard.classList.remove("is-opening");
+        updateResumeButton();
+      }
+
+      function updateResumeButton() {
+        const resumeBtn = document.getElementById("btn-resume-book");
+        if (appState.bookmarkedPage || appState.completedChapters.length > 0 || appState.currentPage !== "atlas-1") {
+          resumeBtn.classList.remove("hidden");
+          const label = typeof appState.currentPage === "number"
+            ? `Lanjutkan Bab ${String(appState.currentPage).padStart(3, "0")}`
+            : `Lanjutkan ${String(appState.currentPage).toUpperCase()}`;
+          resumeBtn.textContent = label;
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         4. 3D PAGE TURN ANIMATION & NAVIGATION
+         ---------------------------------------------------------------------- */
+      let isFlipping = false;
+
+      function navigateToPage(targetPage, direction = "next") {
+        if (isFlipping || targetPage === appState.currentPage) return;
+        isFlipping = true;
+        stopSpreadLoop();
+
+        pageFlipLeaf.classList.remove("flip-next", "flip-prev");
+        void pageFlipLeaf.offsetWidth;
+        pageFlipLeaf.classList.add(direction === "prev" ? "flip-prev" : "flip-next");
+
+        setTimeout(() => {
+          appState.currentPage = targetPage;
+          saveState();
+          renderCurrentPage();
+          document.getElementById("left-page").scrollTop = 0;
+          document.getElementById("right-page").scrollTop = 0;
+        }, 210);
+
+        setTimeout(() => {
+          pageFlipLeaf.classList.remove("flip-next", "flip-prev");
+          isFlipping = false;
+        }, 540);
+      }
+
+      function stepPage(delta) {
+        const idx = PAGE_SEQUENCE.indexOf(appState.currentPage);
+        const nextIdx = idx + delta;
+        if (nextIdx >= 0 && nextIdx < PAGE_SEQUENCE.length) {
+          navigateToPage(PAGE_SEQUENCE[nextIdx], delta > 0 ? "next" : "prev");
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         5. RENDERERS: ATLAS I, ATLAS II, ATLAS III & CHAPTERS 1–36
+         ---------------------------------------------------------------------- */
+      function renderCurrentPage() {
+        updateNavigationChrome();
+        const page = appState.currentPage;
+
+        if (page === "atlas-1") renderAtlasOne();
+        else if (page === "atlas-2") renderAtlasTwo();
+        else if (page === "atlas-3") renderAtlasThree();
+        else {
+          const ch = ALL_CHAPTERS.find(c => c.num === Number(page)) || ALL_CHAPTERS[0];
+          renderChapterSpread(ch);
+        }
+      }
+
+      function updateNavigationChrome() {
+        const idx = PAGE_SEQUENCE.indexOf(appState.currentPage);
+        document.getElementById("btn-prev-page").disabled = idx <= 0;
+        document.getElementById("btn-next-page").disabled = idx >= PAGE_SEQUENCE.length - 1;
+
+        const footerIndicator = document.getElementById("footer-page-indicator");
+        const leftFolio = document.getElementById("left-folio-label");
+        const leftNum = document.getElementById("left-page-number");
+        const rightFolio = document.getElementById("right-folio-label");
+        const rightNum = document.getElementById("right-page-number");
+
+        if (appState.currentPage === "atlas-1") {
+          footerIndicator.textContent = "ATLAS I — ARSITEKTUR PASAR MULTI-ASET & 10 BAGIAN UTAMA (36 BAB)";
+          leftFolio.textContent = "THE COMPLETE TRADING CODEX";
+          leftNum.textContent = "ATLAS I-A";
+          rightFolio.textContent = "10 BAGIAN PERJALANAN (PART I – PART X)";
+          rightNum.textContent = "ATLAS I-B";
+        } else if (appState.currentPage === "atlas-2") {
+          footerIndicator.textContent = "ATLAS II — KALKULATOR LOT MULTI-ASET & SIMULATOR NEWS (NFP, CPI, FOMC)";
+          leftFolio.textContent = "LABORATORIUM POSITION SIZING & RISIKO";
+          leftNum.textContent = "ATLAS II-A";
+          rightFolio.textContent = "SIMULATOR MAKRO & TRILOGI ORIXTRON";
+          rightNum.textContent = "ATLAS II-B";
+        } else if (appState.currentPage === "atlas-3") {
+          footerIndicator.textContent = "ATLAS III — 5 MAZHAB TEKNIKAL, DIAGNOSA STRATEGI & BLUEPRINT 90 HARI";
+          leftFolio.textContent = "5 TINGKATAN MAZHAB TEKNIKAL";
+          leftNum.textContent = "ATLAS III-A";
+          rightFolio.textContent = "DIAGNOSA TRADER & RENCANA 90 HARI";
+          rightNum.textContent = "ATLAS III-B";
+        } else {
+          const ch = ALL_CHAPTERS.find(c => c.num === appState.currentPage);
+          footerIndicator.textContent = `BAB ${String(ch.num).padStart(3, "0")} / 036 [PART ${ch.partId}] — ${ch.title.toUpperCase()}`;
+          leftFolio.textContent = `PART ${ch.partId}: ${ch.partTitle} (${ch.babRange})`;
+          leftNum.textContent = `HAL. ${ch.num * 2 - 1}`;
+          rightFolio.textContent = `MEKANIKA, ANIMASI & PROTOKOL EKSEKUSI`;
+          rightNum.textContent = `HAL. ${ch.num * 2}`;
+        }
+
+        const isBookmarked = appState.bookmarkedPage === appState.currentPage;
+        const ribbon = document.getElementById("btn-toggle-bookmark");
+        const star = document.getElementById("bookmark-star-icon");
+        if (isBookmarked) {
+          ribbon.classList.remove("bg-red-700");
+          ribbon.classList.add("bg-amber-500", "text-slate-950");
+          star.classList.remove("opacity-60");
+          star.classList.add("opacity-100");
+        } else {
+          ribbon.classList.add("bg-red-700");
+          ribbon.classList.remove("bg-amber-500", "text-slate-950");
+          star.classList.add("opacity-60");
+          star.classList.remove("opacity-100");
+        }
+      }
+
+      /* --- ATLAS I: ARSITEKTUR PASAR MULTI-ASET & 10 BAGIAN UTAMA --- */
+      function renderAtlasOne() {
+        leftPageContent.innerHTML = `
+          <div class="content-reveal space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-gold-soft)] border border-[var(--border-strong)]">
+              <span class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] tracking-widest">MULTI-ASSET MONOGRAPH // 0 → INSTITUTIONAL</span>
+            </div>
+
+            <div>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-wide text-[var(--ink-primary)]">
+                THE COMPLETE TRADING CODEX
+              </h2>
+              <p class="font-mono-code text-xs text-[var(--accent-gold)] font-semibold mt-1">
+                10 BAGIAN UTAMA • 36 BAB LENGKAP • 4 KELAS ASET • 4 ANIMASI INTERAKTIF
+              </p>
+              <p class="text-xs sm:text-sm text-[var(--ink-secondary)] mt-2.5 leading-relaxed">
+                Pasar Forex berputar lebih dari <strong>$7,5 triliun per hari</strong>, berdampingan dengan Komoditas (Emas <strong>XAUUSD</strong> &amp; Minyak), Kripto (<strong>BTCUSD</strong>), dan Indeks Global (<strong>NAS100 / US30</strong>). Kitab ini menyusun seluruh ilmu dari fondasi nol hingga metodologi <em>Smart Money, Order Flow, Alchemist, dan Quant Trader</em>.
+              </p>
+            </div>
+
+            <!-- 4 Kelas Aset Ringkas -->
+            <div class="p-3.5 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-1.5">
+              <div class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase tracking-wider">
+                Empat Medan Tempur dalam Satu Akun Modern
+              </div>
+              <ul class="text-xs text-[var(--ink-primary)] space-y-1 list-disc pl-4">
+                <li><strong>Forex (EURUSD, GBPUSD, USDJPY):</strong> Likuiditas tertinggi, spread paling tipis, digerakkan suku bunga bank sentral.</li>
+                <li><strong>Komoditas (XAUUSD, USOIL):</strong> Emas sangat responsif terhadap DXY, inflasi CPI, dan rapat The Fed; butuh lot lebih kecil.</li>
+                <li><strong>Kripto (BTCUSD, ETHUSD):</strong> Berjalan 24/7 termasuk akhir pekan; volatilitas tinggi dengan arus likuidasi tajam.</li>
+                <li><strong>Indeks (NAS100, US30, SPX500):</strong> Meledak volatilitasnya tepat saat pembukaan Wall Street pukul 20:30 WIB.</li>
+              </ul>
+            </div>
+
+            <!-- Kutipan Filosofis Codex -->
+            <blockquote class="font-serif-editorial italic text-xs sm:text-sm text-[var(--ink-primary)] p-3.5 rounded-xl bg-[var(--accent-gold-soft)] border-l-4 border-[var(--accent-gold)] leading-relaxed">
+              “Grafik harga bukanlah bola kristal peramal masa depan, melainkan rekaman langsung ruang lelang raksasa. Keunggulan sejati lahir ketika Anda memahami struktur likuiditas, menunggu jendela waktu yang tepat, dan mengunci risiko pada 1% sebelum menekan pelatuk.”
+            </blockquote>
+          </div>
+        `;
+
+        rightPageContent.innerHTML = `
+          <div class="content-reveal space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="font-mono-code text-[10px] text-[var(--accent-gold)] font-bold uppercase tracking-wider">STRUKTUR KURIKULUM LENGKAP</span>
+                <h2 class="font-serif-editorial text-xl font-bold text-[var(--ink-primary)]">
+                  10 Bagian Utama (Bab 1 – 36)
+                </h2>
+              </div>
+              <button type="button" onclick="window.__labJump('atlas-2')"
+                class="px-3 py-1.5 rounded-xl bg-[var(--accent-gold-soft)] border border-[var(--border-strong)] text-xs font-semibold text-[var(--accent-gold)] hover:opacity-80 cursor-pointer shrink-0">
+                Lab Lot &amp; News →
+              </button>
+            </div>
+
+            <div class="space-y-1.5">
+              ${PARTS_DATA.map(part => {
+                const firstCh = part.chapters[0].num;
+                const lastCh = part.chapters[part.chapters.length - 1].num;
+                return `
+                  <button type="button" onclick="window.__labJump(${firstCh})"
+                    class="w-full text-left p-2.5 rounded-xl bg-[var(--paper-card)] hover:bg-[var(--paper-card-hover)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition group cursor-pointer">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-mono-code text-[11px] font-bold text-[var(--accent-gold)] truncate">
+                        PART ${part.id} — ${part.title}
+                      </span>
+                      <span class="px-2 py-0.5 rounded bg-[var(--accent-gold-soft)] font-mono-code text-[10px] font-bold text-[var(--ink-primary)] group-hover:bg-amber-500 group-hover:text-slate-950 transition shrink-0">
+                        BAB ${firstCh}–${lastCh}
+                      </span>
+                    </div>
+                    <p class="text-[11px] text-[var(--ink-secondary)] mt-0.5 line-clamp-1">${part.subtitle}</p>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      /* --- ATLAS II: KALKULATOR LOT MULTI-ASET & SIMULATOR NEWS --- */
+      function renderAtlasTwo() {
+        leftPageContent.innerHTML = `
+          <div class="content-reveal space-y-3.5">
+            <div>
+              <span class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase tracking-wider">LABORATORIUM 01 // POSITION SIZING ENGINE</span>
+              <h2 class="font-serif-editorial text-xl font-bold text-[var(--ink-primary)]">
+                Kalkulator Lot &amp; Risk Management Multi-Aset
+              </h2>
+              <p class="text-xs text-[var(--ink-secondary)] mt-0.5">
+                Hitung ukuran lot ideal agar kerugian maksimal saat Stop Loss tersentuh selalu terkunci pada persentase risiko Anda.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block font-mono-code text-[10px] font-bold text-[var(--ink-muted)] mb-1">INSTRUMEN ASET</label>
+                  <select id="atlas-calc-asset" onchange="window.__recalcAtlasLot()"
+                    class="w-full p-2 rounded-xl bg-transparent border border-[var(--border-strong)] text-xs font-mono-code text-[var(--ink-primary)]">
+                    <option value="EURUSD" ${appState.calcAsset === "EURUSD" ? "selected" : ""}>Forex Major (EURUSD / GBPUSD)</option>
+                    <option value="XAUUSD" ${appState.calcAsset === "XAUUSD" ? "selected" : ""}>Komoditas Emas (XAUUSD)</option>
+                    <option value="BTCUSD" ${appState.calcAsset === "BTCUSD" ? "selected" : ""}>Kripto (BTCUSD)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-mono-code text-[10px] font-bold text-[var(--ink-muted)] mb-1">MODAL AKUN (USD)</label>
+                  <input id="atlas-calc-bal" type="number" min="10" step="10" value="${appState.calcBalance}" oninput="window.__recalcAtlasLot()"
+                    class="w-full p-2 rounded-xl bg-transparent border border-[var(--border-strong)] text-xs font-mono-code text-[var(--ink-primary)]" />
+                </div>
+                <div>
+                  <label class="block font-mono-code text-[10px] font-bold text-[var(--ink-muted)] mb-1">RISIKO PER TRADE (%)</label>
+                  <input id="atlas-calc-risk" type="number" min="0.1" max="20" step="0.1" value="${appState.calcRiskPct}" oninput="window.__recalcAtlasLot()"
+                    class="w-full p-2 rounded-xl bg-transparent border border-[var(--border-strong)] text-xs font-mono-code text-[var(--ink-primary)]" />
+                </div>
+                <div>
+                  <label id="atlas-calc-sllabel" class="block font-mono-code text-[10px] font-bold text-[var(--ink-muted)] mb-1">JARAK STOP LOSS</label>
+                  <input id="atlas-calc-sl" type="number" min="1" step="1" value="${appState.calcSlDist}" oninput="window.__recalcAtlasLot()"
+                    class="w-full p-2 rounded-xl bg-transparent border border-[var(--border-strong)] text-xs font-mono-code text-[var(--ink-primary)]" />
+                </div>
+              </div>
+
+              <div id="atlas-lot-output" class="p-3 rounded-xl bg-[var(--accent-gold-soft)] border border-[var(--border-strong)] grid grid-cols-2 gap-2 font-mono-code"></div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-[11px] text-[var(--ink-primary)]">
+              <strong>Hukum Asimetri Kerugian:</strong> Rugi 10% butuh profit 11,1% untuk impas; rugi 50% butuh profit 100%; rugi 90% butuh profit 900% hanya untuk balik modal!
+            </div>
+          </div>
+        `;
+
+        rightPageContent.innerHTML = `
+          <div class="content-reveal space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase tracking-wider">LABORATORIUM 02 // MACRO NEWS ENGINE</span>
+                <h2 class="font-serif-editorial text-xl font-bold text-[var(--ink-primary)]">
+                  Simulator Dampak News (NFP, CPI, PPI, FOMC)
+                </h2>
+              </div>
+              <button type="button" onclick="window.__labJump('atlas-3')"
+                class="px-3 py-1.5 rounded-xl bg-[var(--accent-gold-soft)] border border-[var(--border-strong)] text-xs font-semibold text-[var(--accent-gold)] hover:opacity-80 cursor-pointer shrink-0">
+                5 Mazhab →
+              </button>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block font-mono-code text-[10px] font-bold text-[var(--ink-muted)] mb-1">PERISTIWA EKONOMI</label>
+                  <select id="atlas-news-ev" onchange="window.__recalcAtlasNews()"
+                    class="w-full p-2 rounded-xl bg-transparent border border-[var(--border-strong)] text-xs font-mono-code text-[var(--ink-primary)]">
+                    <option value="CPI" ${appState.newsEvent === "CPI" ? "selected" : ""}>US Core CPI (Inflasi Konsumen)</option>
+                    <option value="NFP" ${appState.newsEvent === "NFP" ? "selected" : ""}>US Non-Farm Payrolls (NFP)</option>
+                    <option value="PPI" ${appState.newsEvent === "PPI" ? "selected" : ""}>US PPI (Inflasi Produsen)</option>
+                    <option value="FOMC" ${appState.newsEvent === "FOMC" ? "selected" : ""}>FOMC Rate Decision &amp; Dot Plot</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-mono-code text-[10px] font-bold text-[var(--ink-muted)] mb-1">HASIL ACTUAL VS FORECAST</label>
+                  <select id="atlas-news-out" onchange="window.__recalcAtlasNews()"
+                    class="w-full p-2 rounded-xl bg-transparent border border-[var(--border-strong)] text-xs font-mono-code text-[var(--ink-primary)]">
+                    <option value="hot" ${appState.newsOutcome === "hot" ? "selected" : ""}>Jauh Lebih Tinggi / Hawkish</option>
+                    <option value="cold" ${appState.newsOutcome === "cold" ? "selected" : ""}>Jauh Lebih Rendah / Dovish</option>
+                    <option value="mixed" ${appState.newsOutcome === "mixed" ? "selected" : ""}>Sesuai Forecast / Campuran (Mixed)</option>
+                  </select>
+                </div>
+              </div>
+              <div id="atlas-news-output" class="p-3 rounded-xl bg-[var(--accent-gold-soft)] border border-[var(--border-strong)] space-y-1.5 text-xs"></div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase">Trilogi Perpustakaan Intelektual ORIXTRON</div>
+              ${THREE_BOOKS_LIBRARY.map(b => `
+                <div class="p-2.5 rounded-xl bg-[var(--paper-card)] border border-[var(--border-subtle)] text-xs">
+                  <div class="flex justify-between font-mono-code text-[10px] font-bold text-[var(--accent-gold)]">
+                    <span>${b.code}</span><span>ORIXTRON LIBRARY</span>
+                  </div>
+                  <div class="font-bold text-[var(--ink-primary)]">${b.title}</div>
+                  <p class="text-[11px] text-[var(--ink-secondary)]">${b.role}</p>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+
+        setTimeout(() => {
+          window.__recalcAtlasLot();
+          window.__recalcAtlasNews();
+        }, 15);
+      }
+
+      /* --- ATLAS III: 5 MAZHAB TEKNIKAL & DIAGNOSA STRATEGI --- */
+      function renderAtlasThree() {
+        const activeM = FIVE_MAZHAB_LEVELS.find(m => m.id === appState.activeMazhab) || FIVE_MAZHAB_LEVELS[0];
+
+        leftPageContent.innerHTML = `
+          <div class="content-reveal space-y-3.5">
+            <div>
+              <span class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase tracking-wider">SPEKTRUM METODOLOGI // LEVEL 1 → LEVEL 5</span>
+              <h2 class="font-serif-editorial text-xl font-bold text-[var(--ink-primary)]">
+                5 Tingkatan Mazhab Teknikal
+              </h2>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              ${FIVE_MAZHAB_LEVELS.map(m => {
+                const isAct = m.id === activeM.id;
+                return `
+                  <button type="button" onclick="window.__selectMazhab(${m.id})"
+                    class="px-2.5 py-1 rounded-lg font-mono-code text-[10px] font-semibold transition cursor-pointer ${
+                      isAct
+                        ? "bg-amber-500 text-slate-950 shadow-sm"
+                        : "bg-[var(--paper-card)] border border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:border-[var(--accent-gold)]"
+                    }">
+                    Lv.${m.id}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-strong)] space-y-2.5">
+              <div class="flex items-center justify-between font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase">
+                <span>${activeM.level}</span>
+                <span>${activeM.tf}</span>
+              </div>
+              <h3 class="font-serif-editorial text-lg font-bold text-[var(--ink-primary)]">
+                ${activeM.name}
+              </h3>
+              <div class="p-2.5 rounded-xl bg-[var(--accent-gold-soft)] border border-[var(--border-subtle)] text-xs text-[var(--ink-primary)]">
+                <strong class="block mb-0.5">Profil Trader yang Paling Cocok:</strong>
+                ${activeM.fit}
+              </div>
+              <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-[var(--ink-primary)]">
+                <strong class="text-emerald-700 dark:text-emerald-300 block mb-0.5">Aturan Eksekusi Inti:</strong>
+                ${activeM.rule}
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-[var(--paper-card)] border border-[var(--border-subtle)] text-xs space-y-1">
+              <div class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase">Blueprint 90 Hari Pertama</div>
+              <p class="text-[11px] text-[var(--ink-secondary)]"><strong>Hari 1–30:</strong> Kuasai MT4/MT5 &amp; lot risiko 1%. <strong>Hari 31–60:</strong> Fokus 1 mazhab minimal 50 trade akun Cent. <strong>Hari 61–90:</strong> Audit Win Rate, Profit Factor &amp; disiplin SL dari jurnal.</p>
+            </div>
+          </div>
+        `;
+
+        rightPageContent.innerHTML = `
+          <div class="content-reveal space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase tracking-wider">LABORATORIUM 03 // DIAGNOSA TRADER</span>
+                <h2 class="font-serif-editorial text-xl font-bold text-[var(--ink-primary)]">
+                  Pencari Mazhab Strategi Paling Cocok
+                </h2>
+              </div>
+              <button type="button" onclick="window.__labJump(1)"
+                class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold hover:bg-amber-400 cursor-pointer shrink-0">
+                Mulai Bab 1 →
+              </button>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-2.5">
+              <div>
+                <label class="block font-mono-code text-[10px] font-bold text-[var(--ink-muted)] mb-1">1. WAKTU LUANG MEMANTAU CHART</label>
+                <select id="atlas-q-time" onchange="window.__recalcAtlasQuiz()"
+                  class="w-full p-2 rounded-xl bg-transparent border border-[var(--border-strong)] text-xs text-[var(--ink-primary)]">
+                  <option value="busy" ${appState.qTime === "busy" ? "selected" : ""}>Sibuk kerja/kuliah (cek chart 1–2x sehari)</option>
+                  <option value="session" ${appState.qTime === "session" ? "selected" : ""}>Bisa fokus 2–3 jam saat Golden Overlap (19:00–23:00 WIB)</option>
+                  <option value="full" ${appState.qTime === "full" ? "selected" : ""}>Punya waktu panjang &amp; suka riset mendalam</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-mono-code text-[10px] font-bold text-[var(--ink-muted)] mb-1">2. GAYA BERPIKIR ANDA</label>
+                <select id="atlas-q-mind" onchange="window.__recalcAtlasQuiz()"
+                  class="w-full p-2 rounded-xl bg-transparent border border-[var(--border-strong)] text-xs text-[var(--ink-primary)]">
+                  <option value="simple" ${appState.qMind === "simple" ? "selected" : ""}>Praktis, suka aturan visual yang bersih &amp; tidak rumit</option>
+                  <option value="logic" ${appState.qMind === "logic" ? "selected" : ""}>Suka membedah psikologi pelaku pasar &amp; jebakan likuiditas</option>
+                  <option value="math" ${appState.qMind === "math" ? "selected" : ""}>Sangat analitis, suka matematika, siklus waktu &amp; statistik</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-mono-code text-[10px] font-bold text-[var(--ink-muted)] mb-1">3. INSTRUMEN FAVORIT</label>
+                <select id="atlas-q-asset" onchange="window.__recalcAtlasQuiz()"
+                  class="w-full p-2 rounded-xl bg-transparent border border-[var(--border-strong)] text-xs text-[var(--ink-primary)]">
+                  <option value="forex" ${appState.qAssetPref === "forex" ? "selected" : ""}>Forex Major (EURUSD, GBPUSD, USDJPY)</option>
+                  <option value="gold" ${appState.qAssetPref === "gold" ? "selected" : ""}>Komoditas Agresif (XAUUSD Emas &amp; Minyak)</option>
+                  <option value="crypto" ${appState.qAssetPref === "crypto" ? "selected" : ""}>Kripto &amp; Indeks (BTCUSD, ETHUSD, NAS100)</option>
+                </select>
+              </div>
+
+              <div id="atlas-quiz-output" class="p-3 rounded-xl bg-[var(--accent-gold-soft)] border border-[var(--border-strong)] space-y-1.5 text-xs"></div>
+            </div>
+          </div>
+        `;
+
+        setTimeout(() => window.__recalcAtlasQuiz(), 15);
+      }
+
+      /* --- CHAPTER SPREAD (ALL 36 CHAPTERS) --- */
+      function renderChapterSpread(chapter) {
+        const isCompleted = appState.completedChapters.includes(chapter.num);
+        const babCode = `BAB ${String(chapter.num).padStart(3, "0")}`;
+
+        leftPageContent.innerHTML = `
+          <div class="content-reveal space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-[var(--accent-gold-soft)] border border-[var(--border-strong)] font-mono-code text-[10px] sm:text-[11px] font-bold text-[var(--accent-gold)]">
+                PART ${chapter.partId} — ${chapter.partTitle}
+              </span>
+              <span class="font-mono-code text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+                ${chapter.babRange} • MULTI-ASSET CODEX
+              </span>
+            </div>
+
+            <div class="pb-3.5 border-b border-[var(--border-subtle)]">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="font-mono-code text-xs sm:text-sm font-bold text-[var(--accent-gold)] tracking-widest">
+                    ${babCode} // ${chapter.partSubtitle.toUpperCase()}
+                  </div>
+                  <h1 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] mt-1 leading-tight">
+                    ${chapter.title}
+                  </h1>
+                </div>
+
+                <button type="button" onclick="window.__toggleChapterComplete(${chapter.num})"
+                  class="shrink-0 px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
+                    isCompleted
+                      ? "bg-emerald-600/20 border-emerald-500 text-emerald-700 dark:text-emerald-300"
+                      : "bg-[var(--paper-card)] border-[var(--border-strong)] text-[var(--ink-secondary)] hover:border-[var(--accent-gold)]"
+                  }">
+                  <span>${isCompleted ? "✓ Dikuasai" : "○ Tandai Selesai"}</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Core Principle & Analogy Box -->
+            <div class="p-3.5 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-1.5">
+              <div class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase">
+                Prinsip Utama &amp; Perumpamaan Kunci
+              </div>
+              <p class="text-xs sm:text-sm font-medium text-[var(--ink-primary)] leading-relaxed">
+                “${chapter.coreLesson}”
+              </p>
+              <p class="text-xs text-[var(--ink-secondary)]">
+                ${chapter.analogy}
+              </p>
+            </div>
+
+            <!-- 3 Clickable Deep-Dive Cards -->
+            <div class="space-y-2">
+              <div class="font-mono-code text-[10px] font-bold text-[var(--ink-muted)] uppercase">
+                Bedah Mekanika, Jebakan Ritel &amp; SOP (Klik untuk Modal Rincian)
+              </div>
+              <div class="grid grid-cols-1 gap-2">
+                ${chapter.dimensions.map((dim, idx) => `
+                  <button type="button" onclick="window.__openTopicModal(${chapter.num}, ${idx})"
+                    class="group text-left p-2.5 rounded-xl bg-[var(--paper-card)] hover:bg-[var(--paper-card-hover)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition flex items-center justify-between gap-2 cursor-pointer">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] shrink-0">0${idx + 1}</span>
+                      <span class="text-xs font-semibold text-[var(--ink-primary)] truncate group-hover:text-[var(--accent-gold)] transition">${dim}</span>
+                    </div>
+                    <span class="text-xs text-[var(--ink-muted)] shrink-0">↗</span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+
+            <!-- Key Materials in this Stage -->
+            <div class="p-3 rounded-xl bg-[var(--accent-gold-soft)] border border-[var(--border-subtle)] space-y-1">
+              <div class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase">Pilar Kurikulum Part ${chapter.partId}</div>
+              <ul class="text-[11px] text-[var(--ink-secondary)] grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-0.5 list-disc pl-4">
+                ${chapter.materials.map(m => `<li>${m}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+        `;
+
+        const tabs = [
+          { id: "theory", label: "01 // Materi Inti" },
+          { id: "case", label: "02 // Jebakan & SOP" },
+          { id: "data", label: "03 // Animasi Grafik" },
+          { id: "research", label: "04 // Jurnal & Checklist" }
+        ];
+
+        rightPageContent.innerHTML = `
+          <div class="content-reveal space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-xl bg-[var(--paper-card)] border border-[var(--border-subtle)]">
+              ${tabs.map(t => {
+                const active = appState.activeTab === t.id;
+                return `
+                  <button type="button" onclick="window.__switchResearchTab('${t.id}')"
+                    class="py-2 px-2 rounded-lg font-mono-code text-[11px] font-semibold transition cursor-pointer ${
+                      active
+                        ? "bg-amber-500 text-slate-950 shadow-sm"
+                        : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                    }">
+                    ${t.label}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <div id="workbench-tab-body" class="space-y-4">
+              ${renderChapterWorkbenchTab(chapter)}
+            </div>
+          </div>
+        `;
+
+        if (appState.activeTab === "data") {
+          setTimeout(() => mountChapterAnimation(chapter), 25);
+        }
+      }
+
+      function renderChapterWorkbenchTab(chapter) {
+        if (appState.activeTab === "theory") {
+          return `
+            <div class="p-4 sm:p-5 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-3">
+              <div class="font-mono-code text-xs font-bold text-[var(--accent-gold)] uppercase tracking-wider">
+                Penjelasan Mendalam — Bab ${chapter.num}: ${chapter.title}
+              </div>
+              <p class="text-xs sm:text-sm text-[var(--ink-primary)] leading-relaxed">
+                ${chapter.summary}
+              </p>
+              <blockquote class="p-3 rounded-xl bg-[var(--accent-gold-soft)] border-l-4 border-[var(--accent-gold)] text-xs text-[var(--ink-primary)] leading-relaxed">
+                <strong>Fokus Praktis Bab ${chapter.num}:</strong> ${chapter.focusTopic}
+              </blockquote>
+              <div class="pt-1 flex justify-end">
+                <button type="button" onclick="window.__switchResearchTab('data')"
+                  class="px-3.5 py-1.5 rounded-xl bg-[var(--accent-gold-soft)] border border-[var(--border-strong)] font-mono-code text-[11px] font-bold text-[var(--accent-gold)] hover:opacity-85 cursor-pointer">
+                  Buka Animasi Visual Bab Ini →
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        if (appState.activeTab === "case") {
+          return `
+            <div class="p-4 sm:p-5 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-3">
+              <div class="font-mono-code text-xs font-bold text-[var(--accent-gold)] uppercase tracking-wider">
+                Kesalahan Fatal Ritel vs Protokol Eksekusi Profesional
+              </div>
+              <div class="space-y-2.5 text-xs leading-relaxed">
+                <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30">
+                  <strong class="text-rose-700 dark:text-rose-300 block mb-0.5">✕ Kesalahan Umum &amp; Titik Kegagalan (${chapter.title}):</strong>
+                  <span class="text-[var(--ink-primary)]">${chapter.trap}</span>
+                </div>
+                <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+                  <strong class="text-emerald-700 dark:text-emerald-300 block mb-0.5">✓ Standar Operasional Eksekusi (SOP ORIXTRON):</strong>
+                  <span class="text-[var(--ink-primary)]">${chapter.sop}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (appState.activeTab === "data") {
+          return renderAnimationStageHTML(chapter);
+        }
+
+        const noteVal = appState.researchNotes[chapter.num] || "";
+        const tasks = [
+          `Pahami mekanika inti Bab ${chapter.num} (${chapter.title}) dan kaitannya dengan instrumen utama saya.`,
+          `Hindari jebakan umum: ${chapter.trap}`,
+          `Terapkan SOP eksekusi: ${chapter.sop}`
+        ];
+
+        return `
+          <div class="space-y-3">
+            <div class="p-4 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-2">
+              <div class="font-mono-code text-xs font-bold text-[var(--accent-gold)] uppercase">
+                Checklist Ketuntasan Bab ${chapter.num}
+              </div>
+              ${tasks.map((t, i) => {
+                const key = `${chapter.num}-${i}`;
+                const checked = !!appState.researchChecks[key];
+                return `
+                  <label class="flex items-start gap-2.5 p-2 rounded-xl border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] cursor-pointer text-xs">
+                    <input type="checkbox" ${checked ? "checked" : ""} onchange="window.__toggleResearchCheck('${key}')" class="mt-0.5 accent-amber-500" />
+                    <span class="text-[var(--ink-primary)] ${checked ? "line-through opacity-60" : ""}">${t}</span>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-2">
+              <div class="flex justify-between font-mono-code text-[10px]">
+                <span class="font-bold text-[var(--accent-gold)] uppercase">Jurnal &amp; Catatan Trading Bab ${chapter.num}</span>
+                <span class="text-emerald-600 dark:text-emerald-400">✓ Tersimpan Otomatis</span>
+              </div>
+              <textarea rows="3" oninput="window.__saveResearchNote(${chapter.num}, this.value)"
+                placeholder="Tuliskan catatan analisa, parameter setting MT4/MT5, atau evaluasi backtest untuk Bab ${chapter.num} (${chapter.title})..."
+                class="w-full p-2.5 rounded-xl bg-transparent border border-[var(--border-strong)] focus:border-[var(--accent-gold)] focus:outline-none text-xs text-[var(--ink-primary)]">${noteVal}</textarea>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ----------------------------------------------------------------------
+         6. 4 INTERACTIVE ANIMATION ENGINES ON RIGHT PAGE (TAB 03)
+         ---------------------------------------------------------------------- */
+      let spreadAnimFrameId = null;
+      function stopSpreadLoop() {
+        if (spreadAnimFrameId) {
+          cancelAnimationFrame(spreadAnimFrameId);
+          spreadAnimFrameId = null;
+        }
+      }
+
+      function renderAnimationStageHTML(chapter) {
+        const vType = chapter.vizType;
+
+        if (vType === "spread") {
+          return `
+            <div class="p-4 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase">ANIMASI LIVE TICK // BID, ASK &amp; SPREAD</span>
+                  <h3 class="font-bold text-xs sm:text-sm text-[var(--ink-primary)]">Simulasi Eksekusi XAUUSD (Normal vs News)</h3>
+                </div>
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="window.__setSpreadMode('normal')"
+                    class="px-2.5 py-1 rounded-lg font-mono-code text-[10px] font-bold cursor-pointer ${appState.spreadMode === 'normal' ? 'bg-amber-500 text-slate-950' : 'border border-[var(--border-strong)] text-[var(--ink-secondary)]'}">
+                    Normal (20 pts)
+                  </button>
+                  <button type="button" onclick="window.__setSpreadMode('news')"
+                    class="px-2.5 py-1 rounded-lg font-mono-code text-[10px] font-bold cursor-pointer ${appState.spreadMode === 'news' ? 'bg-rose-500 text-white' : 'border border-[var(--border-strong)] text-[var(--ink-secondary)]'}">
+                    News (180 pts)
+                  </button>
+                </div>
+              </div>
+              <div class="w-full h-52 rounded-xl border border-[var(--border-subtle)] bg-slate-950 overflow-hidden">
+                <canvas id="spread-live-canvas" class="w-full h-full block"></canvas>
+              </div>
+              <p id="spread-caption" class="text-xs text-[var(--ink-secondary)]">
+                Garis emas atas adalah <strong>ASK (Harga Buy)</strong>, garis biru bawah adalah <strong>BID (Harga Sell)</strong>. Pita di tengah adalah biaya Spread.
+              </p>
+            </div>
+          `;
+        }
+
+        if (vType === "news") {
+          return `
+            <div class="p-4 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase">ANIMASI KORELASI MAKRO // DXY VS XAUUSD</span>
+                  <h3 class="font-bold text-xs sm:text-sm text-[var(--ink-primary)]">Hukum Gravitasi Suku Bunga &amp; Rilis News</h3>
+                </div>
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="window.__setNewsAnim('hot')"
+                    class="px-2.5 py-1 rounded-lg font-mono-code text-[10px] font-bold cursor-pointer ${appState.newsOutcome === 'hot' ? 'bg-amber-500 text-slate-950' : 'border border-[var(--border-strong)] text-[var(--ink-secondary)]'}">
+                    CPI/NFP Panas
+                  </button>
+                  <button type="button" onclick="window.__setNewsAnim('cold')"
+                    class="px-2.5 py-1 rounded-lg font-mono-code text-[10px] font-bold cursor-pointer ${appState.newsOutcome === 'cold' ? 'bg-emerald-500 text-slate-950' : 'border border-[var(--border-strong)] text-[var(--ink-secondary)]'}">
+                    CPI/NFP Dingin
+                  </button>
+                </div>
+              </div>
+              <div class="w-full h-52 rounded-xl border border-[var(--border-subtle)] bg-slate-950 overflow-hidden p-2">
+                <svg id="news-corr-svg" viewBox="0 0 640 210" class="w-full h-full"></svg>
+              </div>
+              <p id="news-anim-caption" class="text-xs text-[var(--ink-secondary)]"></p>
+            </div>
+          `;
+        }
+
+        if (vType === "structure") {
+          return `
+            <div class="p-4 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase">ANIMASI STRUKTUR HARGA // KLASIK &amp; GEOMETRI</span>
+                  <h3 class="font-bold text-xs sm:text-sm text-[var(--ink-primary)]">Uptrend (HH/HL), Downtrend &amp; Break–Retest</h3>
+                </div>
+                <div class="flex gap-1">
+                  <button type="button" onclick="window.__setStructMode('uptrend')"
+                    class="px-2 py-1 rounded-lg font-mono-code text-[10px] font-bold cursor-pointer ${appState.structMode === 'uptrend' ? 'bg-amber-500 text-slate-950' : 'border border-[var(--border-strong)] text-[var(--ink-secondary)]'}">
+                    Uptrend
+                  </button>
+                  <button type="button" onclick="window.__setStructMode('downtrend')"
+                    class="px-2 py-1 rounded-lg font-mono-code text-[10px] font-bold cursor-pointer ${appState.structMode === 'downtrend' ? 'bg-amber-500 text-slate-950' : 'border border-[var(--border-strong)] text-[var(--ink-secondary)]'}">
+                    Downtrend
+                  </button>
+                  <button type="button" onclick="window.__setStructMode('rbs')"
+                    class="px-2 py-1 rounded-lg font-mono-code text-[10px] font-bold cursor-pointer ${appState.structMode === 'rbs' ? 'bg-amber-500 text-slate-950' : 'border border-[var(--border-strong)] text-[var(--ink-secondary)]'}">
+                    Break-Retest
+                  </button>
+                </div>
+              </div>
+              <div class="w-full h-52 rounded-xl border border-[var(--border-subtle)] bg-slate-950 overflow-hidden p-2">
+                <svg id="struct-anim-svg" viewBox="0 0 640 210" class="w-full h-full"></svg>
+              </div>
+              <p id="struct-anim-caption" class="text-xs text-[var(--ink-secondary)]"></p>
+            </div>
+          `;
+        }
+
+        if (vType === "smc") {
+          return `
+            <div class="p-4 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase">ANIMASI INSTITUTIONAL // SMC &amp; LIQUIDITY</span>
+                  <h3 class="font-bold text-xs sm:text-sm text-[var(--ink-primary)]">Liquidity Sweep → CHoCH → Order Block &amp; FVG</h3>
+                </div>
+                <div class="flex gap-1">
+                  ${["1", "2", "3", "4"].map(s => `
+                    <button type="button" onclick="window.__setSmcStep('${s}')"
+                      class="px-2 py-1 rounded-lg font-mono-code text-[10px] font-bold cursor-pointer ${appState.smcStep === s ? 'bg-amber-500 text-slate-950' : 'border border-[var(--border-strong)] text-[var(--ink-secondary)]'}">
+                      Fase ${s}
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+              <div class="w-full h-52 rounded-xl border border-[var(--border-subtle)] bg-slate-950 overflow-hidden p-2">
+                <svg id="smc-anim-svg" viewBox="0 0 640 215" class="w-full h-full"></svg>
+              </div>
+              <p id="smc-anim-caption" class="text-xs text-[var(--ink-secondary)]"></p>
+            </div>
+          `;
+        }
+
+        // Default: alchemist (Quarterly Theory Q1-Q4 & SMT Divergence)
+        return `
+          <div class="p-4 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase">ANIMASI ELIT // TIME &amp; PRICE ALCHEMY</span>
+                <h3 class="font-bold text-xs sm:text-sm text-[var(--ink-primary)]">Quarterly Theory (Q1–Q4) &amp; SMT Divergence</h3>
+              </div>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="window.__setAlchMode('quarterly')"
+                  class="px-2.5 py-1 rounded-lg font-mono-code text-[10px] font-bold cursor-pointer ${appState.alchMode === 'quarterly' ? 'bg-amber-500 text-slate-950' : 'border border-[var(--border-strong)] text-[var(--ink-secondary)]'}">
+                  Siklus Q1–Q4
+                </button>
+                <button type="button" onclick="window.__setAlchMode('smt')"
+                  class="px-2.5 py-1 rounded-lg font-mono-code text-[10px] font-bold cursor-pointer ${appState.alchMode === 'smt' ? 'bg-amber-500 text-slate-950' : 'border border-[var(--border-strong)] text-[var(--ink-secondary)]'}">
+                  SMT Divergence
+                </button>
+              </div>
+            </div>
+            <div class="w-full h-52 rounded-xl border border-[var(--border-subtle)] bg-slate-950 overflow-hidden p-2">
+              <svg id="alch-anim-svg" viewBox="0 0 640 215" class="w-full h-full"></svg>
+            </div>
+            <p id="alch-anim-caption" class="text-xs text-[var(--ink-secondary)]"></p>
+          </div>
+        `;
+      }
+
+      function mountChapterAnimation(chapter) {
+        stopSpreadLoop();
+        const vType = chapter.vizType;
+
+        if (vType === "spread") {
+          const canvas = document.getElementById("spread-live-canvas");
+          const caption = document.getElementById("spread-caption");
+          if (!canvas) return;
+
+          const ctx = canvas.getContext("2d");
+          let series = [];
+          let price = 2650.00;
+          for (let i = 0; i < 55; i++) {
+            price += (Math.random() - 0.49) * 0.28;
+            series.push(price);
+          }
+
+          if (caption) {
+            caption.innerHTML = appState.spreadMode === "news"
+              ? '<strong class="text-rose-600 dark:text-rose-400">Spread Melebar ($1.80 / 180 pts):</strong> Saat detik rilis CPI/NFP atau jam 04:00 WIB, jarak Ask–Bid melebar drastis dan menyapu SL ketat!'
+              : 'Garis emas atas adalah <strong>ASK (Harga Buy)</strong>, garis biru bawah adalah <strong>BID (Harga Sell)</strong>. Pita di tengah adalah biaya Spread ($0.20 / 20 pts).';
+          }
+
+          let tick = 0;
+          function loop() {
+            const rect = canvas.parentElement?.getBoundingClientRect();
+            if (!rect) return;
+            const dpr = window.devicePixelRatio || 1;
+            if (canvas.width !== Math.floor(rect.width * dpr)) {
+              canvas.width = Math.floor(rect.width * dpr);
+              canvas.height = Math.floor(rect.height * dpr);
+            }
+            ctx.save();
+            ctx.scale(dpr, dpr);
+            const W = rect.width;
+            const H = rect.height;
+
+            tick++;
+            if (tick % 14 === 0) {
+              const amp = appState.spreadMode === "news" ? 1.1 : 0.24;
+              const next = series[series.length - 1] + (Math.random() - 0.495) * amp;
+              series.push(next);
+              if (series.length > 55) series.shift();
+            }
+
+            ctx.clearRect(0, 0, W, H);
+            ctx.strokeStyle = "rgba(212,175,55,0.1)";
+            ctx.lineWidth = 1;
+            for (let y = 25; y < H; y += 40) {
+              ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+            }
+
+            const gap = appState.spreadMode === "news" ? 1.80 : 0.20;
+            const all = series.flatMap(v => [v, v + gap]);
+            const minV = Math.min(...all) - 0.35;
+            const maxV = Math.max(...all) + 0.35;
+            const rng = Math.max(0.5, maxV - minV);
+
+            const toX = i => 18 + (i / (series.length - 1)) * (W - 115);
+            const toY = v => H - 20 - ((v - minV) / rng) * (H - 40);
+
+            ctx.beginPath();
+            series.forEach((b, i) => {
+              const x = toX(i), y = toY(b + gap);
+              if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            });
+            for (let i = series.length - 1; i >= 0; i--) {
+              ctx.lineTo(toX(i), toY(series[i]));
+            }
+            ctx.closePath();
+            ctx.fillStyle = appState.spreadMode === "news" ? "rgba(244,63,94,0.22)" : "rgba(212,175,55,0.16)";
+            ctx.fill();
+
+            ctx.beginPath();
+            series.forEach((b, i) => {
+              const x = toX(i), y = toY(b + gap);
+              if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            });
+            ctx.strokeStyle = "#f5d77f"; ctx.lineWidth = 2; ctx.stroke();
+
+            ctx.beginPath();
+            series.forEach((b, i) => {
+              const x = toX(i), y = toY(b);
+              if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            });
+            ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2; ctx.stroke();
+
+            const lastB = series[series.length - 1];
+            const lastA = lastB + gap;
+            const endX = toX(series.length - 1);
+            ctx.font = "600 10px 'JetBrains Mono'";
+            ctx.fillStyle = "#f5d77f";
+            ctx.fillText(`ASK ${lastA.toFixed(2)}`, endX + 8, toY(lastA) + 3);
+            ctx.fillStyle = "#38bdf8";
+            ctx.fillText(`BID ${lastB.toFixed(2)}`, endX + 8, toY(lastB) + 3);
+
+            ctx.restore();
+            spreadAnimFrameId = requestAnimationFrame(loop);
+          }
+          loop();
+          return;
+        }
+
+        if (vType === "news") {
+          const svg = document.getElementById("news-corr-svg");
+          const cap = document.getElementById("news-anim-caption");
+          if (!svg) return;
+          const isHot = appState.newsOutcome !== "cold";
+          svg.innerHTML = isHot
+            ? `
+              <line x1="250" y1="15" x2="250" y2="195" stroke="#f5d77f" stroke-dasharray="4 4" />
+              <text x="256" y="26" fill="#f5d77f" font-family="JetBrains Mono" font-size="10" font-weight="700">RILIS CPI / NFP PANAS (HAWKISH)</text>
+              <path d="M 30 130 L 140 125 L 250 132 L 320 65 L 450 48 L 600 32" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="800" stroke-dashoffset="800">
+                <animate attributeName="stroke-dashoffset" from="800" to="0" dur="1.3s" fill="freeze" />
+              </path>
+              <text x="455" y="38" fill="#38bdf8" font-family="JetBrains Mono" font-size="11" font-weight="700">DXY NAIK TAJAM</text>
+              <path d="M 30 85 L 140 90 L 250 82 L 320 148 L 450 168 L 600 185" fill="none" stroke="#f5d77f" stroke-width="3" stroke-dasharray="800" stroke-dashoffset="800">
+                <animate attributeName="stroke-dashoffset" from="800" to="0" dur="1.3s" fill="freeze" />
+              </path>
+              <text x="445" y="198" fill="#f5d77f" font-family="JetBrains Mono" font-size="11" font-weight="700">XAUUSD &amp; EURUSD TURUN</text>
+            `
+            : `
+              <line x1="250" y1="15" x2="250" y2="195" stroke="#10b981" stroke-dasharray="4 4" />
+              <text x="256" y="26" fill="#6ee7b7" font-family="JetBrains Mono" font-size="10" font-weight="700">RILIS CPI / NFP DINGIN (DOVISH)</text>
+              <path d="M 30 145 L 140 140 L 250 148 L 320 75 L 450 52 L 600 34" fill="none" stroke="#f5d77f" stroke-width="3" stroke-dasharray="800" stroke-dashoffset="800">
+                <animate attributeName="stroke-dashoffset" from="800" to="0" dur="1.3s" fill="freeze" />
+              </path>
+              <text x="445" y="38" fill="#f5d77f" font-family="JetBrains Mono" font-size="11" font-weight="700">XAUUSD &amp; BTC NAIK</text>
+              <path d="M 30 75 L 140 80 L 250 72 L 320 142 L 450 165 L 600 184" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="800" stroke-dashoffset="800">
+                <animate attributeName="stroke-dashoffset" from="800" to="0" dur="1.3s" fill="freeze" />
+              </path>
+              <text x="455" y="198" fill="#38bdf8" font-family="JetBrains Mono" font-size="11" font-weight="700">DXY MELEMAH</text>
+            `;
+          if (cap) {
+            cap.innerHTML = isHot
+              ? '<strong>Inflasi/Tenaga Kerja Kuat:</strong> Pasar memprediksi suku bunga The Fed bertahan tinggi → DXY melonjak dan menekan Emas (XAUUSD) turun.'
+              : '<strong>Inflasi/Tenaga Kerja Melambat:</strong> Pasar memprediksi pemangkasan suku bunga → DXY melemah dan mendorong XAUUSD serta Kripto naik.';
+          }
+          return;
+        }
+
+        if (vType === "structure") {
+          const svg = document.getElementById("struct-anim-svg");
+          const cap = document.getElementById("struct-anim-caption");
+          if (!svg) return;
+          const mode = appState.structMode;
+          if (mode === "uptrend") {
+            svg.innerHTML = `
+              <path d="M 40 175 L 145 110 L 205 140 L 330 72 L 395 104 L 540 35 L 605 60" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="800" stroke-dashoffset="800">
+                <animate attributeName="stroke-dashoffset" from="800" to="0" dur="1.3s" fill="freeze" />
+              </path>
+              <circle cx="145" cy="110" r="4" fill="#f5d77f"/><text x="135" y="98" fill="#f5d77f" font-family="JetBrains Mono" font-size="11" font-weight="700">HH</text>
+              <circle cx="205" cy="140" r="5" fill="#10b981"/><text x="182" y="160" fill="#6ee7b7" font-family="JetBrains Mono" font-size="10" font-weight="700">HL (Buy)</text>
+              <circle cx="330" cy="72" r="4" fill="#f5d77f"/><text x="320" y="60" fill="#f5d77f" font-family="JetBrains Mono" font-size="11" font-weight="700">HH</text>
+              <circle cx="395" cy="104" r="5" fill="#10b981"/><text x="372" y="124" fill="#6ee7b7" font-family="JetBrains Mono" font-size="10" font-weight="700">HL (Buy)</text>
+              <circle cx="540" cy="35" r="4" fill="#f5d77f"/><text x="530" y="24" fill="#f5d77f" font-family="JetBrains Mono" font-size="11" font-weight="700">HH</text>
+            `;
+            if (cap) cap.innerHTML = '<strong>Uptrend Valid (HH &amp; HL):</strong> Puncak dan lembah terus menanjak. Titik entry Buy paling aman berada di pantulan Higher Low (HL).';
+          } else if (mode === "downtrend") {
+            svg.innerHTML = `
+              <path d="M 40 38 L 145 100 L 205 70 L 330 138 L 395 106 L 540 175 L 605 152" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="800" stroke-dashoffset="800">
+                <animate attributeName="stroke-dashoffset" from="800" to="0" dur="1.3s" fill="freeze" />
+              </path>
+              <circle cx="145" cy="100" r="4" fill="#fca5a5"/><text x="135" y="118" fill="#fca5a5" font-family="JetBrains Mono" font-size="11" font-weight="700">LL</text>
+              <circle cx="205" cy="70" r="5" fill="#f5d77f"/><text x="180" y="57" fill="#f5d77f" font-family="JetBrains Mono" font-size="10" font-weight="700">LH (Sell)</text>
+              <circle cx="330" cy="138" r="4" fill="#fca5a5"/><text x="320" y="156" fill="#fca5a5" font-family="JetBrains Mono" font-size="11" font-weight="700">LL</text>
+              <circle cx="395" cy="106" r="5" fill="#f5d77f"/><text x="370" y="93" fill="#f5d77f" font-family="JetBrains Mono" font-size="10" font-weight="700">LH (Sell)</text>
+              <circle cx="540" cy="175" r="4" fill="#fca5a5"/><text x="530" y="193" fill="#fca5a5" font-family="JetBrains Mono" font-size="11" font-weight="700">LL</text>
+            `;
+            if (cap) cap.innerHTML = '<strong>Downtrend Valid (LH &amp; LL):</strong> Puncak dan lembah terus menurun. Cari peluang Sell saat harga naik menguji area Lower High (LH).';
+          } else {
+            svg.innerHTML = `
+              <rect x="40" y="102" width="560" height="14" fill="rgba(212,175,55,0.18)" stroke="rgba(245,215,127,0.5)" stroke-dasharray="4 3" />
+              <text x="48" y="95" fill="#f5d77f" font-family="JetBrains Mono" font-size="10" font-weight="700">RESISTANCE BECOME SUPPORT (ZONA RBS)</text>
+              <path d="M 50 175 L 135 109 L 195 155 L 275 109 L 325 144 L 395 58 L 455 108 L 580 32" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="900" stroke-dashoffset="900">
+                <animate attributeName="stroke-dashoffset" from="900" to="0" dur="1.5s" fill="freeze" />
+              </path>
+              <circle cx="368" cy="109" r="5" fill="#f5d77f"/><text x="330" y="132" fill="#f5d77f" font-family="JetBrains Mono" font-size="10" font-weight="700">1. Breakout</text>
+              <circle cx="455" cy="108" r="7" fill="#10b981"/><text x="425" y="136" fill="#6ee7b7" font-family="JetBrains Mono" font-size="10" font-weight="700">2. Retest BUY</text>
+            `;
+            if (cap) cap.innerHTML = '<strong>Strategi Break &amp; Retest (RBS):</strong> Tunggu harga menjebol Resistance lalu kembali menguji bekas atap tersebut sebagai lantai Support baru.';
+          }
+          return;
+        }
+
+        if (vType === "smc") {
+          const svg = document.getElementById("smc-anim-svg");
+          const cap = document.getElementById("smc-anim-caption");
+          if (!svg) return;
+          const step = appState.smcStep;
+          let html = `
+            <line x1="40" y1="32" x2="600" y2="32" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="5 4" />
+            <text x="45" y="24" fill="#38bdf8" font-family="JetBrains Mono" font-size="10" font-weight="700">BUY-SIDE LIQUIDITY (BSL / TARGET TP)</text>
+            <line x1="40" y1="150" x2="430" y2="150" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="5 4" />
+            <text x="45" y="142" fill="#fca5a5" font-family="JetBrains Mono" font-size="10" font-weight="700">EQUAL LOWS = SELL-SIDE LIQUIDITY (KUMPULAN SL RITEL)</text>
+          `;
+          if (step === "1") {
+            html += `<path d="M 55 75 L 120 150 L 185 100 L 250 150 L 300 112" fill="none" stroke="#e2e8f0" stroke-width="2.8" stroke-dasharray="500" stroke-dashoffset="500"><animate attributeName="stroke-dashoffset" from="500" to="0" dur="1s" fill="freeze"/></path>
+                     <circle cx="120" cy="150" r="5" fill="#ef4444"/><circle cx="250" cy="150" r="5" fill="#ef4444"/>`;
+            if (cap) cap.innerHTML = '<strong>Fase 1 (Equal Lows / SSL):</strong> Ritel melihat Support kembar yang rapi dan menumpuk Stop Loss tepat di bawah garis merah tersebut.';
+          } else if (step === "2") {
+            html += `<path d="M 55 75 L 120 150 L 185 100 L 250 150 L 290 115 L 335 188" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="600" stroke-dashoffset="600"><animate attributeName="stroke-dashoffset" from="600" to="0" dur="1s" fill="freeze"/></path>
+                     <circle cx="335" cy="188" r="7" fill="#ef4444"/><text x="285" y="205" fill="#fca5a5" font-family="JetBrains Mono" font-size="10" font-weight="700">LIQUIDITY SWEEP!</text>`;
+            if (cap) cap.innerHTML = '<strong>Fase 2 (Liquidity Sweep):</strong> Harga sengaja dijatuhkan menembus Equal Lows untuk menyapu SL ritel dan mengisi order Buy institusi.';
+          } else if (step === "3") {
+            html += `<line x1="255" y1="115" x2="450" y2="115" stroke="#f5d77f" stroke-dasharray="4 3"/><text x="385" y="108" fill="#f5d77f" font-family="JetBrains Mono" font-size="10" font-weight="700">CHoCH</text>
+                     <rect x="320" y="160" width="220" height="24" fill="rgba(16,185,129,0.2)" stroke="#10b981"/><text x="425" y="176" fill="#6ee7b7" font-family="JetBrains Mono" font-size="9.5" font-weight="700">ORDER BLOCK + FVG</text>
+                     <path d="M 55 75 L 120 150 L 185 100 L 250 150 L 290 115 L 335 188 L 410 82" fill="none" stroke="#10b981" stroke-width="3.2" stroke-dasharray="700" stroke-dashoffset="700"><animate attributeName="stroke-dashoffset" from="700" to="0" dur="1.1s" fill="freeze"/></path>`;
+            if (cap) cap.innerHTML = '<strong>Fase 3 (CHoCH &amp; FVG):</strong> Setelah menyapu likuiditas, harga meledak menembus Lower High (CHoCH) dan meninggalkan Order Block + FVG.';
+          } else {
+            html += `<line x1="255" y1="115" x2="450" y2="115" stroke="#f5d77f" stroke-dasharray="4 3"/>
+                     <rect x="320" y="160" width="220" height="24" fill="rgba(16,185,129,0.2)" stroke="#10b981"/>
+                     <path d="M 55 75 L 120 150 L 185 100 L 250 150 L 290 115 L 335 188 L 410 82 L 465 168 L 580 33" fill="none" stroke="#10b981" stroke-width="3.2" stroke-dasharray="950" stroke-dashoffset="950"><animate attributeName="stroke-dashoffset" from="950" to="0" dur="1.4s" fill="freeze"/></path>
+                     <circle cx="465" cy="168" r="7" fill="#f5d77f"/><text x="415" y="202" fill="#f5d77f" font-family="JetBrains Mono" font-size="10" font-weight="700">SNIPER RETEST ENTRY BUY</text>`;
+            if (cap) cap.innerHTML = '<strong>Fase 4 (Sniper Retest Entry):</strong> Entry Buy saat harga menyentuh kembali FVG/Order Block dengan SL aman di bawah ekor Sweep, membidik target BSL di atas!';
+          }
+          svg.innerHTML = html;
+          return;
+        }
+
+        // Alchemist SVG
+        const svg = document.getElementById("alch-anim-svg");
+        const cap = document.getElementById("alch-anim-caption");
+        if (!svg) return;
+        if (appState.alchMode === "quarterly") {
+          svg.innerHTML = `
+            <rect x="30" y="20" width="145" height="170" fill="rgba(255,255,255,0.03)" stroke="rgba(212,175,55,0.25)"/>
+            <rect x="175" y="20" width="145" height="170" fill="rgba(239,68,68,0.08)" stroke="rgba(239,68,68,0.3)"/>
+            <rect x="320" y="20" width="145" height="170" fill="rgba(16,185,129,0.09)" stroke="rgba(16,185,129,0.32)"/>
+            <rect x="465" y="20" width="145" height="170" fill="rgba(212,175,55,0.08)" stroke="rgba(212,175,55,0.28)"/>
+            <text x="52" y="38" fill="#cbd5e1" font-family="JetBrains Mono" font-size="9.5" font-weight="700">Q1: ACCUMULATION</text>
+            <text x="196" y="38" fill="#fca5a5" font-family="JetBrains Mono" font-size="9.5" font-weight="700">Q2: MANIPULATION</text>
+            <text x="342" y="38" fill="#6ee7b7" font-family="JetBrains Mono" font-size="9.5" font-weight="700">Q3: DISTRIBUTION</text>
+            <text x="488" y="38" fill="#f5d77f" font-family="JetBrains Mono" font-size="9.5" font-weight="700">Q4: CONTINUATION</text>
+            <path d="M 42 120 L 90 108 L 135 126 L 175 114 L 245 170 L 320 106 L 440 46 L 520 64 L 595 36" fill="none" stroke="#f5d77f" stroke-width="3" stroke-dasharray="850" stroke-dashoffset="850">
+              <animate attributeName="stroke-dashoffset" from="850" to="0" dur="1.4s" fill="freeze"/>
+            </path>
+            <circle cx="245" cy="170" r="6" fill="#ef4444"/><text x="200" y="185" fill="#fca5a5" font-family="JetBrains Mono" font-size="9">Judas Swing Q2</text>
+            <circle cx="320" cy="106" r="6" fill="#10b981"/><text x="328" y="120" fill="#6ee7b7" font-family="JetBrains Mono" font-size="9.5" font-weight="700">Entry Q3</text>
+          `;
+          if (cap) cap.innerHTML = '<strong>Quarterly Theory (Q1–Q4):</strong> Q1 membangun rentang keseimbangan, Q2 melakukan sapuan manipulasi (Judas Swing), Q3 melepaskan distribusi tren utama.';
+        } else {
+          svg.innerHTML = `
+            <text x="40" y="26" fill="#38bdf8" font-family="JetBrains Mono" font-size="10.5" font-weight="700">EURUSD (Mencetak Lower Low Baru — Sapuan Likuiditas)</text>
+            <path d="M 45 52 L 165 92 L 275 65 L 395 106 L 570 38" fill="none" stroke="#38bdf8" stroke-width="2.8" stroke-dasharray="750" stroke-dashoffset="750">
+              <animate attributeName="stroke-dashoffset" from="750" to="0" dur="1.3s" fill="freeze"/>
+            </path>
+            <circle cx="395" cy="106" r="5" fill="#ef4444"/><text x="372" y="120" fill="#fca5a5" font-family="JetBrains Mono" font-size="9.5">Lower Low (LL)</text>
+            <text x="40" y="142" fill="#f5d77f" font-family="JetBrains Mono" font-size="10.5" font-weight="700">GBPUSD (Gagal Membuat Lower Low — Terjadi SMT Divergence!)</text>
+            <path d="M 45 156 L 165 194 L 275 168 L 395 182 L 570 138" fill="none" stroke="#f5d77f" stroke-width="2.8" stroke-dasharray="750" stroke-dashoffset="750">
+              <animate attributeName="stroke-dashoffset" from="750" to="0" dur="1.3s" fill="freeze"/>
+            </path>
+            <circle cx="395" cy="182" r="6" fill="#10b981"/><text x="368" y="202" fill="#6ee7b7" font-family="JetBrains Mono" font-size="9.5" font-weight="700">Higher Low (HL) = Reversal!</text>
+          `;
+          if (cap) cap.innerHTML = '<strong>SMT Divergence (Smart Money Technique):</strong> Ketidaksimetrisan pada jendela waktu yang sama antara EURUSD (LL) dan GBPUSD (HL) membongkar manipulasi institusi.';
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         7. ATLAS II & ATLAS III INTERACTIVE LAB CALCULATORS
+         ---------------------------------------------------------------------- */
+      window.__recalcAtlasLot = function () {
+        const asset = document.getElementById("atlas-calc-asset")?.value || appState.calcAsset;
+        const bal = Math.max(1, parseFloat(document.getElementById("atlas-calc-bal")?.value) || 1000);
+        const riskPct = Math.max(0.1, parseFloat(document.getElementById("atlas-calc-risk")?.value) || 1);
+        const sl = Math.max(1, parseFloat(document.getElementById("atlas-calc-sl")?.value) || 20);
+
+        appState.calcAsset = asset;
+        appState.calcBalance = bal;
+        appState.calcRiskPct = riskPct;
+        appState.calcSlDist = sl;
+        saveState();
+
+        let pipVal = 10;
+        let slText = "JARAK STOP LOSS (PIPS)";
+        if (asset === "XAUUSD") {
+          pipVal = 100;
+          slText = "JARAK SL EMAS (DOLAR, MISAL 5 = $5)";
+        } else if (asset === "BTCUSD") {
+          pipVal = 1;
+          slText = "JARAK SL BTC (DOLAR, MISAL 500 = $500)";
+        }
+        const lbl = document.getElementById("atlas-calc-sllabel");
+        if (lbl) lbl.textContent = slText;
+
+        const riskUsd = bal * (riskPct / 100);
+        const rawLot = riskUsd / (sl * pipVal);
+        const safeLot = Math.max(0.01, Math.floor(rawLot * 100) / 100);
+
+        const out = document.getElementById("atlas-lot-output");
+        if (out) {
+          out.innerHTML = `
+            <div><span class="block text-[9px] text-[var(--ink-muted)]">BATAS RISIKO MAKS</span><strong class="text-sm text-[var(--accent-gold)]">$${riskUsd.toFixed(2)}</strong></div>
+            <div><span class="block text-[9px] text-[var(--ink-muted)]">UKURAN LOT IDEAL</span><strong class="text-sm text-[var(--ink-primary)]">${safeLot.toFixed(2)} Lot</strong></div>
+            <div><span class="block text-[9px] text-[var(--ink-muted)]">TARGET R:R 1:2</span><strong class="text-sm text-emerald-700 dark:text-emerald-300">+$${(riskUsd * 2).toFixed(2)}</strong></div>
+            <div><span class="block text-[9px] text-[var(--ink-muted)]">TARGET R:R 1:3</span><strong class="text-sm text-emerald-700 dark:text-emerald-300">+$${(riskUsd * 3).toFixed(2)}</strong></div>
+          `;
+        }
+      };
+
+      window.__recalcAtlasNews = function () {
+        const ev = document.getElementById("atlas-news-ev")?.value || appState.newsEvent;
+        const outVal = document.getElementById("atlas-news-out")?.value || appState.newsOutcome;
+        appState.newsEvent = ev;
+        appState.newsOutcome = outVal;
+        saveState();
+
+        let dxy = "Netral / Whipsaw";
+        let gold = "Volatil 2 Arah";
+        let sop = "Tunggu 15 menit pasca-rilis hingga spread kembali normal.";
+
+        if (outVal === "hot") {
+          dxy = "BULLISH KUAT (USD Menguat)";
+          gold = "BEARISH / TERTEKAN (XAUUSD & EURUSD Turun)";
+          sop = ev === "FOMC"
+            ? "Waspada Gelombang 2 saat konferensi pers Ketua The Fed 30 menit kemudian. Cari Sell di pullback FVG/Supply M15."
+            : "Biarkan lonjakan awal 5–15 menit mereda, lalu cari Sell pada pullback ke area SBR / Supply M5–M15.";
+        } else if (outVal === "cold") {
+          dxy = "BEARISH KUAT (USD Melemah)";
+          gold = "BULLISH EKSPLOSIF (XAUUSD & BTC Naik)";
+          sop = ev === "FOMC"
+            ? "Perhatikan Dot Plot & nada pidato Powell. Jika tetap dovish, cari Buy saat harga retest ke Demand / FVG M15."
+            : "Biarkan sapuan likuiditas bawah pertama selesai (5–10 menit), lalu cari Buy pada koreksi ke area RBS / Demand M5–M15.";
+        } else {
+          dxy = "WHIPSAW DUA ARAH (Jebakan SL)";
+          gold = "SAPUAN LIKUIDITAS ATAS & BAWAH";
+          sop = "Hindari mengejar breakout! Pasar cenderung menyapu High dan Low sesi sebelumnya sebelum kembali ke rentang tengah.";
+        }
+
+        const out = document.getElementById("atlas-news-output");
+        if (out) {
+          out.innerHTML = `
+            <div class="font-mono-code text-[11px]"><span class="text-[var(--ink-muted)]">Arah Dolar AS (DXY):</span> <strong class="text-[var(--accent-gold)]">${dxy}</strong></div>
+            <div class="font-mono-code text-[11px]"><span class="text-[var(--ink-muted)]">Reaksi Emas &amp; Kripto:</span> <strong class="text-[var(--ink-primary)]">${gold}</strong></div>
+            <div class="pt-1 border-t border-[var(--border-subtle)] text-[var(--ink-primary)]"><strong>SOP Eksekusi (${ev}):</strong> ${sop}</div>
+          `;
+        }
+      };
+
+      window.__recalcAtlasQuiz = function () {
+        const t = document.getElementById("atlas-q-time")?.value || appState.qTime;
+        const m = document.getElementById("atlas-q-mind")?.value || appState.qMind;
+        const a = document.getElementById("atlas-q-asset")?.value || appState.qAssetPref;
+        appState.qTime = t;
+        appState.qMind = m;
+        appState.qAssetPref = a;
+        saveState();
+
+        let title = "Level 1: SnR + EMA 20/50/200 + Price Action";
+        let tf = "H4 & Daily (Swing / Position)";
+        let setup = "Tunggu pullback ke area RBS/SBR yang berimpitan dengan EMA 20/50 dan konfirmasi Pin Bar atau Engulfing.";
+
+        if (m === "math") {
+          title = t === "busy"
+            ? "Level 5: Quant Swing (Mean Reversion Z-Score & Momentum Factor)"
+            : "Level 5: The Alchemist (Quarterly Theory + SMT Divergence) & Quant Intraday";
+          tf = t === "busy" ? "H4 & Daily" : "M15 & H1 (Siklus 90 Menit / Killzone)";
+          setup = "Gunakan pembagian siklus Q1–Q4 (Akumulasi–Manipulasi–Distribusi), konfirmasi SMT Divergence antar-aset berkorelasi, atau filter deviasi statistik teruji Out-of-Sample.";
+        } else if (m === "logic") {
+          title = "Level 3: Institutional SMC / ICT & Supply-Demand";
+          tf = t === "busy" ? "H4 & H1" : "H1 untuk Peta, M15/M5 untuk Eksekusi";
+          setup = "Identifikasi Buy/Sell-Side Liquidity (Equal Highs/Lows), tunggu Liquidity Sweep di Killzone London/NY, konfirmasi CHoCH, lalu entry di Order Block atau FVG.";
+        } else if (t === "session") {
+          title = "Level 2 & 3 Hybrid: Fibonacci Golden Ratio (0.618) + Supply/Demand";
+          tf = "H1 & M15 (Golden Overlap 19:00–23:00 WIB)";
+          setup = "Tarik Fibonacci dari swing impulsif sesi London, tunggu koreksi ke zona diskon 0.50–0.618 yang selaras dengan zona Demand/Supply fresh.";
+        }
+
+        const assetNote = a === "gold"
+          ? "Khusus XAUUSD: kurangi lot 50% dibanding EURUSD dan hindari tahan posisi tanpa SL saat CPI/NFP/FOMC."
+          : a === "crypto"
+          ? "Khusus Kripto: perhatikan likuiditas akhir pekan dan gunakan aturan struktur H1/H4."
+          : "Khusus Forex Major: maksimalkan sesi London & Golden Overlap (19:00–23:00 WIB) untuk spread paling rapat.";
+
+        const out = document.getElementById("atlas-quiz-output");
+        if (out) {
+          out.innerHTML = `
+            <div class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase">REKOMENDASI MAZHAB UTAMA ANDA</div>
+            <div class="font-serif-editorial text-base font-bold text-[var(--ink-primary)]">${title}</div>
+            <div class="font-mono-code text-[11px] text-emerald-700 dark:text-emerald-300">Timeframe Ideal: ${tf}</div>
+            <p class="text-[var(--ink-primary)]"><strong>Aturan Inti:</strong> ${setup}</p>
+            <p class="text-[11px] text-[var(--ink-secondary)]"><strong>Catatan Aset:</strong> ${assetNote}</p>
+          `;
+        }
+      };
+
+      window.__selectMazhab = function (id) {
+        appState.activeMazhab = id;
+        renderAtlasThree();
+      };
+
+      /* ----------------------------------------------------------------------
+         8. TABLE OF CONTENTS DRAWER & INSTANT SEARCH (36 CHAPTERS)
+         ---------------------------------------------------------------------- */
+      function renderTOCDrawer() {
+        const container = document.getElementById("toc-list-container");
+        const q = appState.tocQuery.trim().toLowerCase();
+
+        container.innerHTML = PARTS_DATA.map(part => {
+          if (appState.tocArcFilter !== "ALL" && part.arcGroup !== appState.tocArcFilter) return "";
+          const filtered = part.chapters.filter(ch => {
+            if (!q) return true;
+            return (
+              String(ch.num).includes(q) ||
+              (`bab ${ch.num}`).includes(q) ||
+              ch.title.toLowerCase().includes(q) ||
+              ch.summary.toLowerCase().includes(q) ||
+              part.title.toLowerCase().includes(q)
+            );
+          });
+          if (filtered.length === 0) return "";
+
+          return `
+            <div class="space-y-1.5">
+              <div class="px-2">
+                <div class="font-mono-code text-[10px] text-amber-400 font-bold tracking-wider">PART ${part.id} • ${part.babRange.toUpperCase()}</div>
+                <div class="text-xs font-bold text-slate-200">${part.title} — ${part.subtitle}</div>
+              </div>
+              <div class="space-y-1">
+                ${filtered.map(ch => {
+                  const active = appState.currentPage === ch.num;
+                  const done = appState.completedChapters.includes(ch.num);
+                  return `
+                    <button type="button" onclick="window.__labJump(${ch.num}); window.__closeTOC();"
+                      class="w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between gap-2 transition cursor-pointer ${
+                        active
+                          ? "bg-amber-500 text-slate-950 font-bold"
+                          : "bg-slate-900/85 hover:bg-slate-800 text-slate-300"
+                      }">
+                      <span class="truncate">
+                        <span class="font-mono-code mr-1.5 ${active ? "text-slate-950" : "text-amber-400"}">
+                          ${String(ch.num).padStart(3, "0")}
+                        </span>
+                        ${ch.title}
+                      </span>
+                      <span class="shrink-0 text-[11px]">${done ? "✓" : ""}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const bmBanner = document.getElementById("drawer-bookmark-banner");
+        if (appState.bookmarkedPage) {
+          bmBanner.classList.remove("hidden");
+          const label = typeof appState.bookmarkedPage === "number"
+            ? `Pita Pembatas: Bab ${String(appState.bookmarkedPage).padStart(3, "0")}`
+            : `Pita Pembatas: ${String(appState.bookmarkedPage).toUpperCase()}`;
+          document.getElementById("drawer-bookmark-label").textContent = label;
+        } else {
+          bmBanner.classList.add("hidden");
+        }
+      }
+
+      function handleInstantSearch(query) {
+        const dropdown = document.getElementById("search-results-dropdown");
+        const clearBtn = document.getElementById("btn-clear-search");
+        const q = query.trim().toLowerCase();
+
+        if (!q) {
+          dropdown.classList.add("hidden");
+          clearBtn.classList.add("hidden");
+          return;
+        }
+        clearBtn.classList.remove("hidden");
+
+        const matches = [];
+        ALL_CHAPTERS.forEach(ch => {
+          const babStr = `bab ${ch.num}`;
+          if (
+            ch.title.toLowerCase().includes(q) ||
+            ch.summary.toLowerCase().includes(q) ||
+            ch.partTitle.toLowerCase().includes(q) ||
+            babStr.includes(q)
+          ) {
+            matches.push({
+              page: ch.num,
+              label: `BAB ${String(ch.num).padStart(3, "0")} — ${ch.title}`,
+              sub: `Part ${ch.partId}: ${ch.partTitle} (${ch.babRange})`
+            });
+          }
+        });
+
+        FIVE_MAZHAB_LEVELS.forEach(m => {
+          if (m.name.toLowerCase().includes(q) || m.level.toLowerCase().includes(q)) {
+            matches.push({
+              page: "atlas-3",
+              label: `MAZHAB — ${m.name}`,
+              sub: `${m.level} • ${m.tf}`
+            });
+          }
+        });
+
+        if (matches.length === 0) {
+          dropdown.innerHTML = `<div class="p-3.5 text-xs text-slate-400">Tidak ditemukan bab atau strategi untuk "${query}".</div>`;
+        } else {
+          dropdown.innerHTML = matches.slice(0, 15).map(m => `
+            <button type="button" onclick="window.__selectSearchResult(${typeof m.page === "number" ? m.page : `'${m.page}'`})"
+              class="w-full text-left px-3.5 py-2.5 hover:bg-slate-800 transition flex flex-col cursor-pointer">
+              <span class="text-xs font-semibold text-amber-300">${m.label}</span>
+              <span class="font-mono-code text-[10px] text-slate-400 truncate">${m.sub}</span>
+            </button>
+          `).join("");
+        }
+        dropdown.classList.remove("hidden");
+      }
+
+      function updateProgressUI() {
+        const count = appState.completedChapters.length;
+        const pct = Math.round((count / 36) * 100);
+        document.getElementById("progress-bar-fill").style.width = `${pct}%`;
+        document.getElementById("progress-text").textContent = `${count}/36 Bab`;
+      }
+
+      /* ----------------------------------------------------------------------
+         9. GLOBAL INTERACTION HANDLERS & EVENT LISTENERS
+         ---------------------------------------------------------------------- */
+      window.__labJump = function (page) {
+        const curIdx = PAGE_SEQUENCE.indexOf(appState.currentPage);
+        const nxtIdx = PAGE_SEQUENCE.indexOf(page);
+        navigateToPage(page, nxtIdx >= curIdx ? "next" : "prev");
+      };
+
+      window.__toggleChapterComplete = function (chNum) {
+        const idx = appState.completedChapters.indexOf(chNum);
+        if (idx >= 0) appState.completedChapters.splice(idx, 1);
+        else appState.completedChapters.push(chNum);
+        saveState();
+        updateProgressUI();
+        const ch = ALL_CHAPTERS.find(c => c.num === chNum);
+        if (ch) renderChapterSpread(ch);
+      };
+
+      window.__switchResearchTab = function (tabId) {
+        appState.activeTab = tabId;
+        saveState();
+        const ch = ALL_CHAPTERS.find(c => c.num === appState.currentPage);
+        if (ch) renderChapterSpread(ch);
+      };
+
+      window.__setSpreadMode = function (mode) {
+        appState.spreadMode = mode;
+        saveState();
+        const ch = ALL_CHAPTERS.find(c => c.num === appState.currentPage);
+        if (ch) renderChapterSpread(ch);
+      };
+
+      window.__setNewsAnim = function (outcome) {
+        appState.newsOutcome = outcome;
+        saveState();
+        const ch = ALL_CHAPTERS.find(c => c.num === appState.currentPage);
+        if (ch) renderChapterSpread(ch);
+      };
+
+      window.__setStructMode = function (mode) {
+        appState.structMode = mode;
+        saveState();
+        const ch = ALL_CHAPTERS.find(c => c.num === appState.currentPage);
+        if (ch) renderChapterSpread(ch);
+      };
+
+      window.__setSmcStep = function (step) {
+        appState.smcStep = step;
+        saveState();
+        const ch = ALL_CHAPTERS.find(c => c.num === appState.currentPage);
+        if (ch) renderChapterSpread(ch);
+      };
+
+      window.__setAlchMode = function (mode) {
+        appState.alchMode = mode;
+        saveState();
+        const ch = ALL_CHAPTERS.find(c => c.num === appState.currentPage);
+        if (ch) renderChapterSpread(ch);
+      };
+
+      window.__toggleResearchCheck = function (key) {
+        appState.researchChecks[key] = !appState.researchChecks[key];
+        saveState();
+        const ch = ALL_CHAPTERS.find(c => c.num === appState.currentPage);
+        if (ch) renderChapterSpread(ch);
+      };
+
+      window.__saveResearchNote = function (chNum, val) {
+        appState.researchNotes[chNum] = val;
+        saveState();
+      };
+
+      window.__openTopicModal = function (chNum, dimIdx) {
+        const ch = ALL_CHAPTERS.find(c => c.num === chNum);
+        if (!ch) return;
+        const dim = ch.dimensions[dimIdx] || ch.title;
+
+        document.getElementById("topic-modal-badge").textContent = `BAB ${String(ch.num).padStart(3, "0")} // PART ${ch.partId}: ${ch.partTitle}`;
+        document.getElementById("topic-modal-title").textContent = dim;
+        document.getElementById("topic-modal-def").textContent = `${ch.summary} ${ch.analogy}`;
+        document.getElementById("topic-modal-mech").textContent = ch.trap;
+        document.getElementById("topic-modal-ind").textContent = ch.sop;
+
+        const modal = document.getElementById("topic-modal-backdrop");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      };
+
+      window.__closeTOC = function () {
+        document.getElementById("toc-drawer-backdrop").classList.add("hidden");
+      };
+
+      window.__selectSearchResult = function (target) {
+        document.getElementById("search-results-dropdown").classList.add("hidden");
+        window.__labJump(target);
+      };
+
+      document.getElementById("btn-open-book").addEventListener("click", () => openBook("atlas-1"));
+      document.getElementById("btn-resume-book").addEventListener("click", () => openBook(appState.currentPage));
+      document.getElementById("btn-close-book").addEventListener("click", closeBookToCover);
+
+      document.getElementById("btn-prev-page").addEventListener("click", () => stepPage(-1));
+      document.getElementById("btn-next-page").addEventListener("click", () => stepPage(1));
+
+      document.getElementById("btn-goto-atlas1").addEventListener("click", () => window.__labJump("atlas-1"));
+      document.getElementById("btn-goto-atlas2").addEventListener("click", () => window.__labJump("atlas-2"));
+      document.getElementById("btn-goto-atlas3").addEventListener("click", () => window.__labJump("atlas-3"));
+
+      document.getElementById("btn-toggle-bookmark").addEventListener("click", () => {
+        appState.bookmarkedPage = appState.bookmarkedPage === appState.currentPage ? null : appState.currentPage;
+        saveState();
+        updateNavigationChrome();
+      });
+
+      document.getElementById("btn-open-toc").addEventListener("click", () => {
+        renderTOCDrawer();
+        document.getElementById("toc-drawer-backdrop").classList.remove("hidden");
+      });
+      document.getElementById("btn-close-toc").addEventListener("click", window.__closeTOC);
+      document.getElementById("toc-backdrop-clickarea").addEventListener("click", window.__closeTOC);
+
+      document.getElementById("toc-filter-input").addEventListener("input", e => {
+        appState.tocQuery = e.target.value;
+        renderTOCDrawer();
+      });
+
+      document.querySelectorAll(".toc-arc-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".toc-arc-btn").forEach(b => {
+            b.className = "toc-arc-btn py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 font-mono-code text-[11px] cursor-pointer";
+          });
+          btn.className = "toc-arc-btn py-1 rounded-lg bg-amber-500 text-slate-950 font-mono-code text-[11px] font-bold cursor-pointer";
+          appState.tocArcFilter = btn.getAttribute("data-toc-arc");
+          renderTOCDrawer();
+        });
+      });
+
+      document.querySelectorAll(".toc-jump-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          window.__labJump(btn.getAttribute("data-jump-page"));
+          window.__closeTOC();
+        });
+      });
+
+      document.getElementById("btn-jump-bookmark").addEventListener("click", () => {
+        if (appState.bookmarkedPage) {
+          window.__labJump(appState.bookmarkedPage);
+          window.__closeTOC();
+        }
+      });
+
+      const searchInput = document.getElementById("global-search-input");
+      searchInput.addEventListener("input", e => handleInstantSearch(e.target.value));
+      document.getElementById("btn-clear-search").addEventListener("click", () => {
+        searchInput.value = "";
+        handleInstantSearch("");
+      });
+
+      function closeTopicModal() {
+        const modal = document.getElementById("topic-modal-backdrop");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+      document.getElementById("btn-close-topic-modal").addEventListener("click", closeTopicModal);
+      document.getElementById("btn-done-topic-modal").addEventListener("click", closeTopicModal);
+      document.getElementById("topic-modal-backdrop").addEventListener("click", e => {
+        if (e.target.id === "topic-modal-backdrop") closeTopicModal();
+      });
+
+      document.querySelectorAll(".theme-btn").forEach(btn => {
+        btn.addEventListener("click", () => applyTheme(btn.getAttribute("data-theme-btn")));
+      });
+
+      document.addEventListener("keydown", e => {
+        if (!appState.isOpen) return;
+        const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+
+        if (e.key === "ArrowRight") stepPage(1);
+        else if (e.key === "ArrowLeft") stepPage(-1);
+        else if (e.key === "Escape") {
+          closeTopicModal();
+          window.__closeTOC();
+        }
+      });
+
+      let touchStartX = 0, touchStartY = 0;
+      const spreadContainer = document.getElementById("book-spread-container");
+      spreadContainer.addEventListener("touchstart", e => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+      }, { passive: true });
+      spreadContainer.addEventListener("touchend", e => {
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        const dy = e.changedTouches[0].screenY - touchStartY;
+        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          stepPage(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+
+      window.onload = function () {
+        applyTheme(appState.theme || "ivory");
+        updateResumeButton();
+        updateProgressUI();
+      };
+    })();
+  </script>
+</body>
+</html>
