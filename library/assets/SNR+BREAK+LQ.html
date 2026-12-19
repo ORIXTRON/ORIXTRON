@@ -1,0 +1,2723 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORIXTRON — The Liquidity Alchemist | SBR × Trend Line × LQ (XAUUSD 15m)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel, Playfair Display, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & THEME SYSTEM (IVORY PAPER, SEPIA ARCHIVE, NIGHT INTEL)
+       ========================================================================== */
+    :root {
+      --desk-bg: radial-gradient(circle at 50% 25%, #1d283a 0%, #0b101b 75%, #060911 100%);
+      --paper-left: linear-gradient(90deg, #f3ece0 0%, #faf6ee 12%, #fcf9f2 94%, #ebe2d3 100%);
+      --paper-right: linear-gradient(270deg, #f3ece0 0%, #faf6ee 12%, #fcf9f2 94%, #e8decb 100%);
+      --paper-card: rgba(255, 252, 245, 0.9);
+      --paper-card-hover: #ffffff;
+      --ink-primary: #1a1816;
+      --ink-secondary: #4a453e;
+      --ink-muted: #787166;
+      --border-subtle: rgba(166, 138, 86, 0.28);
+      --border-strong: rgba(166, 138, 86, 0.58);
+      --accent-gold: #b48628;
+      --accent-gold-soft: rgba(180, 134, 40, 0.12);
+      --spine-shadow: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(20,15,10,0.06) 45%, rgba(20,15,10,0.22) 50%, rgba(20,15,10,0.06) 55%, rgba(0,0,0,0) 100%);
+      --page-edge-color: #dfd5c3;
+    }
+
+    body.theme-sepia {
+      --desk-bg: radial-gradient(circle at 50% 25%, #2b2118 0%, #17110c 75%, #0d0906 100%);
+      --paper-left: linear-gradient(90deg, #e2d2b5 0%, #efe3cc 12%, #f3e8d3 94%, #d8c5a3 100%);
+      --paper-right: linear-gradient(270deg, #e2d2b5 0%, #efe3cc 12%, #f3e8d3 94%, #d4c09c 100%);
+      --paper-card: rgba(246, 236, 217, 0.9);
+      --paper-card-hover: #fbf3e4;
+      --ink-primary: #291d12;
+      --ink-secondary: #54412e;
+      --ink-muted: #7d664f;
+      --border-subtle: rgba(138, 98, 48, 0.3);
+      --border-strong: rgba(138, 98, 48, 0.6);
+      --accent-gold: #96631c;
+      --accent-gold-soft: rgba(150, 99, 28, 0.14);
+      --spine-shadow: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(35,20,5,0.08) 45%, rgba(35,20,5,0.28) 50%, rgba(35,20,5,0.08) 55%, rgba(0,0,0,0) 100%);
+      --page-edge-color: #cbb692;
+    }
+
+    body.theme-night {
+      --desk-bg: radial-gradient(circle at 50% 25%, #131c31 0%, #070b14 75%, #04060b 100%);
+      --paper-left: linear-gradient(90deg, #0e1525 0%, #131c30 12%, #162036 94%, #0b111e 100%);
+      --paper-right: linear-gradient(270deg, #0e1525 0%, #131c30 12%, #162036 94%, #0a0f1c 100%);
+      --paper-card: rgba(24, 35, 58, 0.9);
+      --paper-card-hover: #1e2c49;
+      --ink-primary: #f1f5f9;
+      --ink-secondary: #cbd5e1;
+      --ink-muted: #8494ad;
+      --border-subtle: rgba(212, 175, 55, 0.24);
+      --border-strong: rgba(212, 175, 55, 0.52);
+      --accent-gold: #e5b94c;
+      --accent-gold-soft: rgba(229, 185, 76, 0.14);
+      --spine-shadow: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.25) 45%, rgba(0,0,0,0.65) 50%, rgba(0,0,0,0.25) 55%, rgba(0,0,0,0) 100%);
+      --page-edge-color: #1e293b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--desk-bg);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.5s ease;
+    }
+
+    .font-display { font-family: 'Cinzel', serif; }
+    .font-serif-editorial { font-family: 'Playfair Display', serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+
+    /* ==========================================================================
+       2. GOLD FOIL EMBOSSED TYPOGRAPHY & LEATHER COVER
+       ========================================================================== */
+    .gold-foil-text {
+      background: linear-gradient(135deg, #b8892a 0%, #f5df96 28%, #d4af37 52%, #fff3c4 75%, #9c711c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.65));
+    }
+
+    .gold-foil-border {
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      box-shadow:
+        inset 0 0 18px rgba(212, 175, 55, 0.12),
+        0 0 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .publisher-imprint {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(6, 10, 18, 0.92) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 243, 196, 0.22),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.85),
+        0 4px 14px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .publisher-imprint::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -120%;
+      width: 75%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 243, 196, 0.25), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.75s ease;
+      pointer-events: none;
+    }
+
+    .publisher-imprint:hover {
+      border-color: rgba(245, 223, 150, 0.8);
+      box-shadow: inset 0 1px 0 rgba(255, 243, 196, 0.35), 0 0 18px rgba(212, 175, 55, 0.28);
+    }
+    .publisher-imprint:hover::after { left: 150%; }
+
+    .leather-cover {
+      background-color: #0b1220;
+      background-image:
+        radial-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0),
+        linear-gradient(145deg, #131f36 0%, #0a101d 55%, #060a12 100%);
+      background-size: 16px 16px, 24px 24px, 100% 100%;
+      background-position: 0 0, 8px 8px, 0 0;
+    }
+
+    /* ==========================================================================
+       3. 3D BOOK COVER STAGE, ANIMATED CREST & SPREAD FLIP
+       ========================================================================== */
+    .book-perspective { perspective: 2400px; }
+
+    .cover-wrapper {
+      transform-style: preserve-3d;
+      transition: transform 1.05s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.8s ease;
+      transform-origin: left center;
+    }
+    .cover-wrapper.is-opening {
+      transform: rotateY(-165deg) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes candlePulse {
+      0%, 100% { transform: scaleY(1); opacity: 0.9; }
+      50% { transform: scaleY(1.14); opacity: 1; }
+    }
+    .orbit-cw { transform-origin: 50px 50px; animation: slowSpin 32s linear infinite; }
+    .pulse-bar { transform-box: fill-box; transform-origin: center; animation: candlePulse 2.6s ease-in-out infinite; }
+
+    .cover-spine-ridge {
+      background: linear-gradient(90deg, #05080f 0%, #1a2844 18%, #090e1a 38%, #18253f 56%, #070b14 82%, rgba(212, 175, 55, 0.35) 98%, #05080f 100%);
+    }
+
+    .gilded-edges-right {
+      background: repeating-linear-gradient(90deg, #d4af37 0px, #f7e49c 1px, #8f6b18 2px, #e5c158 3px);
+    }
+
+    .book-hardcover-casing {
+      background: linear-gradient(145deg, #182338 0%, #0b111e 100%);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 28px 65px -12px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    }
+
+    .book-page-left {
+      background: var(--paper-left);
+      color: var(--ink-primary);
+      box-shadow: -6px 0 0 var(--page-edge-color), -11px 2px 0 rgba(0, 0, 0, 0.14), -12px 0 0 var(--page-edge-color);
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    .book-page-right {
+      background: var(--paper-right);
+      color: var(--ink-primary);
+      box-shadow: 6px 0 0 var(--page-edge-color), 11px 2px 0 rgba(0, 0, 0, 0.14), 12px 0 0 var(--page-edge-color);
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    .paper-texture::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.25;
+      background-image: radial-gradient(rgba(140, 120, 90, 0.15) 0.75px, transparent 0.75px);
+      background-size: 14px 14px;
+      border-radius: inherit;
+    }
+
+    .book-spine-center { background: var(--spine-shadow); pointer-events: none; }
+
+    .page-flip-leaf {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 50%;
+      z-index: 35;
+      pointer-events: none;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      border-radius: 0.75rem;
+      display: none;
+    }
+    .page-flip-leaf.flip-next {
+      display: block; right: 0;
+      transform-origin: left center;
+      background: var(--paper-right);
+      border-left: 1px solid var(--border-strong);
+      box-shadow: -18px 0 38px rgba(0, 0, 0, 0.32);
+      animation: flipForward 0.58s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+    }
+    .page-flip-leaf.flip-prev {
+      display: block; left: 0;
+      transform-origin: right center;
+      background: var(--paper-left);
+      border-right: 1px solid var(--border-strong);
+      box-shadow: 18px 0 38px rgba(0, 0, 0, 0.32);
+      animation: flipBackward 0.58s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+    }
+
+    @keyframes flipForward {
+      0% { transform: rotateY(0deg); filter: brightness(1); }
+      45% { filter: brightness(0.9); }
+      100% { transform: rotateY(-178deg); filter: brightness(0.8); opacity: 0.12; }
+    }
+    @keyframes flipBackward {
+      0% { transform: rotateY(0deg); filter: brightness(1); }
+      45% { filter: brightness(0.9); }
+      100% { transform: rotateY(178deg); filter: brightness(0.8); opacity: 0.12; }
+    }
+
+    .bookmark-ribbon {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease;
+    }
+    .bookmark-ribbon:hover { transform: translateY(4px); }
+
+    .page-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .page-scroll::-webkit-scrollbar-track { background: transparent; }
+    .page-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 9999px; }
+
+    .content-reveal { animation: contentFadeIn 0.36s ease-out; }
+    @keyframes contentFadeIn {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .formula-box {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.94) 0%, rgba(20, 34, 62, 0.96) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      color: #f8fafc;
+    }
+
+    input[type="range"].replay-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"].replay-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #e5b94c;
+      border: 2px solid #0f172a;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1023px) {
+      .book-page-left, .book-page-right { box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35); }
+      .page-flip-leaf { width: 100%; }
+    }
+  </style>
+</head>
+<body class="theme-ivory antialiased selection:bg-amber-500/30">
+
+  <!-- ========================================================================
+       STAGE 1: 3D INTERACTIVE HARDCOVER BOOK COVER
+       ======================================================================== -->
+  <section id="cover-stage" class="min-h-screen flex items-center justify-center p-4 sm:p-6 md:p-10 book-perspective relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+      <div class="w-[560px] h-[560px] rounded-full bg-amber-500/10 blur-[130px]"></div>
+      <div class="w-[340px] h-[340px] rounded-full bg-sky-500/10 blur-[100px] translate-x-24 -translate-y-16"></div>
+    </div>
+
+    <div id="book-cover-card" class="cover-wrapper relative w-full max-w-[680px] rounded-r-2xl rounded-l-md leather-cover gold-foil-border shadow-[0_35px_90px_rgba(0,0,0,0.88)] overflow-hidden flex">
+      <!-- Realistic Book Spine Ridge -->
+      <div class="w-6 sm:w-9 shrink-0 cover-spine-ridge border-r border-amber-500/30 relative flex flex-col justify-between py-8 items-center">
+        <span class="w-4 h-[2px] bg-amber-400/50"></span>
+        <span class="w-4 h-[2px] bg-amber-400/50"></span>
+        <span class="font-mono-code text-[9px] tracking-[0.22em] text-amber-300/60 -rotate-90 whitespace-nowrap">ORIXTRON • XAUUSD 15M • SBR × TL × LQ</span>
+        <span class="w-4 h-[2px] bg-amber-400/50"></span>
+        <span class="w-4 h-[2px] bg-amber-400/50"></span>
+      </div>
+
+      <!-- Main Front Cover Board -->
+      <div class="flex-1 p-5 sm:p-9 md:p-11 relative flex flex-col justify-between min-h-[660px] sm:min-h-[740px]">
+        <div class="pointer-events-none absolute inset-3 sm:inset-5 border border-amber-400/35 rounded-lg"></div>
+        <div class="pointer-events-none absolute inset-4 sm:inset-6 border border-amber-400/15 rounded-md"></div>
+
+        <!-- Corner Ornaments -->
+        <svg class="pointer-events-none absolute top-4 left-4 sm:top-6 sm:left-6 w-8 h-8 text-amber-400/70" viewBox="0 0 32 32" fill="none">
+          <path d="M2 24V2H24M2 10H10V2" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="6" cy="6" r="1.5" fill="currentColor"/>
+        </svg>
+        <svg class="pointer-events-none absolute top-4 right-4 sm:top-6 sm:right-6 w-8 h-8 text-amber-400/70 rotate-90" viewBox="0 0 32 32" fill="none">
+          <path d="M2 24V2H24M2 10H10V2" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="6" cy="6" r="1.5" fill="currentColor"/>
+        </svg>
+        <svg class="pointer-events-none absolute bottom-4 left-4 sm:bottom-6 sm:left-6 w-8 h-8 text-amber-400/70 -rotate-90" viewBox="0 0 32 32" fill="none">
+          <path d="M2 24V2H24M2 10H10V2" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="6" cy="6" r="1.5" fill="currentColor"/>
+        </svg>
+        <svg class="pointer-events-none absolute bottom-4 right-4 sm:bottom-6 sm:right-6 w-8 h-8 text-amber-400/70 rotate-180" viewBox="0 0 32 32" fill="none">
+          <path d="M2 24V2H24M2 10H10V2" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="6" cy="6" r="1.5" fill="currentColor"/>
+        </svg>
+
+        <!-- Top Institutional Crest & Badge -->
+        <div class="relative z-10 text-center pt-2">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-amber-400/40 bg-amber-500/10 mb-5">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+            <span class="font-mono-code text-[10px] sm:text-xs tracking-[0.2em] text-amber-200 uppercase">
+              XAUUSD • 15M • SBR • TREND LINE • LQ
+            </span>
+          </div>
+
+          <!-- Animated Candlestick + Liquidity Confluence Crest -->
+          <div class="mx-auto w-24 h-24 sm:w-28 sm:h-28 mb-4 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_4px_14px_rgba(212,175,55,0.42)]">
+              <defs>
+                <linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f7e49c"/>
+                  <stop offset="50%" stop-color="#d4af37"/>
+                  <stop offset="100%" stop-color="#8f6b18"/>
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="44" fill="none" stroke="url(#crestGold)" stroke-width="1.2" stroke-dasharray="3 3" class="orbit-cw"/>
+              <circle cx="50" cy="50" r="36" fill="rgba(15,23,42,0.55)" stroke="url(#crestGold)" stroke-width="1.3"/>
+              <!-- Descending Trend Line -->
+              <line x1="25" y1="27" x2="77" y2="42" stroke="#38bdf8" stroke-width="1.5"/>
+              <!-- SBR Horizontal -->
+              <line x1="22" y1="45" x2="78" y2="45" stroke="url(#crestGold)" stroke-width="1.3" stroke-dasharray="3 2"/>
+              <!-- Stylized Candles mimicking the setup -->
+              <line x1="30" y1="68" x2="30" y2="28" stroke="url(#crestGold)" stroke-width="1.2"/>
+              <rect x="27.5" y="34" width="5" height="24" fill="#f5df96" rx="0.8" class="pulse-bar"/>
+              <line x1="42" y1="54" x2="42" y2="33" stroke="url(#crestGold)" stroke-width="1.2"/>
+              <rect x="39.5" y="37" width="5" height="12" fill="#0f172a" stroke="#d4af37" stroke-width="1" rx="0.8"/>
+              <line x1="56" y1="58" x2="56" y2="37" stroke="url(#crestGold)" stroke-width="1.2"/>
+              <rect x="53.5" y="42" width="5" height="12" fill="#f5df96" rx="0.8"/>
+              <line x1="68" y1="41" x2="68" y2="75" stroke="#f43f5e" stroke-width="1.4"/>
+              <rect x="65.5" y="46" width="5" height="23" fill="#e11d48" rx="0.8" class="pulse-bar"/>
+              <!-- LQ Bottom Line -->
+              <line x1="24" y1="74" x2="76" y2="74" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 2"/>
+            </svg>
+          </div>
+
+          <p class="font-mono-code text-xs tracking-[0.28em] text-amber-400/90 uppercase mb-2">
+            ORIXTRON — MONOGRAF STRATEGI EKSEKUSI
+          </p>
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-wider gold-foil-text leading-tight">
+            THE LIQUIDITY ALCHEMIST
+          </h1>
+          <p class="font-mono-code text-xs sm:text-sm tracking-[0.16em] text-sky-300/90 uppercase mt-2">
+            SBR × TREND LINE × LQ — ANATOMI XAUUSD 15M
+          </p>
+          <div class="w-36 h-[1.5px] mx-auto my-3.5 bg-gradient-to-r from-transparent via-amber-400 to-transparent"></div>
+          <p class="font-serif-editorial italic text-sm sm:text-base text-amber-100/90 max-w-lg mx-auto leading-relaxed">
+            “Presisi eksekusi lahir saat struktur harga (SBR), kemiringan momentum (Trend Line), dan magnet likuiditas (LQ) bertemu di satu titik risiko terkendali.”
+          </p>
+        </div>
+
+        <!-- Middle 4-Metric Gold Embossed Grid -->
+        <div class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 my-5">
+          <div class="rounded-xl border border-amber-400/30 bg-slate-950/65 p-3 text-center backdrop-blur-sm">
+            <div class="font-display text-xl sm:text-2xl font-bold text-amber-300">12</div>
+            <div class="text-[11px] text-slate-300 font-medium mt-0.5">Bab Bedah</div>
+          </div>
+          <div class="rounded-xl border border-amber-400/30 bg-slate-950/65 p-3 text-center backdrop-blur-sm">
+            <div class="font-display text-xl sm:text-2xl font-bold text-amber-300">4</div>
+            <div class="text-[11px] text-slate-300 font-medium mt-0.5">Tahap Animasi</div>
+          </div>
+          <div class="rounded-xl border border-amber-400/30 bg-slate-950/65 p-3 text-center backdrop-blur-sm">
+            <div class="font-display text-lg sm:text-xl font-bold text-emerald-300 pt-0.5">1:4,44</div>
+            <div class="text-[11px] text-slate-300 font-medium mt-0.5">Rasio R:R</div>
+          </div>
+          <div class="rounded-xl border border-amber-400/30 bg-slate-950/65 p-3 text-center backdrop-blur-sm">
+            <div class="font-display text-lg sm:text-xl font-bold text-sky-300 pt-0.5">Replay</div>
+            <div class="text-[11px] text-slate-300 font-medium mt-0.5">Bar-by-Bar TV</div>
+          </div>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="relative z-10 text-center pb-2">
+          <p class="font-mono-code text-[10px] tracking-[0.16em] text-slate-400 uppercase mb-4">
+            Entry 3.708,52 • SL 3.719,26 • TP 3.660,82 • Pine Script • Kalkulator Lot
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button id="btn-open-book" type="button"
+              class="group w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 font-bold text-sm sm:text-base tracking-wide shadow-[0_10px_30px_rgba(212,175,55,0.4)] hover:shadow-[0_14px_38px_rgba(212,175,55,0.65)] transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5 cursor-pointer">
+              <span>Buka Kitab &amp; Animasi</span>
+              <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+              </svg>
+            </button>
+
+            <button id="btn-resume-book" type="button"
+              class="hidden w-full sm:w-auto px-5 py-3.5 rounded-xl border border-amber-400/50 bg-slate-900/80 text-amber-200 hover:bg-amber-500/15 font-medium text-sm transition-all cursor-pointer">
+              Lanjutkan Terakhir Dibaca
+            </button>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-amber-400/20 flex flex-col items-center justify-center">
+            <div class="publisher-imprint inline-flex items-center gap-2.5 px-5 py-2 rounded-full">
+              <span class="w-1.5 h-1.5 rotate-45 bg-amber-400/80"></span>
+              <span class="font-display text-xs sm:text-sm font-bold tracking-[0.22em] gold-foil-text lowercase">
+                created by orixtron tech.
+              </span>
+              <span class="w-1.5 h-1.5 rotate-45 bg-amber-400/80"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gilded Fore-Edge -->
+      <div class="w-2.5 sm:w-3.5 shrink-0 gilded-edges-right opacity-90"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       STAGE 2: OPEN HARDCOVER BOOK SPREAD
+       ======================================================================== -->
+  <main id="book-workspace" class="hidden min-h-screen flex flex-col justify-between py-3 px-2 sm:px-5 md:px-8 max-w-[1640px] mx-auto">
+
+    <!-- TOP EDITORIAL CONTROL BAR -->
+    <header class="w-full rounded-2xl bg-slate-900/85 backdrop-blur-md border border-amber-500/25 px-3 sm:px-5 py-2.5 mb-3 flex flex-wrap items-center justify-between gap-2.5 shadow-xl">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="btn-open-toc" type="button"
+          class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
+          </svg>
+          <span>Daftar Isi</span>
+        </button>
+
+        <button id="btn-goto-atlas1" type="button"
+          class="hidden md:inline-flex px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition cursor-pointer">
+          Studio Animasi 4-Tahap
+        </button>
+
+        <button id="btn-goto-atlas2" type="button"
+          class="hidden md:inline-flex px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition cursor-pointer">
+          Kamus &amp; Kalkulator Lot
+        </button>
+      </div>
+
+      <!-- Instant Search -->
+      <div class="relative flex-1 max-w-md min-w-[180px]">
+        <div class="relative flex items-center">
+          <svg class="w-4 h-4 text-amber-400/80 absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+          </svg>
+          <input id="global-search-input" type="text" autocomplete="off"
+            placeholder="Cari bab, konsep (SBR, Trend Line, LQ, 3.708,52, R:R)..."
+            class="w-full pl-9 pr-8 py-1.5 sm:py-2 rounded-xl bg-slate-950/80 border border-slate-700 focus:border-amber-400 focus:outline-none text-xs sm:text-sm text-slate-100 placeholder-slate-400 transition" />
+          <button id="btn-clear-search" type="button" class="hidden absolute right-2.5 text-slate-400 hover:text-white text-xs cursor-pointer">✕</button>
+        </div>
+        <div id="search-results-dropdown"
+          class="hidden absolute left-0 right-0 mt-2 max-h-80 overflow-y-auto rounded-xl bg-slate-900 border border-amber-500/40 shadow-2xl z-50 divide-y divide-slate-800">
+        </div>
+      </div>
+
+      <!-- Progress, Theme Switcher & Close -->
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/70 border border-slate-800">
+          <div class="w-16 h-1.5 rounded-full bg-slate-800 overflow-hidden">
+            <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <span id="progress-text" class="font-mono-code text-[11px] text-amber-300 font-semibold">0/12 Bab</span>
+        </div>
+
+        <div class="flex items-center rounded-xl bg-slate-950/80 p-1 border border-slate-800" title="Tema Kertas Bacaan">
+          <button type="button" data-theme-btn="ivory" class="theme-btn px-2 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer bg-amber-500 text-slate-950">Gading</button>
+          <button type="button" data-theme-btn="sepia" class="theme-btn px-2 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer text-slate-300 hover:text-white">Sepia</button>
+          <button type="button" data-theme-btn="night" class="theme-btn px-2 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer text-slate-300 hover:text-white">Malam</button>
+        </div>
+
+        <button id="btn-close-book" type="button" title="Tutup Sampul Buku"
+          class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-amber-300 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- HARDCOVER SPREAD -->
+    <div id="book-spread-container" class="book-perspective relative flex-1 flex items-stretch my-1">
+      <div class="book-hardcover-casing w-full rounded-2xl p-1.5 sm:p-3 md:p-4 relative flex flex-col lg:flex-row gap-3 lg:gap-0 shadow-2xl">
+
+        <!-- Hanging Silk Bookmark Ribbon -->
+        <button id="btn-toggle-bookmark" type="button" title="Pasang / Lepas Pita Pembatas Halaman"
+          class="bookmark-ribbon absolute -top-1 right-8 sm:right-14 z-30 w-7 h-12 bg-red-700 hover:bg-red-600 shadow-lg flex items-start justify-center pt-1.5 text-amber-200 cursor-pointer">
+          <svg id="bookmark-star-icon" class="w-3.5 h-3.5 opacity-60" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+          </svg>
+        </button>
+
+        <!-- 3D Leaf Overlay -->
+        <div id="page-flip-leaf" class="page-flip-leaf"></div>
+
+        <!-- Central Spine Shadow -->
+        <div class="hidden lg:block book-spine-center absolute top-3 bottom-3 left-1/2 -translate-x-1/2 w-12 z-20"></div>
+
+        <!-- LEFT PAGE -->
+        <article id="left-page"
+          class="book-page-left paper-texture relative w-full lg:w-1/2 rounded-xl lg:rounded-r-none lg:rounded-l-xl p-5 sm:p-6 md:p-7 flex flex-col justify-between lg:min-h-[700px] lg:max-h-[80vh] overflow-y-auto page-scroll">
+          <div id="left-page-content" class="relative z-10 flex-1 flex flex-col"></div>
+          <div class="relative z-10 pt-3.5 mt-4 border-t border-[var(--border-subtle)] flex items-center justify-between text-[11px] font-mono-code text-[var(--ink-muted)]">
+            <span id="left-folio-label">ORIXTRON // LIQUIDITY ALCHEMIST</span>
+            <span id="left-page-number">ATLAS I-A</span>
+          </div>
+        </article>
+
+        <!-- RIGHT PAGE -->
+        <article id="right-page"
+          class="book-page-right paper-texture relative w-full lg:w-1/2 rounded-xl lg:rounded-l-none lg:rounded-r-xl p-5 sm:p-6 md:p-7 flex flex-col justify-between lg:min-h-[700px] lg:max-h-[80vh] overflow-y-auto page-scroll">
+          <div id="right-page-content" class="relative z-10 flex-1 flex flex-col"></div>
+          <div class="relative z-10 pt-3.5 mt-4 border-t border-[var(--border-subtle)] flex items-center justify-between text-[11px] font-mono-code text-[var(--ink-muted)]">
+            <span id="right-folio-label">SIMULATOR XAUUSD 15M</span>
+            <span id="right-page-number">ATLAS I-B</span>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <footer class="w-full rounded-2xl bg-slate-900/85 backdrop-blur-md border border-amber-500/25 px-3 sm:px-6 py-2.5 mt-3 flex items-center justify-between gap-3 shadow-xl">
+      <button id="btn-prev-page" type="button"
+        class="px-3.5 sm:px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-100 text-xs sm:text-sm font-semibold flex items-center gap-2 border border-slate-700 transition cursor-pointer">
+        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+        </svg>
+        <span>Sebelumnya</span>
+      </button>
+
+      <div class="flex flex-col sm:flex-row items-center gap-1 sm:gap-3 text-center min-w-0">
+        <span id="footer-page-indicator" class="font-mono-code text-xs sm:text-sm font-semibold text-amber-300 truncate max-w-[260px] sm:max-w-lg">
+          ATLAS I — ANATOMI &amp; ANIMASI 4-TAHAP XAUUSD 15M
+        </span>
+        <span class="hidden md:inline text-[11px] text-slate-400">(Tombol ← / → atau geser layar)</span>
+      </div>
+
+      <button id="btn-next-page" type="button"
+        class="px-3.5 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 disabled:opacity-40 disabled:pointer-events-none text-slate-950 text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md transition cursor-pointer">
+        <span>Berikutnya</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </footer>
+  </main>
+
+  <!-- ========================================================================
+       TABLE OF CONTENTS DRAWER
+       ======================================================================== -->
+  <div id="toc-drawer-backdrop" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex">
+    <aside class="w-full max-w-lg bg-slate-950 border-r border-amber-500/35 h-full flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <p class="font-mono-code text-[10px] tracking-[0.25em] text-amber-400 uppercase">ORIXTRON // INDEKS KITAB</p>
+          <h2 class="font-display text-xl font-bold text-white">Daftar Isi &amp; Empat Pilar Setup</h2>
+        </div>
+        <button id="btn-close-toc" type="button" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-4 bg-slate-900/70 border-b border-slate-800 grid grid-cols-2 gap-2">
+        <button type="button" data-jump-page="atlas-1"
+          class="toc-jump-btn p-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-left transition cursor-pointer">
+          <div class="font-mono-code text-[10px] text-amber-300">ATLAS I</div>
+          <div class="text-xs font-semibold text-white">Studio Animasi 4-Tahap</div>
+        </button>
+        <button type="button" data-jump-page="atlas-2"
+          class="toc-jump-btn p-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-left transition cursor-pointer">
+          <div class="font-mono-code text-[10px] text-amber-300">ATLAS II</div>
+          <div class="text-xs font-semibold text-white">Kamus &amp; Kalkulator Lot</div>
+        </button>
+      </div>
+
+      <div id="drawer-bookmark-banner" class="hidden px-4 py-2.5 bg-red-950/60 border-b border-red-500/30 flex items-center justify-between">
+        <span id="drawer-bookmark-label" class="text-xs text-red-200 font-medium">Pita Pembatas</span>
+        <button id="btn-jump-bookmark" type="button" class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-xs font-semibold cursor-pointer">Buka</button>
+      </div>
+
+      <div id="toc-list-container" class="flex-1 overflow-y-auto p-4 space-y-5 page-scroll"></div>
+    </aside>
+    <div id="toc-backdrop-clickarea" class="flex-1"></div>
+  </div>
+
+  <!-- ========================================================================
+       TOPIC DETAIL MODAL
+       ======================================================================== -->
+  <div id="topic-modal-backdrop" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 items-center justify-center p-4">
+    <div class="w-full max-w-xl rounded-2xl bg-slate-900 border border-amber-400/45 shadow-2xl overflow-hidden content-reveal">
+      <div class="px-6 py-4 bg-gradient-to-r from-slate-950 to-slate-900 border-b border-amber-500/25 flex items-start justify-between gap-4">
+        <div>
+          <span id="topic-modal-badge" class="font-mono-code text-[11px] text-amber-400 uppercase tracking-wider">BAB 01 // KONSEP</span>
+          <h3 id="topic-modal-title" class="font-serif-editorial text-xl sm:text-2xl font-bold text-white mt-0.5">SBR</h3>
+        </div>
+        <button id="btn-close-topic-modal" type="button" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-sm text-slate-200 leading-relaxed">
+        <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+          <div class="font-mono-code text-[11px] text-amber-400 uppercase mb-1">01 // Definisi &amp; Lokasi pada Gambar</div>
+          <p id="topic-modal-def" class="text-slate-200"></p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+          <div class="font-mono-code text-[11px] text-sky-400 uppercase mb-1">02 // Mekanisme Pergerakan Harga</div>
+          <p id="topic-modal-mech" class="text-slate-300"></p>
+        </div>
+        <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-400/30">
+          <div class="font-mono-code text-[11px] text-amber-300 uppercase mb-1">03 // Cara Konfirmasi Eksekusi XAUUSD 15m</div>
+          <p id="topic-modal-ind" class="text-amber-100/90"></p>
+        </div>
+      </div>
+      <div class="px-6 py-3.5 bg-slate-950/80 border-t border-slate-800 flex justify-end">
+        <button id="btn-done-topic-modal" type="button"
+          class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm cursor-pointer">
+          Tutup Kartu
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FULLSCREEN CHART MODAL (PERBESAR ANIMASI)
+       ======================================================================== -->
+  <div id="chart-fullscreen-modal" class="hidden fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex flex-col p-3 sm:p-6">
+    <div class="w-full max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 pb-3 text-white">
+      <div>
+        <div class="font-mono-code text-[10px] tracking-[0.22em] text-amber-400 uppercase">XAUUSD • 15M • FULLSCREEN BAR REPLAY</div>
+        <h3 id="fs-chart-title" class="font-serif-editorial text-lg sm:text-xl font-bold">Animasi 4-Tahap: SBR × Trend Line × LQ × Setup Sell</h3>
+      </div>
+      <button id="btn-close-fs-chart" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold cursor-pointer">
+        ✕ Tutup Fullscreen
+      </button>
+    </div>
+    <div class="w-full max-w-6xl mx-auto flex-1 flex flex-col gap-3 min-h-0">
+      <div id="fs-chart-mount" class="flex-1 min-h-[360px] rounded-2xl border border-amber-400/40 bg-white overflow-hidden relative shadow-2xl">
+        <canvas id="fs-chart-canvas" class="w-full h-full block cursor-crosshair"></canvas>
+      </div>
+      <div id="fs-controls-bar" class="rounded-2xl bg-slate-900 border border-slate-700 p-3 flex flex-wrap items-center justify-between gap-3"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION DATA, EXACT XAUUSD 15M OHLC & INTERACTIVE ANIMATION ENGINE
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. EXACT KEY LEVELS FROM THE 4 UPLOADED SCREENSHOTS (XAUUSD 15m)
+         ---------------------------------------------------------------------- */
+      const SETUP = {
+        symbol: "XAUUSD",
+        name: "Emas / Dollar A.S.",
+        tf: "15m",
+        entry: 3708.52,
+        sl: 3719.26,
+        tp: 3660.82,
+        internalLQ: 3685.50, // Perkiraan sumbu harga pada label LQ tengah
+        livePrice: 3670.23,
+        riskPts: 10.74,      // 3719.26 - 3708.52
+        rewardPts: 47.70,    // 3708.52 - 3660.82
+        runningPts: 38.29,   // 3708.52 - 3670.23
+        rrr: 4.44,           // 47.70 / 10.74
+        rrrTP1: 2.14,        // (3708.52 - 3685.50) / 10.74
+        anchorPeakIdx: 20,   // Puncak wick 3.719,26
+        anchorTouchIdx: 47,  // Sentuhan retest SBR + Trend Line
+        internalLQIdx: 41,   // Swing low tengah ~3.685,50
+        majorLQIdx: 6,       // Swing low utama 3.660,82
+        entryIdx: 47,        // Awal kotak posisi Short
+        liveIdx: 59          // Candle berjalan 3.670,23 (11:45–12:00)
+      };
+
+      /* 60 realistic 15m OHLC candles reconstructing the exact TradingView silhouette:
+         [timeLabel, open, high, low, close, note] */
+      const CANDLES = [
+        ["21:00", 3688.80, 3689.90, 3678.50, 3679.40, "Tekanan jual awal sesi"],
+        ["21:15", 3679.40, 3680.80, 3672.10, 3674.20, "Penurunan mendekati area akumulasi"],
+        ["21:30", 3674.20, 3676.00, 3669.20, 3670.80, "Konsolidasi dasar"],
+        ["21:45", 3670.80, 3675.40, 3668.40, 3674.10, "Respons beli pertama"],
+        ["22:00", 3674.10, 3675.80, 3667.10, 3668.90, "Uji batas bawah range"],
+        ["22:15", 3668.90, 3673.90, 3667.40, 3672.60, "Candle bullish kecil"],
+        ["22:30", 3672.60, 3674.30, 3660.82, 3671.80, "SWING LOW UTAMA — Anchor Major LQ (3.660,82)"],
+        ["22:45", 3671.80, 3675.10, 3669.00, 3673.20, "Rejeksi wick panjang ke atas"],
+        ["23:00", 3673.20, 3677.20, 3668.60, 3670.10, "Sideways penyerapan likuiditas"],
+        ["23:15", 3670.10, 3673.80, 3666.80, 3671.40, "Doji stabilisasi"],
+        ["23:30", 3671.40, 3674.50, 3669.30, 3672.90, "Akumulasi selesai"],
+        ["23:45", 3672.90, 3676.50, 3670.80, 3675.80, "Awal dorongan bullish"],
+        ["18 00:00", 3675.80, 3679.20, 3674.20, 3678.50, "Pembukaan tanggal 18 — momentum naik"],
+        ["00:15", 3678.50, 3682.10, 3677.40, 3680.90, "Breakout mikro"],
+        ["00:30", 3680.90, 3688.50, 3679.80, 3687.60, "Ekspansi bullish kuat"],
+        ["00:45", 3687.60, 3695.40, 3686.50, 3694.80, "Displacement ke atas"],
+        ["01:00", 3694.80, 3704.90, 3693.90, 3703.80, "Menembus level psikologis 3.700"],
+        ["01:15", 3703.80, 3711.20, 3702.60, 3709.40, "Melewati area calon SBR"],
+        ["01:30", 3709.40, 3715.80, 3708.10, 3714.90, "Puncak body pertama"],
+        ["01:45", 3714.90, 3716.40, 3712.80, 3713.40, "Perlambatan dekat pucuk"],
+        ["02:00", 3713.40, 3719.26, 3712.00, 3712.80, "SWING HIGH UTAMA — Anchor SL & Trend Line (3.719,26)"],
+        ["02:15", 3712.80, 3713.90, 3703.80, 3704.60, "Pullback tajam ke dasar box"],
+        ["02:30", 3704.60, 3709.80, 3703.20, 3708.90, "Reaksi beli dari area 3.704"],
+        ["02:45", 3708.90, 3711.30, 3706.50, 3707.10, "Fase distribusi puncak"],
+        ["03:00", 3707.10, 3712.10, 3706.10, 3710.80, "Pengujian ulang batas atas"],
+        ["03:15", 3710.80, 3711.60, 3707.80, 3708.90, "Menempel di garis calon SBR"],
+        ["03:30", 3708.90, 3714.40, 3708.20, 3713.80, "Upaya breakout kedua"],
+        ["03:45", 3713.80, 3715.70, 3709.50, 3710.40, "LOWER HIGH — Bertahan di bawah Trend Line"],
+        ["04:00", 3710.40, 3712.90, 3708.30, 3708.80, "Support 3.708,52 mulai rapuh"],
+        ["04:15", 3708.80, 3710.90, 3707.20, 3709.80, "Candle pertahanan terakhir"],
+        ["04:30", 3709.80, 3711.20, 3704.30, 3704.90, "BREAKDOWN SUPPORT 3.708,52 → Lahir SBR!"],
+        ["04:45", 3704.90, 3705.80, 3699.10, 3699.80, "Konfirmasi jual menembus 3.700"],
+        ["05:00", 3699.80, 3701.20, 3698.40, 3700.10, "Retest kecil area 3.700"],
+        ["05:15", 3700.10, 3700.60, 3694.80, 3695.30, "Lanjutan turun"],
+        ["05:30", 3695.30, 3696.90, 3693.90, 3694.60, "Tekanan bearish stabil"],
+        ["05:45", 3694.60, 3697.80, 3692.20, 3692.90, "Sumbu atas menunjukkan pasokan"],
+        ["06:00", 3692.90, 3693.90, 3688.80, 3689.50, "Menembus 3.690"],
+        ["06:15", 3689.50, 3694.60, 3688.40, 3693.10, "Pantulan sementara"],
+        ["06:30", 3693.10, 3695.00, 3689.00, 3689.80, "Gagal bertahan naik"],
+        ["06:45", 3689.80, 3691.50, 3687.90, 3688.60, "Mengincar dasar sementara"],
+        ["07:00", 3688.60, 3689.70, 3686.80, 3687.60, "Kompresi sebelum pantulan"],
+        ["07:15", 3687.60, 3689.80, 3685.50, 3688.90, "INTERNAL LQ (~3.685,50) — Swing Low Menengah"],
+        ["07:30", 3688.90, 3693.40, 3687.80, 3692.60, "Awal rally retest ke atas"],
+        ["07:45", 3692.60, 3698.60, 3692.00, 3697.90, "Candle putih kuat (Pullback)"],
+        ["08:00", 3697.90, 3702.80, 3697.10, 3701.80, "Mendekati zona SBR"],
+        ["08:15", 3701.80, 3707.90, 3701.20, 3707.10, "Masuk area pasokan"],
+        ["08:30", 3707.10, 3709.60, 3705.90, 3708.50, "Menyentuh garis SBR 3.708,52"],
+        ["08:45", 3708.50, 3712.50, 3707.40, 3708.80, "KONFLUENSI SBR × TREND LINE — Trigger Entry Sell!"],
+        ["09:00", 3708.80, 3710.80, 3703.40, 3703.90, "BEARISH REJECTION — Entry 3.708,52 Terkonfirmasi"],
+        ["09:15", 3703.90, 3704.90, 3697.50, 3698.10, "Akselerasi jual tajam"],
+        ["09:30", 3698.10, 3698.80, 3691.80, 3692.30, "Momentum bearish berlanjut"],
+        ["09:45", 3692.30, 3693.00, 3685.20, 3685.80, "SAPU INTERNAL LQ (~3.685,50) — TP1 Tercapai!"],
+        ["10:00", 3685.80, 3686.50, 3679.60, 3680.40, "Break turun di bawah 3.685"],
+        ["10:15", 3680.40, 3682.10, 3677.10, 3678.20, "Jeda napas jual"],
+        ["10:30", 3678.20, 3679.60, 3676.40, 3677.40, "Sideways dangkal"],
+        ["10:45", 3677.40, 3679.90, 3676.80, 3677.20, "Distribusi mini sebelum lanjut"],
+        ["11:00", 3677.20, 3678.10, 3674.80, 3675.20, "Penembusan lantai mini"],
+        ["11:15", 3675.20, 3675.90, 3671.80, 3672.10, "Mendekati 3.670"],
+        ["11:30", 3672.10, 3673.40, 3670.40, 3671.10, "Candle uji area 3.670"],
+        ["11:45", 3671.10, 3672.60, 3669.90, 3670.23, "HARGA BERJALAN (3.670,23 | +38,29 pts / +3,57R)"]
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. STAGE DEFINITIONS MATCHING THE 4 UPLOADED SCREENSHOTS
+         ---------------------------------------------------------------------- */
+      const STAGES_INFO = [
+        {
+          id: 1,
+          short: "1. SBR",
+          title: "Gambar 1 — Support Become Resistance (SBR)",
+          level: "3.708,52",
+          color: "#e5b94c",
+          desc: "Harga awalnya membentuk area support distribusi di sekitar 3.708,52 sebelum ditembus tajam turun hingga ~3.685,50. Saat harga memantul naik kembali ke 3.708,52, level tersebut berganti peran menjadi resistance kuat (SBR) dan langsung memicu penolakan jual."
+        },
+        {
+          id: 2,
+          short: "2. Trend Line",
+          title: "Gambar 2 — Konfluensi Trend Line Menurun",
+          level: "3.719,26 ↘ 3.712,50",
+          color: "#38bdf8",
+          desc: "Garis tren turun ditarik presisi dari sumbu tertinggi 3.719,26 melewati struktur lower high distribusi. Titik perpanjangan garis tren ini bertemu langsung di zona retest SBR (3.708,52–3.712,50), membentuk konfluensi ganda berprobabilitas tinggi."
+        },
+        {
+          id: 3,
+          short: "3. LQ",
+          title: "Gambar 3 — Internal & Major Liquidity (LQ)",
+          level: "~3.685,50 & 3.660,82",
+          color: "#94a3b8",
+          desc: "Terdapat dua kolam likuiditas (sell-side stop orders): LQ Internal di ayunan bawah menengah (~3.685,50) sebagai target sapuan pertama, dan LQ Mayor/Eksternal di titik asal rally (3.660,82) sebagai magnet utama penurunan."
+        },
+        {
+          id: 4,
+          short: "4. Setup Sell",
+          title: "Gambar 4 — Eksekusi Short, SL, TP & R:R 1:4,44",
+          level: "E: 3.708,52 | SL: 3.719,26 | TP: 3.660,82",
+          color: "#10b981",
+          desc: "Entry Sell ditempatkan tepat di SBR (3.708,52), Stop Loss di atas pucuk struktur (3.719,26 → risiko 10,74 poin), dan Take Profit tepat di Major LQ (3.660,82 → target 47,70 poin, rasio 1:4,44). Pada harga berjalan 3.670,23, posisi mengantongi +38,29 poin (+3,57R)."
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         3. CURRICULUM: 4 PILLARS & 12 CHAPTERS
+         ---------------------------------------------------------------------- */
+      const PILLARS = [
+        { id: "P1", code: "PILAR I", name: "STRUKTUR HARGA & ZONA SBR", level: "GAMBAR 1 • 3.708,52", chapters: [1, 2, 3] },
+        { id: "P2", code: "PILAR II", name: "TREND LINE & KONFLUENSI GANDA", level: "GAMBAR 2 • 3.719,26↘", chapters: [4, 5, 6] },
+        { id: "P3", code: "PILAR III", name: "PETA LIKUIDITAS (LQ) & MAGNET", level: "GAMBAR 3 • 3.685 / 3.660", chapters: [7, 8, 9] },
+        { id: "P4", code: "PILAR IV", name: "EKSEKUSI, RISIKO & SOP JURNAL", level: "GAMBAR 4 • R:R 1:4,44", chapters: [10, 11, 12] }
+      ];
+
+      const DICTIONARY_ITEMS = [
+        { name: "SBR (Support Become Resistance)", cat: "Struktur", price: "3.708,52", desc: "Bekas lantai penyangga harga saat distribusi puncak yang berubah fungsi menjadi atap resistance setelah ditembus turun." },
+        { name: "Trend Line Turun", cat: "Struktur", price: "3.719,26 ↘ 3.712,50", desc: "Garis kemiringan dinamis yang menghubungkan puncak tertinggi (HH) dengan lower high (LH) hingga bertemu titik retest." },
+        { name: "Konfluensi Ganda", cat: "Eksekusi", price: "3.708,52 – 3.712,50", desc: "Tumpukan dua alasan teknikal di satu area harga (SBR horizontal × Trend Line diagonal) sehingga sinyal rejection jauh lebih tajam." },
+        { name: "Internal Liquidity (LQ 1)", cat: "Likuiditas", price: "±3.685,50", desc: "Ayunan bawah menengah antara breakdown pertama dan rally retest; menampung stop loss buyer dini dan menjadi TP1 logis." },
+        { name: "Major / External Liquidity (LQ 2)", cat: "Likuiditas", price: "3.660,82", desc: "Titik terendah asal ledakan rally awal; merupakan magnet likuiditas besar sekaligus lokasi Take Profit utama." },
+        { name: "Entry Price (Short)", cat: "Eksekusi", price: "3.708,52", desc: "Titik masuk posisi jual tepat pada garis SBR setelah candle retest menunjukkan penolakan dari trend line." },
+        { name: "Stop Loss (Invalidasi)", cat: "Risiko", price: "3.719,26", desc: "Diletakkan di atas puncak wick tertinggi struktur; jika tersentuh, skenario bearish resmi batal. Jarak risiko: 10,74 poin." },
+        { name: "Take Profit & R:R", cat: "Risiko", price: "3.660,82 (1:4,44)", desc: "Jarak reward 47,70 poin dibagi risiko 10,74 poin. Harga berjalan 3.670,23 sudah merealisasikan potensi +38,29 poin (+3,57R)." }
+      ];
+
+      const CHAPTERS = [
+        {
+          num: 1, deptId: "P1", stagePreset: 1, zoomRange: [0, 34],
+          title: "IMPULS RALLY & DISTRIBUSI PUNCAK (3.660,82 → 3.719,26)",
+          rule: "Origin Low: 3.660,82  →  Peak Wick: 3.719,26  |  Rentang Impuls: +58,44 poin",
+          topics: ["Asal Rally 3.660,82", "Displacement Bullish", "Puncak Wick 3.719,26", "Area Distribusi Atas", "Lower High Struktur", "Peralihan Momentum"],
+          essay: "Sebelum mencari peluang Sell, kita wajib membaca asal-usul pergerakan. Pada grafik XAUUSD 15m ini, harga sempat menyapu area bawah 3.660,82 lalu meledak naik +58,44 poin tanpa jeda berarti hingga mencetak sumbu tertinggi di 3.719,26. Ketika momentum habis, pembeli tidak lagi mampu menciptakan puncak lebih tinggi—membentuk kotak distribusi sempit di rentang 3.704–3.716.",
+          caseStudy: {
+            title: "Mengapa Tidak Langsung Sell di Puncak 3.719,26?",
+            summary: "Menjual saat candle masih hijau kuat di 3.715–3.719 bersifat spekulatif tanpa konfirmasi. Menunggu harga gagal membuat High baru (LH ~3.715,70) dan menembus lantai distribusi 3.708,52 memastikan penjual benar-benar memegang kendali.",
+            lesson: "Tunggu distribusi selesai dan lantai jebol sebelum merencanakan posisi jual."
+          },
+          pineCode: `//@version=6
+indicator("ORIXTRON Bab 01 — Range Impuls", overlay=true)
+originLow  = 3660.82
+peakHigh   = 3719.26
+rangePts   = peakHigh - originLow
+plot(originLow, "Origin LQ", color=color.gray, style=plot.style_linebr)
+plot(peakHigh,  "Peak SL",   color=color.red,  style=plot.style_linebr)`,
+          practical: [
+            "Tandai swing low asal rally (3.660,82) sebagai referensi likuiditas bawah.",
+            "Tandai wick tertinggi (3.719,26) sebagai batas struktur utama atas.",
+            "Perhatikan apakah muncul sumbu penolakan berulang di kisaran 3.714–3.716."
+          ]
+        },
+        {
+          num: 2, deptId: "P1", stagePreset: 1, zoomRange: [15, 52],
+          title: "SUPPORT BECOME RESISTANCE (SBR) DI LEVEL 3.708,52",
+          rule: "Level Kunci SBR: 3.708,52  |  Fungsi: Support Distribusi → Resistance Retest",
+          topics: ["Garis Horizontal SBR", "Candle Breakdown Valid", "Peran Psikologis SBR", "Retest Bersih vs Fakeout", "Order Tersangkut (Trapped Buyers)", "Penanda Gambar 1"],
+          essay: "Pada Gambar 1, elemen pertama yang ditandai adalah garis horizontal SBR tepat di level 3.708,52. Sebelum breakdown pukul 04:30, area ini berkali-kali menahan penurunan harga. Saat candle bearish menembus bersih ke bawah menuju 3.699 dan 3.685,50, seluruh pembeli yang telat masuk di area 3.708 menjadi terjebak rugi—sehingga saat harga kembali naik (retest), mereka bergegas menutup posisi (impas) bersamaan dengan masuknya penjual baru.",
+          caseStudy: {
+            title: "Peran Tepat Gambar 1 pada XAUUSD 15m",
+            summary: "Garis SBR menghubungkan lantai distribusi pukul 02:30–04:15 tepat ke candle penolakan pukul 08:45–09:00. Tidak ada indikator lag—hanya memori jejak transaksi institusional.",
+            lesson: "Level SBR terbaik adalah lantai yang sempat diuji beberapa kali lalu ditembus dengan body candle tegas."
+          },
+          pineCode: `//@version=6
+indicator("ORIXTRON Bab 02 — Zona SBR", overlay=true)
+sbrLevel = input.float(3708.52, "Level SBR")
+plot(sbrLevel, "SBR 3.708,52", color=color.black, linewidth=2)
+isRetest = high >= sbrLevel and close < sbrLevel
+plotshape(isRetest, title="Retest SBR", style=shape.triangledown, location=location.abovebar, color=color.red, size=size.tiny)`,
+          practical: [
+            "Tarik garis SBR melewati body/close area konsolidasi sebelum breakdown (3.708,52).",
+            "Pastikan penembusan turun menghasilkan candle impuls yang menjauh minimal 1,5× ATR.",
+            "Sabar menunggu harga kembali ke garis SBR alih-alih mengejar harga di bawah."
+          ]
+        },
+        {
+          num: 3, deptId: "P1", stagePreset: 1, zoomRange: [40, 56],
+          title: "ANATOMI RETEST & KONFIRMASI CANDLESTICK REJECTION",
+          rule: "Wick Touch: 3.712,50  |  Close Konfirmasi: 3.703,90  |  Sinyal: Bearish Rejection",
+          topics: ["Dorongan Pullback Cepat", "Wick Atas Panjang", "Bearish Engulfing / Close Bawah", "Volume & Kecepatan Turun", "Menghindari Entry Terlalu Dini", "Disiplin Tunggu Close"],
+          essay: "Banyak trader masuk terlalu dini tepat saat harga menyentuh SBR dengan candle hijau besar. Pada grafik pukul 08:30–09:00 terlihat contoh ideal: candle putih mendorong harga menyentuh 3.712,50 (menyapu mikro-stop di atas 3.708,52), lalu langsung ditutup melemah meninggalkan sumbu atas panjang sebelum diikuti candle hitam besar pukul 09:00.",
+          caseStudy: {
+            title: "Perbedaan Masuk Limit Order vs Konfirmasi Close 15m",
+            summary: "Pending Sell Limit di 3.708,52 memberi harga rata-rata terbaik (R:R 1:4,44), sementara menunggu close bearish di 3.703,90 memangkas risiko whipsaw meski R:R menyusut. Kunci kedua pendekatan tetap sama: SL di atas 3.719,26.",
+            lesson: "Jika masuk lebih awal, kecilkan lot; jika menunggu konfirmasi candle, pastikan reward masih minimal 1:2."
+          },
+          pineCode: `//@version=6
+indicator("ORIXTRON Bab 03 — Bearish Rejection", overlay=true)
+upperWick = high - math.max(open, close)
+body      = math.abs(close - open)
+isReject  = close < open and upperWick >= body * 0.6 and high >= 3708.52
+barcolor(isReject ? color.orange : na)`,
+          practical: [
+            "Amati kecepatan kenaikan pullback: kenaikan yang menabrak atap lalu tertahan mengindikasikan kelelahan.",
+            "Catat apakah close candle 15m kembali berada di bawah 3.708,52.",
+            "Hindari masuk di tengah-tengah tanpa reaksi penolakan di zona kunci."
+          ]
+        },
+        {
+          num: 4, deptId: "P2", stagePreset: 2, zoomRange: [16, 56],
+          title: "MENARIK TREND LINE PRESISI DARI PUNCAK 3.719,26",
+          rule: "Titik A: idx 20 (3.719,26)  ↘  Titik B: idx 47 (3.712,50)  |  Kemiringan: −0,25 pts/bar",
+          topics: ["Aturan 2 Titik Swing", "Wick-to-Wick Anchor", "Lower High Konfirmasi", "Sudut Ideal Trend Line", "Garis Dinamis vs Horizontal", "Penanda Gambar 2"],
+          essay: "Gambar 2 menambahkan senjata kedua: Trend Line menurun. Garis ini dimulai tepat dari pucuk sumbu tertinggi 3.719,26 dan miring ke bawah melewati puncak distribusi kedua (lower high 3.715,70) tepat menuju sumbu candle retest 3.712,50. Ketika garis diagonal ini menahan harga, ia memvalidasi bahwa struktur tren jangka pendek benar-benar sudah berbalik menjadi bearish.",
+          caseStudy: {
+            title: "Konsistensi Menarik Garis Wick-ke-Wick",
+            summary: "Jangan memaksakan garis memotong body candle secara acak hanya supaya tampak rapi. Pada XAUUSD 15m, wick tertinggi 3.719,26 adalah bukti titik batas akhir kekuatan pembeli.",
+            lesson: "Trend line yang objektif menghubungkan ekstrem harga nyata, bukan memotong candle sesuka hati."
+          },
+          pineCode: `//@version=6
+indicator("ORIXTRON Bab 04 — Auto Trend Line", overlay=true)
+var line tl = na
+if barstate.islast
+    tl := line.new(bar_index[39], 3719.26, bar_index[12], 3712.50,
+         extend=extend.right, color=color.black, width=2)`,
+          practical: [
+            "Mulai tarik garis dari pucuk tertinggi absolut sebelum breakdown (3.719,26).",
+            "Pastikan tidak ada body candle besar yang menembus tutup di atas garis tren.",
+            "Perpanjang garis ke kanan untuk memproyeksikan area pertemuan dengan SBR."
+          ]
+        },
+        {
+          num: 5, deptId: "P2", stagePreset: 2, zoomRange: [24, 54],
+          title: "KONFLUENSI GANDA: PERSIMPANGAN SBR × TREND LINE",
+          rule: "Zona Emas = Horizontal (3.708,52) ∩ Diagonal (3.712,50)  |  Lebar Area ±4 poin",
+          topics: ["Sinergi Horizontal × Diagonal", "Pengurangan Sinyal Palsu", "Kepadatan Order Penjual", "Toleransi Buffer Wick", "Filter Setup Kualitas A+", "Kapan Harus Skip"],
+          essay: "Satu garis saja mudah ditembus. Namun ketika garis horizontal SBR (3.708,52) berpotongan dengan garis diagonal Trend Line (3.712,50) di waktu yang sama, dua kubu trader—pemain Price Action horizontal dan pemain Trend Line—menekan tombol Sell secara serentak! Di situlah lahir probabilitas asimetris kualitas A+.",
+          caseStudy: {
+            title: "Mengapa Harga Sempat Menyodok ke 3.712,50 Sebelum Jatuh?",
+            summary: "Toleransi 3–4 poin di antara garis SBR (3.708,52) dan trend line (3.712,50) menjadi ruang bernapas (buffer) bagi sumbu penjemputan likuiditas mikro sebelum penurunan besar dimulai.",
+            lesson: "Jangan menganggap level harga sebagai garis rambut tunggal; perlakukan persimpangan SBR × Trend Line sebagai satu zona sempit."
+          },
+          pineCode: `//@version=6
+indicator("ORIXTRON Bab 05 — Confluence Zone", overlay=true)
+sbrTop = 3712.50
+sbrBot = 3708.52
+pTop = plot(sbrTop, color=color.new(color.blue, 80))
+pBot = plot(sbrBot, color=color.new(color.amber, 80))
+fill(pTop, pBot, color=color.new(color.amber, 85), title="Zona Konfluensi")`,
+          practical: [
+            "Beri skor kualitas setup: SBR (+1), Trend Line (+1), Magnet LQ di bawah (+1).",
+            "Ambil risiko penuh hanya pada setup dengan skor konfluensi 3/3.",
+            "Toleransikan sedikit overshoot sumbu di antara SBR dan Trend Line selama close tetap bearish."
+          ]
+        },
+        {
+          num: 6, deptId: "P2", stagePreset: 2, zoomRange: [18, 59],
+          title: "VALIDASI SUDUT KEMIRINGAN & DETEKSI FAKE BREAKOUT",
+          rule: "Slope Sehat: 15°–35°  |  Invalidasi: Close Candle 15m di atas 3.715–3.719",
+          topics: ["Trend Line Terlalu Curam", "Wick Sweep vs Body Breakout", "Re-claim Struktur", "Percepatan Penurunan", "Menjaga Disiplin Cut Loss", "Evaluasi Timeframe Besar"],
+          essay: "Trend line yang terlalu curam hampir selalu cepat ditembus ke samping. Kemiringan pada grafik XAUUSD 15m ini (−0,25 poin per candle selama 27 bar) sangat proporsional—menunjukkan penurunan terkendali dan ruang retest yang cukup lama. Jika nanti suatu candle menutup tegas di atas trend line dan menembus 3.719,26, itu tanda momentum bearish sudah runtuh.",
+          caseStudy: {
+            title: "Menghindari Perangkap Breakout Palsu pada Jam Berita",
+            summary: "Saat rilis data makro AS atau pembukaan sesi London/New York, harga kerap melonjak beberapa poin menembus trend line dalam 5 menit lalu menutup di bawahnya. Selalu gunakan konfirmasi penutupan candle.",
+            lesson: "Sumbu panjang di luar trend line adalah jejak likuiditas; penutupan body di luar garis adalah perubahan struktur."
+          },
+          pineCode: `//@version=6
+indicator("ORIXTRON Bab 06 — Invalidasi Struktur", overlay=true)
+slLevel = 3719.26
+isInvalid = close > slLevel
+plotshape(isInvalid, "Struktur Batal", shape.xcross, location.abovebar, color.red, size=size.small)`,
+          practical: [
+            "Pastikan jarak antar dua titik sentuhan trend line minimal 10–15 bar agar kemiringan valid.",
+            "Jangan menggeser garis tren ke atas demi 'menyelamatkan' posisi rugi.",
+            "Gunakan timeframe H1 sebagai pengecek tren induk sebelum eksekusi 15m."
+          ]
+        },
+        {
+          num: 7, deptId: "P3", stagePreset: 3, zoomRange: [30, 56],
+          title: "INTERNAL LIQUIDITY (LQ ±3.685,50) SEBAGAI TP1 & BAHAN BAKAR",
+          rule: "Internal LQ: ±3.685,50  |  Jarak dari Entry: 23,02 poin  |  R:R TP1 = 1 : 2,14",
+          topics: ["Penanda LQ Tengah Gambar 3", "Order Stop Loss Pembeli Dini", "Fungsi TP1 / Partial Close", "Breakeven Strategy (BEP)", "Akselerasi Saat LQ Tersapu", "Konfirmasi Kelanjutan"],
+          essay: "Pada Gambar 3 muncul dua garis berlabel LQ (Liquidity). Garis pertama berada tepat di ayunan bawah menengah sekitar 3.685,50. Banyak trader ritel mengira level itu adalah 'support kuat' dan menaruh Stop Loss persis di bawahnya. Bagi pelaku institusional, tumpukan stop loss (order jual otomatis) itulah bahan bakar utama untuk mendorong harga turun lebih cepat.",
+          caseStudy: {
+            title: "Eksekusi Cerdas Saat Harga Menjebol 3.685,50",
+            summary: "Lihat candle pukul 09:45–10:00: begitu level LQ ±3.685,50 tersentuh, harga meluncur mulus turun ke 3.680 tanpa hambatan berarti—menghasilkan rasio aman 1:2,14 bila Anda memilih mengamankan sebagian profit di sini.",
+            lesson: "Internal LQ adalah tempat paling logis untuk mengamankan TP parsial dan menggeser SL ke titik impas (BEP)."
+          },
+          pineCode: `//@version=6
+indicator("ORIXTRON Bab 07 — Internal LQ", overlay=true)
+internalLQ = input.float(3685.50, "Internal LQ")
+plot(internalLQ, "Internal LQ", color=color.gray, style=plot.style_linebr, linewidth=1)
+swept = low < internalLQ and close < internalLQ
+plotshape(swept, "LQ Swept", shape.circle, location.belowbar, color=color.fuchsia, size=size.tiny)`,
+          practical: [
+            "Tandai setiap ayunan bawah signifikan yang terbentuk di tengah tren sebagai Internal LQ.",
+            "Pertimbangkan menutup 30%–50% lot di sekitar 3.685,50 untuk menghilangkan tekanan emosi.",
+            "Geser Stop Loss sisa posisi ke titik entry (3.708,52) hanya setelah candle menutup tegas di bawah Internal LQ."
+          ]
+        },
+        {
+          num: 8, deptId: "P3", stagePreset: 3, zoomRange: [0, 60],
+          title: "MAJOR LIQUIDITY (3.660,82) SEBAGAI TARGET UTAMA",
+          rule: "Major LQ / TP2: 3.660,82  |  Jarak: 47,70 poin  |  R:R Penuh = 1 : 4,44",
+          topics: ["Penanda LQ Bawah Gambar 3", "Low Asal Rally (22:30)", "Magnet Harga Jarak Jauh", "Posisi Running 3.670,23", "Waspada Reaksi V-Shape", "Menutup Sebelum Sweep?"],
+          essay: "Garis LQ kedua yang memanjang dari kiri pukul 22:30 hingga sisi kanan layar berada di angka presisi 3.660,82. Level ini adalah titik awal seluruh rally besar tadi malam—di mana tersimpan konsentrasi order stop loss terbesar di sisi bawah grafik 15m. Oleh karena itu, harga bertindak bagai tertarik magnet: pada Gambar 4, XAUUSD sudah turun hingga 3.670,23 (hanya berjarak ~9,41 poin dari target akhir).",
+          caseStudy: {
+            title: "Kenapa Menempatkan TP Persis di 3.660,82 (Atau Sedikit di Atasnya)?",
+            summary: "Saat menyapu Major LQ 3.660,82, harga sangat sering memantul tajam kembali ke atas. Menempatkan TP tepat di garis LQ atau 0,5–1 poin di atasnya (3.661,50) mencegah gagal tersentuh akibat spread broker.",
+            lesson: "Biarkan Major LQ menarik harga ke TP Anda—jangan serakah berharap harga langsung terjun bebas menembusnya tanpa koreksi."
+          },
+          pineCode: `//@version=6
+indicator("ORIXTRON Bab 08 — Major LQ Target", overlay=true)
+majorLQ = 3660.82
+entry   = 3708.52
+distPts = entry - majorLQ
+plot(majorLQ, "TP / Major LQ", color=color.green, linewidth=2)`,
+          practical: [
+            "Tarik garis LQ Mayor dari titik terendah signifikan yang memulai impuls naik sebelumnya.",
+            "Perhitungkan spread XAUUSD agar order TP tereksekusi mulus sedikit sebelum pantulan terjadi.",
+            "Pada kondisi running +38,29 poin (3.670,23), hindari membuka sell baru mengejar target tersisa 9 poin."
+          ]
+        },
+        {
+          num: 9, deptId: "P3", stagePreset: 3, zoomRange: [42, 60],
+          title: "MEKANISME INDUCEMENT & SWEEP LIKUIDITAS INSTITUSIONAL",
+          rule: "Inducement = Jebakan Entry Dini  |  Target = Sapuan Bersih Bawah Struktur",
+          topics: ["Psikologi Ritel di 3.685,50", "Jebakan Pantulan Mini", "Konsolidasi 3.677–3.680", "Stop Hunt vs Breakdown", "Urutan Eksekusi Smart Money", "Ketenangan Saat Retracement"],
+          essay: "Mengapa harga tidak langsung jatuh lurus dari 3.708,52 ke 3.660,82 tanpa berhenti? Pasar berhenti sejenak di 3.677–3.680 sekitar pukul 10:15–11:00 untuk mengundang pembeli agresif yang mengira harga sudah terlalu murah ('oversold'). Begitu likuiditas beli baru terkumpul dan stop loss mereka terpasang di bawah 3.676, tekanan jual kembali menghantam turun menuju 3.670,23.",
+          caseStudy: {
+            title: "Membaca Jeda Sideways Mini (10:15–11:00) Tanpa Panik",
+            summary: "Trader yang tidak paham likuiditas sering buru-buru menutup posisi Sell di 3.678 karena takut harga berbalik. Padahal selama tidak ada perubahan struktur naik yang menembus 3.685,50 kembali, jeda tersebut hanyalah pengisian ulang tenaga.",
+            lesson: "Sideways kecil di dekat target adalah re-akumulasi tekanan jual, bukan sinyal langsung berbalik arah."
+          },
+          pineCode: `//@version=6
+indicator("ORIXTRON Bab 09 — Liquidity Pause Box", overlay=true)
+inPause = time >= timestamp(2026,12,18,10,15) and time <= timestamp(2026,12,18,11,00)
+bgcolor(inPause ? color.new(color.purple, 90) : na)`,
+          practical: [
+            "Selama harga tertahan di bawah level LQ yang baru dijebol (3.685,50), bias jual tetap utuh.",
+            "Jangan memindahkan Stop Loss melebar ketika melihat jeda sideways kecil.",
+            "Amati apakah candle merah tetap menutup lebih rendah daripada candle hijau penahan."
+          ]
+        },
+        {
+          num: 10, deptId: "P4", stagePreset: 4, zoomRange: [15, 60],
+          title: "SETUP SHORT POSITION: ENTRY 3.708,52 | SL 3.719,26 | TP 3.660,82",
+          rule: "Risk = 10,74 pts (−0,29%)  |  Reward = 47,70 pts (+1,29%)  |  R:R = 1 : 4,44",
+          topics: ["Anatomi Kotak Short Gambar 4", "Alasan Presisi SL 3.719,26", "Alasan Presisi TP 3.660,82", "Status Berjalan 3.670,23", "Nilai Moneter Per Lot XAUUSD", "Cek Kalkulator Atlas II"],
+          essay: "Gambar 4 menyatukan seluruh kepingan teka-teki ke dalam satu alat *Short Position Tool* TradingView yang bersih: kotak risiko abu-abu terang di atas membentang dari 3.708,52 ke 3.719,26 (10,74 poin), sedangkan kotak reward abu-abu gelap di bawah membentang jauh ke 3.660,82 (47,70 poin). Dengan rasio 1 : 4,44, Anda secara matematis cukup benar 1 kali dari 4 percobaan untuk tetap meraih profit positif bersih!",
+          caseStudy: {
+            title: "Simulasi Modal $1.000 & Risiko Disiplin 1% ($10)",
+            summary: "Pada XAUUSD (1 lot standar = 100 oz), pergerakan 10,74 poin bernilai $1.074/lot. Dengan lot mikro 0,01 lot, risiko SL adalah $10,74 (~1%) dan potensi keuntungan di TP 3.660,82 mencapai $47,70 (+4,77%).",
+            lesson: "Ukur ukuran lot berdasarkan jarak SL Anda (10,74 poin), bukan menebak lot tetap setiap transaksi."
+          },
+          pineCode: `//@version=6
+strategy("ORIXTRON Bab 10 — Short Setup Replay", overlay=true)
+entryP = 3708.52, slP = 3719.26, tpP = 3660.82
+risk   = slP - entryP        // 10.74 pts
+reward = entryP - tpP        // 47.70 pts
+rrr    = reward / risk       // 4.44
+if bar_index == 48
+    strategy.entry("SELL_SBR", strategy.short)
+    strategy.exit("EXIT_LQ", "SELL_SBR", stop=slP, limit=tpP)`,
+          practical: [
+            "Gunakan tab Kalkulator Lot di Atlas II untuk menghitung ukuran lot sesuai saldo akun Anda.",
+            "Pasang SL keras (hard stop) di 3.719,26 segera saat order masuk.",
+            "Jangan pernah menghapus SL demi berharap harga kembali turun."
+          ]
+        },
+        {
+          num: 11, deptId: "P4", stagePreset: 4, zoomRange: [44, 60],
+          title: "MANAJEMEN RISIKO, EXPECTANCY & STRATEGI PARTIAL TP",
+          rule: "Win Rate Impas (1:4,44) = 18,4%  |  Expectancy = (WR × 4,44) − (1 − WR)",
+          topics: ["Titik Impas Win Rate 18,4%", "Opsi Full TP vs Split 50/50", "Aturan Trailing Stop Struktur", "Risiko Maksimal Harian 2%", "Dampak Spread & Slippage", "Ketenangan Ekuitas"],
+          essay: "Keajaiban matematika di balik rasio R:R 1:4,44 adalah rendahnya ambang impas (*breakeven win rate*). Rumusnya 1 / (1 + 4,44) = 18,4%. Artinya, dengan disiplin menjalankan setup setara kualitas Gambar 4, bahkan tingkat kemenangan 30% saja sudah menghasilkan ekspektasi positif besar (+0,63R per trade rata-rata). Gunakan skema pembagian profit 50% di Internal LQ (3.685,50) dan 50% di Major LQ (3.660,82) bila ingin kurva ekuitas yang lebih halus.",
+          caseStudy: {
+            title: "Bandingkan Hasil Full Hold vs Split 50% di TP1",
+            summary: "Full Hold memberi +4,44R saat kena TP2. Skema Split (50% TP1 di +2,14R, 50% TP2 di +4,44R) memberi rata-rata +3,29R tetapi mengunci keuntungan nyata lebih awal dan menggeser sisa risiko menjadi nol.",
+            lesson: "Pilih skema keluar yang paling sanggup Anda jalankan secara konsisten tanpa gemetar."
+          },
+          pineCode: `//@version=6
+indicator("ORIXTRON Bab 11 — Expectancy Calc", overlay=false)
+wr  = input.float(0.35, "Win Rate (0-1)")
+rrr = input.float(4.44, "Risk:Reward")
+expectancy = (wr * rrr) - (1 - wr)
+plot(expectancy, "Expectancy (R)", color=color.green)`,
+          practical: [
+            "Batasi risiko per transaksi maksimal 1%–2% dari total ekuitas.",
+            "Catat rasio R aktual pada jurnal (misalnya +3,57R jika ditutup manual di 3.670,23).",
+            "Jika rugi 2 kali beruntun dalam satu hari, istirahat hingga sesi perdagangan berikutnya."
+          ]
+        },
+        {
+          num: 12, deptId: "P4", stagePreset: 4, zoomRange: [0, 60],
+          title: "SOP REPLIKASI, JURNAL AUDIT & PSIKOLOGI HOLDING",
+          rule: "Checklist 4-Langkah: ① Struktur/SBR → ② Trend Line → ③ Peta LQ → ④ Risiko Terukur",
+          topics: ["Checklist Pra-Entry", "Membedakan Setup A+ vs C", "Jebakan Close Dini", "Screenshot Sebelum & Sesudah", "Audit Bulanan 20 Sampel", "Disiplin Seorang Alchemist"],
+          essay: "Satu transaksi profit besar tidak berarti apa-apa jika tidak bisa diulang. Tujuan utama kitab ini adalah membekukan proses visual di balik keempat tangkapan layar Anda menjadi SOP (Standar Operasional Prosedur) yang mekanis: temukan struktur distribusi dan **SBR**, konfirmasi dengan **Trend Line**, pastikan ada magnet **LQ** dengan R:R minimal 1:2,5, lalu hitung risiko sebelum menekan tombol Sell.",
+          caseStudy: {
+            title: "Audit Diri: Apakah Saya Masuk karena Rencana atau FOMO?",
+            summary: "Banyak trader sebenarnya sudah melihat setup bagus seperti XAUUSD 15m ini, namun masuk terlalu awal di tengah jalan atau menutup profit terlalu cepat saat baru +0,5R. Jurnal tertulis sebelum/sesudah menyembuhkan kebiasaan tersebut.",
+            lesson: "Profit konsisten adalah produk sampingan dari pengulangan SOP berkualitas tinggi selama ratusan transaksi."
+          },
+          pineCode: `//@version=6
+indicator("ORIXTRON Bab 12 — SOP Alert Checklist", overlay=true)
+// Verifikasi 4 syarat manual:
+// [1] SBR jelas  [2] Trend Line bertemu  [3] LQ jelas  [4] R:R >= 2.5
+plotchar(true, "SOP Ready", "", location.top)`,
+          practical: [
+            "Sebelum entry, ambil screenshot seperti Gambar 1–4 lalu simpan ke folder jurnal.",
+            "Tulis alasan invalidasi (kenapa posisi harus ditutup rugi di 3.719,26).",
+            "Evaluasi setiap 20 transaksi berdasarkan kepatuhan SOP, bukan semata hasil uang."
+          ]
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         4. STATE & LOCALSTORAGE
+         ---------------------------------------------------------------------- */
+      const STORAGE_KEY = "orixtron_liquidity_alchemist_v1";
+      const PAGE_SEQUENCE = ["atlas-1", "atlas-2", ...CHAPTERS.map(c => c.num)];
+
+      const defaultState = {
+        isOpen: false,
+        currentPage: "atlas-1",
+        activeTab: "theory",
+        completedChapters: [],
+        bookmarkedPage: null,
+        researchChecks: {},
+        researchNotes: {},
+        theme: "ivory",
+        dictFilter: "ALL",
+        // Chart animation state
+        chartStage: 4,          // 1..4 (matches 4 screenshots)
+        chartVisibleBars: 60,   // 1..60
+        chartMonochrome: true,  // true = exact TradingView monochrome from screenshots
+        chartShowAnnotations: true,
+        chartShowProjection: true,
+        chartSpeed: 1,
+        chartPlaying: false,
+        // Lot calculator state
+        calcBalance: 1000,
+        calcRiskPct: 1.0,
+        calcEntry: 3708.52,
+        calcSL: 3719.26,
+        calcTP: 3660.82
+      };
+
+      let appState = loadState();
+      let animTimer = null;
+      let hoverCandleIdx = null;
+      let activeCanvasEl = null;
+      let activeChartCfg = null;
+      let fsOpen = false;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultState };
+          return { ...defaultState, ...JSON.parse(raw) };
+        } catch (e) {
+          return { ...defaultState };
+        }
+      }
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+      }
+
+      /* ----------------------------------------------------------------------
+         5. HELPERS & FORMATTING
+         ---------------------------------------------------------------------- */
+      function fmtPrice(num) {
+        return Number(num).toLocaleString("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      function escapeHTML(str) {
+        return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      function getTopicDetail(ch, topic) {
+        const lexicon = {
+          "Garis Horizontal SBR": {
+            def: "Level 3.708,52 pada Gambar 1 adalah bekas support distribusi yang berubah fungsi menjadi atap resistance (SBR).",
+            mech: "Pembeli yang terjebak saat harga menjebol turun ke 3.685,50 segera menjual di harga impas ketika harga retest ke 3.708,52.",
+            ind: "Pastikan ada reaksi sumbu atas atau candle bearish saat harga menyentuh ulang SBR."
+          },
+          "Trend Line Turun": {
+            def: "Garis diagonal dari puncak wick 3.719,26 ke lower high dan titik retest 3.712,50 (Gambar 2).",
+            mech: "Membatasi upaya pemulihan pembeli dan memvisualisasikan kemiringan tekanan jual dinamis.",
+            ind: "Pertemuan trend line dengan SBR membentuk zona konfluensi ganda yang sangat presisi."
+          },
+          "Penanda LQ Tengah Gambar 3": {
+            def: "Internal Liquidity (±3.685,50), yakni ayunan bawah menengah sebelum pullback ke SBR.",
+            mech: "Dipenuhi order stop loss buyer dini; begitu ditembus, momentum turun terakselerasi cepat.",
+            ind: "Ideal dijadikan TP1 parsial (R:R 1:2,14) atau titik acuan menggeser SL ke Breakeven."
+          },
+          "Penanda LQ Bawah Gambar 3": {
+            def: "Major/External Liquidity tepat di 3.660,82, titik asal seluruh impuls kenaikan tanggal 17–18.",
+            mech: "Menjadi magnet utama karena menyimpan tumpukan order stop loss terbesar di sisi bawah grafik 15m.",
+            ind: "Gunakan sebagai target Take Profit penuh (R:R 1:4,44) atau sedikit di atasnya untuk antisipasi spread."
+          }
+        };
+        if (lexicon[topic]) return lexicon[topic];
+        return {
+          def: `Pada konteks Bab ${String(ch.num).padStart(2, "0")} (${ch.title}), "${topic}" berhubungan langsung dengan aturan utama: ${ch.rule}.`,
+          mech: `Dalam rangkaian 4 gambar XAUUSD 15m, komponen "${topic}" membantu memfilter kapan harga siap berbalik dari zona distribusi 3.708,52–3.712,50 menuju kolam likuiditas bawah.`,
+          ind: `Pastikan "${topic}" tervalidasi pada timeframe 15m dan tetap selaras dengan penempatan SL di 3.719,26 serta TP di 3.660,82.`
+        };
+      }
+
+      /* ----------------------------------------------------------------------
+         6. HIGH-FIDELITY INTERACTIVE TRADINGVIEW CHART CANVAS ENGINE
+         ---------------------------------------------------------------------- */
+      function stopChartReplay() {
+        if (animTimer) {
+          clearInterval(animTimer);
+          animTimer = null;
+        }
+        appState.chartPlaying = false;
+      }
+
+      function renderTradingViewChart(canvas, opts) {
+        if (!canvas) return;
+        const parent = canvas.parentElement;
+        if (!parent) return;
+        const rect = parent.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+
+        const ctx = canvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+        const W = rect.width;
+        const H = rect.height;
+
+        const mono = appState.chartMonochrome;
+        const showAnn = appState.chartShowAnnotations;
+        const stage = opts.stage;             // 1..4
+        const visibleCount = opts.visibleBars; // 1..60
+        const [startIdx, endIdx] = opts.range || [0, 60];
+        const totalSlots = (endIdx - startIdx) + (stage >= 4 ? 7 : 3); // Extra space on right for TP/SL box
+
+        // Colors matching uploaded TradingView screenshots (Mono) or Classic Red/Green
+        const bgCol = mono ? "#ffffff" : "#0b111e";
+        const gridCol = mono ? "rgba(15, 23, 42, 0.06)" : "rgba(148, 163, 184, 0.10)";
+        const textCol = mono ? "#475569" : "#94a3b8";
+        const inkCol = mono ? "#111827" : "#f8fafc";
+        const bullFill = mono ? "#ffffff" : "#10b981";
+        const bullStroke = mono ? "#111827" : "#10b981";
+        const bearFill = mono ? "#4b5563" : "#ef4444";
+        const bearStroke = mono ? "#111827" : "#ef4444";
+
+        // Dynamic price bounds padded like screenshots
+        const padTop = 34;
+        const padBottom = 26;
+        const padLeft = 10;
+        const padRight = 68;
+        const plotW = W - padLeft - padRight;
+        const plotH = H - padTop - padBottom;
+
+        let pMin = Infinity, pMax = -Infinity;
+        for (let i = startIdx; i < Math.min(endIdx, CANDLES.length); i++) {
+          if (CANDLES[i][3] < pMin) pMin = CANDLES[i][3];
+          if (CANDLES[i][2] > pMax) pMax = CANDLES[i][2];
+        }
+        pMin = Math.min(pMin, SETUP.tp - 5);
+        pMax = Math.max(pMax, SETUP.sl + 6);
+        const pSpan = pMax - pMin;
+        const yMin = pMin - pSpan * 0.08;
+        const yMax = pMax + pSpan * 0.14;
+
+        const priceToY = p => padTop + ((yMax - p) / (yMax - yMin)) * plotH;
+        const idxToX = i => padLeft + ((i - startIdx + 0.5) / totalSlots) * plotW;
+        const candleW = Math.max(2.6, Math.min(11, (plotW / totalSlots) * 0.66));
+
+        // Background
+        ctx.fillStyle = bgCol;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle Grid & Price Axis (Right)
+        const step = pSpan > 55 ? 10 : 5;
+        const firstTick = Math.ceil(yMin / step) * step;
+        ctx.font = "500 10px 'JetBrains Mono', monospace";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        for (let p = firstTick; p <= yMax; p += step) {
+          const y = priceToY(p);
+          ctx.strokeStyle = gridCol;
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(padLeft, y); ctx.lineTo(W - padRight, y); ctx.stroke();
+
+          ctx.fillStyle = textCol;
+          ctx.fillText(fmtPrice(p), W - padRight + 6, y);
+        }
+
+        // Time Axis Labels matching screenshot: 21:00, 18, 06:00, 09:00, 12:00
+        const timeTicks = [0, 12, 24, 36, 48, 59];
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        timeTicks.forEach(tIdx => {
+          if (tIdx >= startIdx && tIdx <= endIdx) {
+            const x = idxToX(tIdx);
+            ctx.strokeStyle = gridCol;
+            ctx.beginPath(); ctx.moveTo(x, padTop); ctx.lineTo(x, H - padBottom); ctx.stroke();
+            const label = tIdx === 12 ? "18" : (CANDLES[tIdx] ? CANDLES[tIdx][0].replace("18 ", "") : "");
+            ctx.fillStyle = textCol;
+            ctx.fillText(label, x, H - padBottom + 6);
+          }
+        });
+
+        // Header symbol bar inside canvas matching TradingView screenshots
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        ctx.fillStyle = mono ? "#ca8a04" : "#f59e0b";
+        ctx.beginPath(); ctx.arc(padLeft + 8, 12, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 8px 'Plus Jakarta Sans'";
+        ctx.fillText("Au", padLeft + 3, 8);
+
+        ctx.fillStyle = inkCol;
+        ctx.font = "700 11px 'Plus Jakarta Sans'";
+        ctx.fillText("Emas / Dollar A.S. • XAUUSD 15m", padLeft + 20, 6);
+        const lastIdx = Math.min(visibleCount - 1, CANDLES.length - 1);
+        const curClose = CANDLES[Math.max(0, lastIdx)][4];
+        const chg = curClose - 3693.60;
+        ctx.fillStyle = mono ? "#334155" : (chg >= 0 ? "#34d399" : "#f87171");
+        ctx.font = "500 10px 'JetBrains Mono'";
+        ctx.fillText(`${fmtPrice(curClose)}   ${chg >= 0 ? "+" : ""}${chg.toFixed(2).replace(".", ",")}`, padLeft + 20, 20);
+
+        // Watermark TV style small bottom-left
+        ctx.fillStyle = mono ? "rgba(15,23,42,0.12)" : "rgba(255,255,255,0.12)";
+        ctx.font = "800 16px 'Plus Jakarta Sans'";
+        ctx.fillText("17", padLeft + 4, H - padBottom - 20);
+
+        // STAGE 4: SHORT POSITION RISK/REWARD BOX (drawn behind candles so candle silhouettes stay crisp!)
+        if (stage >= 4 && visibleCount > SETUP.entryIdx) {
+          const boxX1 = idxToX(SETUP.entryIdx);
+          const boxX2 = Math.min(W - padRight, idxToX(Math.min(endIdx + 5, 65)));
+          const boxW = Math.max(20, boxX2 - boxX1);
+          const ySL = priceToY(SETUP.sl);
+          const yEntry = priceToY(SETUP.entry);
+          const yTP = priceToY(SETUP.tp);
+
+          // Upper Risk Box (SL)
+          ctx.fillStyle = mono ? "rgba(148, 163, 184, 0.25)" : "rgba(244, 63, 94, 0.22)";
+          ctx.fillRect(boxX1, ySL, boxW, yEntry - ySL);
+          // Lower Reward Box (TP)
+          ctx.fillStyle = mono ? "rgba(51, 65, 85, 0.56)" : "rgba(16, 185, 129, 0.20)";
+          ctx.fillRect(boxX1, yEntry, boxW, yTP - yEntry);
+
+          // Top SL Line & Bottom TP Line
+          ctx.strokeStyle = mono ? "#475569" : "#f43f5e";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(boxX1, ySL); ctx.lineTo(boxX2, ySL); ctx.stroke();
+
+          ctx.strokeStyle = mono ? "#334155" : "#10b981";
+          ctx.beginPath(); ctx.moveTo(boxX1, yTP); ctx.lineTo(boxX2, yTP); ctx.stroke();
+
+          // Diagonal dashed target line from Entry toward TP matching TradingView tool
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = mono ? "rgba(255,255,255,0.45)" : "rgba(226,232,240,0.4)";
+          ctx.beginPath(); ctx.moveTo(boxX1, yEntry); ctx.lineTo(boxX2, yTP); ctx.stroke();
+          ctx.restore();
+
+          if (showAnn) {
+            ctx.font = "700 9.5px 'JetBrains Mono'";
+            ctx.textAlign = "left";
+            ctx.fillStyle = mono ? "#1e293b" : "#fecdd3";
+            ctx.fillText(`SL ${fmtPrice(SETUP.sl)} (-10,74)`, boxX1 + 6, ySL + 10);
+            ctx.fillStyle = mono ? "#f8fafc" : "#a7f3d0";
+            ctx.fillText(`TP ${fmtPrice(SETUP.tp)} (+47,70 | 1:4,44)`, boxX1 + 6, yTP - 10);
+          }
+        }
+
+        // DRAW CANDLESTICKS
+        const drawEnd = Math.min(endIdx, visibleCount, CANDLES.length);
+        for (let i = startIdx; i < drawEnd; i++) {
+          const [, o, h, l, c] = CANDLES[i];
+          const x = idxToX(i);
+          const isBull = c >= o;
+          const yHigh = priceToY(h);
+          const yLow = priceToY(l);
+          const yOpen = priceToY(o);
+          const yClose = priceToY(c);
+
+          // Highlight hovered candle subtly
+          if (hoverCandleIdx === i) {
+            ctx.fillStyle = mono ? "rgba(234, 179, 8, 0.16)" : "rgba(229, 185, 76, 0.18)";
+            ctx.fillRect(x - candleW * 0.75, padTop, candleW * 1.5, plotH);
+          }
+
+          // Wick
+          ctx.strokeStyle = isBull ? bullStroke : bearStroke;
+          ctx.lineWidth = 1.15;
+          ctx.beginPath(); ctx.moveTo(x, yHigh); ctx.lineTo(x, yLow); ctx.stroke();
+
+          // Body
+          const bodyTop = Math.min(yOpen, yClose);
+          const bodyH = Math.max(1.5, Math.abs(yClose - yOpen));
+          ctx.fillStyle = isBull ? bullFill : bearFill;
+          ctx.fillRect(x - candleW / 2, bodyTop, candleW, bodyH);
+          ctx.strokeStyle = isBull ? bullStroke : bearStroke;
+          ctx.lineWidth = 0.9;
+          ctx.strokeRect(x - candleW / 2, bodyTop, candleW, bodyH);
+        }
+
+        // Live dashed horizontal price line + price badge
+        if (lastIdx >= startIdx && lastIdx < endIdx) {
+          const yCur = priceToY(curClose);
+          ctx.save();
+          ctx.setLineDash([2, 3]);
+          ctx.strokeStyle = mono ? "#64748b" : "#e5b94c";
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(padLeft, yCur); ctx.lineTo(W - padRight, yCur); ctx.stroke();
+          ctx.restore();
+
+          // Badge on right axis
+          ctx.fillStyle = mono ? "#475569" : "#b48628";
+          ctx.fillRect(W - padRight, yCur - 12, padRight - 2, 24);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "700 10px 'JetBrains Mono'";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(fmtPrice(curClose), W - padRight / 2 - 1, yCur - 4);
+          ctx.font = "500 8px 'JetBrains Mono'";
+          ctx.fillText(lastIdx === 59 ? "08:34" : CANDLES[lastIdx][0].slice(-5), W - padRight / 2 - 1, yCur + 6);
+        }
+
+        // STAGE 1: SBR HORIZONTAL LINE (3.708,52)
+        if (stage >= 1 && showAnn && visibleCount >= 30) {
+          const x1 = idxToX(Math.max(startIdx, 27));
+          const x2 = idxToX(Math.min(endIdx, 48));
+          const y = priceToY(SETUP.entry);
+          const mid = (x1 + x2) / 2;
+
+          ctx.strokeStyle = mono ? "#111827" : "#f59e0b";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(mid - 20, y); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(mid + 20, y); ctx.lineTo(x2, y); ctx.stroke();
+
+          ctx.fillStyle = mono ? "#111827" : "#fcd34d";
+          ctx.font = "700 10.5px 'Plus Jakarta Sans'";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("SBR", mid, y);
+
+          if (stage >= 4) {
+            ctx.fillStyle = mono ? "#475569" : "#d97706";
+            ctx.fillRect(W - padRight, y - 9, padRight - 2, 18);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "700 10px 'JetBrains Mono'";
+            ctx.fillText(fmtPrice(SETUP.entry), W - padRight / 2 - 1, y);
+          }
+        }
+
+        // STAGE 2: DESCENDING TREND LINE (3.719,26 -> 3.712,50 extended)
+        if (stage >= 2 && showAnn && visibleCount >= 22) {
+          const a1 = SETUP.anchorPeakIdx;
+          const a2 = SETUP.anchorTouchIdx;
+          const slope = (3712.50 - 3719.26) / (a2 - a1);
+          const tEnd = Math.min(58, Math.max(a2, visibleCount - 1));
+          const x1 = idxToX(a1);
+          const y1 = priceToY(3719.26);
+          const x2 = idxToX(tEnd);
+          const y2 = priceToY(3719.26 + slope * (tEnd - a1));
+
+          const midX = x1 + (x2 - x1) * 0.45;
+          const midY = y1 + (y2 - y1) * 0.45;
+
+          ctx.strokeStyle = mono ? "#111827" : "#38bdf8";
+          ctx.lineWidth = 1.45;
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+
+          // Clean white/dark pill behind "trend line" text mimicking TradingView
+          ctx.fillStyle = bgCol;
+          ctx.fillRect(midX - 30, midY - 9, 60, 18);
+          ctx.fillStyle = mono ? "#111827" : "#38bdf8";
+          ctx.font = "600 10px 'Plus Jakarta Sans'";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("trend line", midX, midY);
+
+          // Subtle confluence highlight ring at touchpoint
+          if (visibleCount >= 47) {
+            const tx = idxToX(a2);
+            const ty = priceToY(3711.0);
+            ctx.strokeStyle = mono ? "rgba(234,88,12,0.75)" : "rgba(229,185,76,0.9)";
+            ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.arc(tx, ty, 9, 0, Math.PI * 2); ctx.stroke();
+          }
+        }
+
+        // STAGE 3: INTERNAL LQ (~3.685,50) & MAJOR LQ (3.660,82)
+        if (stage >= 3 && showAnn) {
+          // Internal LQ
+          if (visibleCount >= SETUP.internalLQIdx) {
+            const y1 = priceToY(SETUP.internalLQ);
+            const x1 = idxToX(Math.max(startIdx, SETUP.internalLQIdx));
+            const x2 = idxToX(Math.min(endIdx, 51));
+            const mid = (x1 + x2) / 2;
+
+            ctx.strokeStyle = mono ? "#111827" : "#a855f7";
+            ctx.lineWidth = 1.25;
+            ctx.beginPath(); ctx.moveTo(x1, y1 - 3); ctx.lineTo(x1, y1); ctx.lineTo(mid - 14, y1); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(mid + 14, y1); ctx.lineTo(x2, y1); ctx.stroke();
+
+            ctx.fillStyle = mono ? "#111827" : "#d8b4fe";
+            ctx.font = "700 10px 'Plus Jakarta Sans'";
+            ctx.textAlign = "center";
+            ctx.fillText("LQ", mid, y1);
+          }
+
+          // Major External LQ (3.660,82)
+          if (visibleCount >= SETUP.majorLQIdx) {
+            const y2 = priceToY(SETUP.tp);
+            const x1 = idxToX(Math.max(startIdx, SETUP.majorLQIdx));
+            const x2 = idxToX(Math.min(endIdx, 59));
+            const mid = (x1 + x2) / 2;
+
+            ctx.strokeStyle = mono ? "#111827" : "#94a3b8";
+            ctx.lineWidth = 1.25;
+            ctx.beginPath(); ctx.moveTo(x1, y2 - 4); ctx.lineTo(x1, y2); ctx.lineTo(mid - 14, y2); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(mid + 14, y2); ctx.lineTo(x2, y2); ctx.stroke();
+
+            ctx.fillStyle = mono ? "#111827" : "#cbd5e1";
+            ctx.font = "700 10px 'Plus Jakarta Sans'";
+            ctx.textAlign = "center";
+            ctx.fillText("LQ", mid, y2);
+          }
+        }
+
+        // Right-axis SL & TP badges for Stage 4
+        if (stage >= 4) {
+          const ySL = priceToY(SETUP.sl);
+          const yTP = priceToY(SETUP.tp);
+
+          ctx.fillStyle = mono ? "#64748b" : "#e11d48";
+          ctx.fillRect(W - padRight, ySL - 9, padRight - 2, 18);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "700 10px 'JetBrains Mono'";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(fmtPrice(SETUP.sl), W - padRight / 2 - 1, ySL);
+
+          ctx.fillStyle = mono ? "#1e293b" : "#059669";
+          ctx.fillRect(W - padRight, yTP - 9, padRight - 2, 18);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText(fmtPrice(SETUP.tp), W - padRight / 2 - 1, yTP);
+        }
+
+        // Optional dotted projected continuation from live price 3.670,23 -> 3.660,82
+        if (stage >= 4 && appState.chartShowProjection && visibleCount >= 60) {
+          ctx.save();
+          ctx.setLineDash([3, 3]);
+          ctx.strokeStyle = mono ? "#0f172a" : "#34d399";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(idxToX(59), priceToY(3670.23));
+          ctx.lineTo(idxToX(61), priceToY(3666.80));
+          ctx.lineTo(idxToX(63), priceToY(3660.82));
+          ctx.stroke();
+          ctx.restore();
+          ctx.fillStyle = mono ? "#0f172a" : "#34d399";
+          ctx.beginPath(); ctx.arc(idxToX(63), priceToY(3660.82), 3.5, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Interactive Crosshair Tooltip
+        if (hoverCandleIdx !== null && hoverCandleIdx >= startIdx && hoverCandleIdx < drawEnd) {
+          const [tStr, o, h, l, c, note] = CANDLES[hoverCandleIdx];
+          const hx = idxToX(hoverCandleIdx);
+          const hy = priceToY(c);
+
+          ctx.save();
+          ctx.setLineDash([3, 3]);
+          ctx.strokeStyle = "rgba(217, 119, 6, 0.7)";
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(hx, padTop); ctx.lineTo(hx, H - padBottom); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(padLeft, hy); ctx.lineTo(W - padRight, hy); ctx.stroke();
+          ctx.restore();
+
+          const lines = [
+            `${tStr}  |  O:${fmtPrice(o)}  H:${fmtPrice(h)}`,
+            `L:${fmtPrice(l)}  C:${fmtPrice(c)}`,
+            note
+          ];
+          ctx.font = "600 9.5px 'JetBrains Mono'";
+          const tw = Math.min(W - 90, Math.max(210, Math.max(...lines.map(s => ctx.measureText(s).width)) + 16));
+          const th = 50;
+          let bx = hx + 12;
+          if (bx + tw > W - padRight - 4) bx = hx - tw - 12;
+          bx = Math.max(padLeft + 4, bx);
+          const by = padTop + 12;
+
+          ctx.fillStyle = "rgba(15, 23, 42, 0.94)";
+          ctx.strokeStyle = "rgba(229, 185, 76, 0.7)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.roundRect(bx, by, tw, th, 8);
+          ctx.fill(); ctx.stroke();
+
+          ctx.textAlign = "left";
+          ctx.textBaseline = "top";
+          ctx.fillStyle = "#fde68a";
+          ctx.fillText(lines[0], bx + 8, by + 6);
+          ctx.fillStyle = "#e2e8f0";
+          ctx.fillText(lines[1], bx + 8, by + 19);
+          ctx.font = "500 9px 'Plus Jakarta Sans'";
+          ctx.fillStyle = "#7dd3fc";
+          ctx.fillText(lines[2].slice(0, 52), bx + 8, by + 33);
+        }
+
+        // Attach pointer binding metadata
+        canvas._chartMeta = { startIdx, endIdx, totalSlots, padLeft, plotW, drawEnd };
+      }
+
+      function bindCanvasPointer(canvas, optsGetter) {
+        if (!canvas || canvas._bound) return;
+        canvas._bound = true;
+
+        function onMove(clientX) {
+          const meta = canvas._chartMeta;
+          if (!meta) return;
+          const rect = canvas.getBoundingClientRect();
+          const relX = clientX - rect.left - meta.padLeft;
+          const idx = Math.floor((relX / meta.plotW) * meta.totalSlots + meta.startIdx);
+          if (idx >= meta.startIdx && idx < meta.drawEnd) {
+            hoverCandleIdx = idx;
+          } else {
+            hoverCandleIdx = null;
+          }
+          renderTradingViewChart(canvas, optsGetter());
+        }
+
+        canvas.addEventListener("mousemove", e => onMove(e.clientX));
+        canvas.addEventListener("touchmove", e => {
+          if (e.touches[0]) onMove(e.touches[0].clientX);
+        }, { passive: true });
+        canvas.addEventListener("mouseleave", () => {
+          hoverCandleIdx = null;
+          renderTradingViewChart(canvas, optsGetter());
+        });
+      }
+
+      function startReplayAnimation() {
+        stopChartReplay();
+        if (appState.chartVisibleBars >= 60) {
+          appState.chartVisibleBars = 1;
+          appState.chartStage = 1;
+        }
+        appState.chartPlaying = true;
+        refreshActiveCharts();
+
+        const intervalMs = Math.max(45, Math.round(180 / appState.chartSpeed));
+        animTimer = setInterval(() => {
+          if (appState.chartVisibleBars < 60) {
+            appState.chartVisibleBars += 1;
+            // Sync automatic stage reveals just like the 4 uploaded screenshots!
+            if (appState.chartVisibleBars >= 48) appState.chartStage = 4;
+            else if (appState.chartVisibleBars >= 41) appState.chartStage = 3;
+            else if (appState.chartVisibleBars >= 33) appState.chartStage = 2;
+            else appState.chartStage = 1;
+          } else {
+            stopChartReplay();
+          }
+          syncChartUIControls();
+          refreshActiveCharts();
+        }, intervalMs);
+      }
+
+      function getCurrentChartOpts() {
+        if (fsOpen) {
+          return {
+            stage: appState.chartStage,
+            visibleBars: appState.chartVisibleBars,
+            range: [0, 60]
+          };
+        }
+        if (activeChartCfg) {
+          return {
+            stage: appState.chartStage,
+            visibleBars: appState.chartVisibleBars,
+            range: activeChartCfg.range || [0, 60]
+          };
+        }
+        return { stage: appState.chartStage, visibleBars: appState.chartVisibleBars, range: [0, 60] };
+      }
+
+      function refreshActiveCharts() {
+        if (fsOpen) {
+          const fsCanvas = document.getElementById("fs-chart-canvas");
+          renderTradingViewChart(fsCanvas, { stage: appState.chartStage, visibleBars: appState.chartVisibleBars, range: [0, 60] });
+        }
+        if (activeCanvasEl) {
+          renderTradingViewChart(activeCanvasEl, getCurrentChartOpts());
+        }
+      }
+
+      function syncChartUIControls() {
+        document.querySelectorAll(".chart-slider-bars").forEach(el => { el.value = appState.chartVisibleBars; });
+        document.querySelectorAll(".chart-bar-label").forEach(el => {
+          const cur = CANDLES[Math.max(0, appState.chartVisibleBars - 1)];
+          el.textContent = `Candle ${appState.chartVisibleBars}/60 • ${cur[0]} • ${fmtPrice(cur[4])}`;
+        });
+        document.querySelectorAll(".chart-play-btn").forEach(el => {
+          el.innerHTML = appState.chartPlaying ? "⏸ Jeda" : "▶ Putar Animasi";
+        });
+        document.querySelectorAll(".stage-pill-btn").forEach(btn => {
+          const s = Number(btn.getAttribute("data-stage"));
+          btn.className = s === appState.chartStage
+            ? "stage-pill-btn px-2.5 py-1.5 rounded-lg font-mono-code text-[10px] sm:text-[11px] font-bold bg-amber-500 text-slate-950 transition cursor-pointer shadow-xs"
+            : "stage-pill-btn px-2.5 py-1.5 rounded-lg font-mono-code text-[10px] sm:text-[11px] font-semibold bg-slate-800/80 text-slate-200 hover:bg-slate-700 transition cursor-pointer";
+        });
+        const caption = document.getElementById("active-stage-caption");
+        if (caption) {
+          const info = STAGES_INFO[appState.chartStage - 1];
+          caption.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <span class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase">${info.title}</span>
+              <span class="font-mono-code text-[10px] px-2 py-0.5 rounded bg-slate-900 text-amber-300">${info.level}</span>
+            </div>
+            <p class="text-xs text-[var(--ink-secondary)] leading-relaxed">${info.desc}</p>
+          `;
+        }
+      }
+
+      function buildChartControlsHTML(isFullscreen = false) {
+        return `
+          <div class="space-y-2.5">
+            <!-- 4-Screenshot Stage Tabs -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${STAGES_INFO.map(s => `
+                <button type="button" data-stage="${s.id}" onclick="window.__setChartStage(${s.id})"
+                  class="stage-pill-btn px-2.5 py-1.5 rounded-lg font-mono-code text-[10px] sm:text-[11px] font-semibold transition cursor-pointer ${
+                    appState.chartStage === s.id
+                      ? "bg-amber-500 text-slate-950 font-bold"
+                      : "bg-slate-800/80 text-slate-200 hover:bg-slate-700"
+                  }">
+                  ${s.short}
+                </button>
+              `).join("")}
+              <button type="button" onclick="window.__toggleChartTheme()"
+                class="ml-auto px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-mono-code text-[10px] font-semibold cursor-pointer">
+                ${appState.chartMonochrome ? "Mode: Monokrom TV" : "Mode: Merah/Hijau"}
+              </button>
+            </div>
+
+            <!-- Bar Replay Scrubber -->
+            <div class="flex items-center gap-2.5">
+              <button type="button" onclick="window.__toggleChartPlay()"
+                class="chart-play-btn shrink-0 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-mono-code text-[11px] font-bold cursor-pointer">
+                ${appState.chartPlaying ? "⏸ Jeda" : "▶ Putar Animasi"}
+              </button>
+              <button type="button" onclick="window.__replayFromStart()"
+                class="shrink-0 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono-code text-[11px] cursor-pointer" title="Ulang dari candle 1">
+                ↻ Ulang
+              </button>
+              <input type="range" min="1" max="60" value="${appState.chartVisibleBars}"
+                oninput="window.__scrubChartBars(this.value)"
+                class="chart-slider-bars replay-slider flex-1" />
+              ${!isFullscreen ? `
+                <button type="button" onclick="window.__openFullscreenChart()"
+                  class="shrink-0 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-amber-400/40 text-amber-300 font-mono-code text-[10px] font-bold cursor-pointer">
+                  ⤢ Perbesar
+                </button>` : ""}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono-code text-[var(--ink-muted)]">
+              <span class="chart-bar-label">Candle ${appState.chartVisibleBars}/60 • ${CANDLES[appState.chartVisibleBars - 1][0]} • ${fmtPrice(CANDLES[appState.chartVisibleBars - 1][4])}</span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="window.__toggleProjection()" class="underline hover:text-amber-500 cursor-pointer">
+                  Proyeksi TP: ${appState.chartShowProjection ? "ON" : "OFF"}
+                </button>
+                <button type="button" onclick="window.__toggleAnnotations()" class="underline hover:text-amber-500 cursor-pointer">
+                  Label: ${appState.chartShowAnnotations ? "ON" : "OFF"}
+                </button>
+                <button type="button" onclick="window.__cycleSpeed()" class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 cursor-pointer">
+                  ${appState.chartSpeed}×
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ----------------------------------------------------------------------
+         7. THEME, OPEN/CLOSE & PAGE FLIP NAVIGATION
+         ---------------------------------------------------------------------- */
+      const coverStage = document.getElementById("cover-stage");
+      const bookCoverCard = document.getElementById("book-cover-card");
+      const bookWorkspace = document.getElementById("book-workspace");
+      const leftPageContent = document.getElementById("left-page-content");
+      const rightPageContent = document.getElementById("right-page-content");
+      const pageFlipLeaf = document.getElementById("page-flip-leaf");
+
+      function applyTheme(themeName) {
+        appState.theme = themeName;
+        document.body.classList.remove("theme-ivory", "theme-sepia", "theme-night");
+        document.body.classList.add(`theme-${themeName}`);
+        document.querySelectorAll(".theme-btn").forEach(btn => {
+          const isMatch = btn.getAttribute("data-theme-btn") === themeName;
+          btn.className = isMatch
+            ? "theme-btn px-2 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer bg-amber-500 text-slate-950"
+            : "theme-btn px-2 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer text-slate-300 hover:text-white";
+        });
+        saveState();
+      }
+
+      function openBook(targetPage) {
+        if (targetPage) appState.currentPage = targetPage;
+        appState.isOpen = true;
+        saveState();
+        bookCoverCard.classList.add("is-opening");
+        setTimeout(() => {
+          coverStage.classList.add("hidden");
+          bookWorkspace.classList.remove("hidden");
+          renderCurrentPage();
+          updateProgressUI();
+        }, 620);
+      }
+
+      function closeBookToCover() {
+        stopChartReplay();
+        appState.isOpen = false;
+        saveState();
+        bookWorkspace.classList.add("hidden");
+        coverStage.classList.remove("hidden");
+        bookCoverCard.classList.remove("is-opening");
+        updateResumeButton();
+      }
+
+      function updateResumeButton() {
+        const resumeBtn = document.getElementById("btn-resume-book");
+        if (appState.bookmarkedPage || appState.completedChapters.length > 0 || appState.currentPage !== "atlas-1") {
+          resumeBtn.classList.remove("hidden");
+          const label = typeof appState.currentPage === "number"
+            ? `Lanjutkan Bab ${String(appState.currentPage).padStart(2, "0")}`
+            : (appState.currentPage === "atlas-2" ? "Lanjutkan Atlas II" : "Lanjutkan Kitab");
+          resumeBtn.textContent = label;
+        }
+      }
+
+      let isFlipping = false;
+      function navigateToPage(targetPage, direction = "next") {
+        if (isFlipping || targetPage === appState.currentPage) return;
+        isFlipping = true;
+        stopChartReplay();
+        activeCanvasEl = null;
+        activeChartCfg = null;
+
+        pageFlipLeaf.classList.remove("flip-next", "flip-prev");
+        void pageFlipLeaf.offsetWidth;
+        pageFlipLeaf.classList.add(direction === "prev" ? "flip-prev" : "flip-next");
+
+        setTimeout(() => {
+          appState.currentPage = targetPage;
+          if (typeof targetPage === "number") {
+            const ch = CHAPTERS.find(c => c.num === targetPage);
+            if (ch && ch.stagePreset) appState.chartStage = ch.stagePreset;
+            appState.chartVisibleBars = 60;
+          }
+          saveState();
+          renderCurrentPage();
+          document.getElementById("left-page").scrollTop = 0;
+          document.getElementById("right-page").scrollTop = 0;
+        }, 230);
+
+        setTimeout(() => {
+          pageFlipLeaf.classList.remove("flip-next", "flip-prev");
+          isFlipping = false;
+        }, 590);
+      }
+
+      function stepPage(delta) {
+        const idx = PAGE_SEQUENCE.indexOf(appState.currentPage);
+        const nextIdx = idx + delta;
+        if (nextIdx >= 0 && nextIdx < PAGE_SEQUENCE.length) {
+          navigateToPage(PAGE_SEQUENCE[nextIdx], delta > 0 ? "next" : "prev");
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         8. RENDERERS: ATLAS I, ATLAS II, CHAPTERS 01-12
+         ---------------------------------------------------------------------- */
+      function renderCurrentPage() {
+        updateNavigationChrome();
+        activeCanvasEl = null;
+        activeChartCfg = null;
+        const page = appState.currentPage;
+
+        if (page === "atlas-1") renderAtlasOne();
+        else if (page === "atlas-2") renderAtlasTwo();
+        else {
+          const ch = CHAPTERS.find(c => c.num === Number(page)) || CHAPTERS[0];
+          renderChapterSpread(ch);
+        }
+      }
+
+      function updateNavigationChrome() {
+        const idx = PAGE_SEQUENCE.indexOf(appState.currentPage);
+        document.getElementById("btn-prev-page").disabled = idx <= 0;
+        document.getElementById("btn-next-page").disabled = idx >= PAGE_SEQUENCE.length - 1;
+
+        const footerIndicator = document.getElementById("footer-page-indicator");
+        const leftFolio = document.getElementById("left-folio-label");
+        const leftNum = document.getElementById("left-page-number");
+        const rightFolio = document.getElementById("right-folio-label");
+        const rightNum = document.getElementById("right-page-number");
+
+        if (appState.currentPage === "atlas-1") {
+          footerIndicator.textContent = "ATLAS I — ANATOMI & ANIMASI 4-TAHAP XAUUSD 15M";
+          leftFolio.textContent = "ORIXTRON // RINGKASAN 4 GAMBAR";
+          leftNum.textContent = "ATLAS I-A";
+          rightFolio.textContent = "STUDIO BAR REPLAY INTERAKTIF";
+          rightNum.textContent = "ATLAS I-B";
+        } else if (appState.currentPage === "atlas-2") {
+          footerIndicator.textContent = "ATLAS II — KAMUS KOMPONEN & KALKULATOR LOT";
+          leftFolio.textContent = "KAMUS LEVEL & KOMPONEN SETUP";
+          leftNum.textContent = "ATLAS II-A";
+          rightFolio.textContent = "MANAJEMEN RISIKO XAUUSD";
+          rightNum.textContent = "ATLAS II-B";
+        } else {
+          const ch = CHAPTERS.find(c => c.num === appState.currentPage);
+          const pillar = PILLARS.find(p => p.id === ch.deptId);
+          footerIndicator.textContent = `BAB ${String(ch.num).padStart(2, "0")} / 12 — ${ch.title}`;
+          leftFolio.textContent = `${pillar.code} // ${pillar.level}`;
+          leftNum.textContent = `HAL. ${ch.num * 2 - 1}`;
+          rightFolio.textContent = `TEORI, ANIMASI, PINE SCRIPT & JURNAL`;
+          rightNum.textContent = `HAL. ${ch.num * 2}`;
+        }
+
+        const isBookmarked = appState.bookmarkedPage === appState.currentPage;
+        const ribbon = document.getElementById("btn-toggle-bookmark");
+        const star = document.getElementById("bookmark-star-icon");
+        if (isBookmarked) {
+          ribbon.classList.remove("bg-red-700");
+          ribbon.classList.add("bg-amber-500", "text-slate-950");
+          star.classList.replace("opacity-60", "opacity-100");
+        } else {
+          ribbon.classList.add("bg-red-700");
+          ribbon.classList.remove("bg-amber-500", "text-slate-950");
+          star.classList.replace("opacity-100", "opacity-60");
+        }
+      }
+
+      /* --- ATLAS I: BREAKDOWN 4 GAMBAR + LIVE ANIMATED CHART --- */
+      function renderAtlasOne() {
+        leftPageContent.innerHTML = `
+          <div class="content-reveal space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-gold-soft)] border border-[var(--border-strong)]">
+              <span class="font-mono-code text-[11px] font-bold text-[var(--accent-gold)] tracking-widest">BEDAH SETUP // XAUUSD 15M</span>
+            </div>
+
+            <div>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-wide text-[var(--ink-primary)]">
+                ANATOMI 4-TAHAP SBR × TREND LINE × LQ
+              </h2>
+              <p class="font-serif-editorial italic text-sm sm:text-base text-[var(--ink-secondary)] mt-2 pl-3 border-l-2 border-[var(--accent-gold)]">
+                “Klik salah satu tahap di bawah untuk langsung memutar &amp; menampilkan lapisan gambar yang sama persis di Studio Animasi sebelah kanan.”
+              </p>
+            </div>
+
+            <!-- Key Figures Banner from Screenshot 4 -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono-code">
+              <div class="p-2.5 rounded-xl bg-[var(--paper-card)] border border-[var(--border-subtle)] text-center">
+                <span class="text-[9px] text-[var(--ink-muted)] block">ENTRY SELL</span>
+                <strong class="text-xs sm:text-sm text-[var(--ink-primary)]">3.708,52</strong>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[var(--paper-card)] border border-rose-500/35 text-center">
+                <span class="text-[9px] text-rose-500 block">STOP LOSS</span>
+                <strong class="text-xs sm:text-sm text-rose-500">3.719,26</strong>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[var(--paper-card)] border border-emerald-500/35 text-center">
+                <span class="text-[9px] text-emerald-500 block">TP (MAJOR LQ)</span>
+                <strong class="text-xs sm:text-sm text-emerald-500">3.660,82</strong>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-900 border border-amber-400/50 text-center">
+                <span class="text-[9px] text-amber-300 block">RASIO R:R</span>
+                <strong class="text-xs sm:text-sm text-amber-300">1 : 4,44</strong>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              ${STAGES_INFO.map(st => `
+                <button type="button" onclick="window.__setChartStage(${st.id})"
+                  class="w-full text-left p-3 rounded-xl bg-[var(--paper-card)] hover:bg-[var(--paper-card-hover)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition group cursor-pointer">
+                  <div class="flex items-center justify-between gap-2 mb-0.5">
+                    <span class="font-mono-code text-[11px] font-bold text-[var(--accent-gold)]">${st.title}</span>
+                    <span class="font-mono-code text-[10px] px-2 py-0.5 rounded bg-[var(--accent-gold-soft)] text-[var(--ink-primary)] group-hover:bg-amber-500 group-hover:text-slate-950 transition">
+                      Lihat →
+                    </span>
+                  </div>
+                  <p class="text-[11px] sm:text-xs text-[var(--ink-secondary)] leading-relaxed">${st.desc}</p>
+                </button>
+              `).join("")}
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <button type="button" onclick="window.__orixJump('atlas-2')"
+                class="px-3.5 py-2 rounded-xl bg-[var(--accent-gold-soft)] border border-[var(--border-strong)] text-xs font-semibold text-[var(--accent-gold)] hover:opacity-80 cursor-pointer">
+                Kalkulator Lot →
+              </button>
+              <button type="button" onclick="window.__orixJump(1)"
+                class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold hover:bg-amber-400 cursor-pointer shadow">
+                Mulai Bab 01 →
+              </button>
+            </div>
+          </div>
+        `;
+
+        const curInfo = STAGES_INFO[appState.chartStage - 1];
+        rightPageContent.innerHTML = `
+          <div class="content-reveal space-y-3 flex flex-col flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase tracking-wider">SIMULATOR INTERAKTIF // XAUUSD 15M</span>
+                <h2 class="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--ink-primary)]">
+                  Animasi Lengkap 4 Gambar Setup
+                </h2>
+              </div>
+              <span class="font-mono-code text-[10px] px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 font-semibold border border-emerald-500/30">
+                Running: 3.670,23 (+3,57R)
+              </span>
+            </div>
+
+            <!-- Canvas Container -->
+            <div class="w-full h-[330px] sm:h-[385px] lg:flex-1 lg:min-h-[340px] rounded-xl border-2 border-[var(--border-strong)] bg-white relative overflow-hidden shadow-md">
+              <canvas id="atlas-main-canvas" class="w-full h-full block cursor-crosshair"></canvas>
+            </div>
+
+            <!-- Playback & Stage Controls -->
+            <div class="p-3 rounded-xl bg-[var(--paper-card)] border border-[var(--border-subtle)]">
+              ${buildChartControlsHTML(false)}
+            </div>
+
+            <!-- Synced Explanation Card -->
+            <div id="active-stage-caption" class="p-3 rounded-xl bg-[var(--accent-gold-soft)] border-l-4 border-[var(--accent-gold)]">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase">${curInfo.title}</span>
+                <span class="font-mono-code text-[10px] px-2 py-0.5 rounded bg-slate-900 text-amber-300">${curInfo.level}</span>
+              </div>
+              <p class="text-xs text-[var(--ink-secondary)] leading-relaxed">${curInfo.desc}</p>
+            </div>
+          </div>
+        `;
+
+        setTimeout(() => {
+          const canvas = document.getElementById("atlas-main-canvas");
+          if (canvas) {
+            activeCanvasEl = canvas;
+            activeChartCfg = { range: [0, 60] };
+            bindCanvasPointer(canvas, getCurrentChartOpts);
+            renderTradingViewChart(canvas, getCurrentChartOpts());
+          }
+        }, 30);
+      }
+
+      /* --- ATLAS II: KAMUS + KALKULATOR RISIKO & LOT XAUUSD --- */
+      function renderAtlasTwo() {
+        const cats = ["ALL", "Struktur", "Likuiditas", "Eksekusi", "Risiko"];
+        const items = appState.dictFilter === "ALL"
+          ? DICTIONARY_ITEMS
+          : DICTIONARY_ITEMS.filter(d => d.cat === appState.dictFilter);
+
+        leftPageContent.innerHTML = `
+          <div class="content-reveal space-y-4">
+            <div>
+              <span class="font-mono-code text-[11px] font-bold text-[var(--accent-gold)] uppercase tracking-wider">REFERENSI PRESISI // ATLAS II-A</span>
+              <h2 class="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--ink-primary)]">
+                Kamus Level &amp; Komponen Setup
+              </h2>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              ${cats.map(cat => `
+                <button type="button" onclick="window.__setDictFilter('${cat}')"
+                  class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold transition cursor-pointer ${
+                    appState.dictFilter === cat
+                      ? "bg-amber-500 text-slate-950"
+                      : "bg-[var(--paper-card)] border border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:border-[var(--accent-gold)]"
+                  }">
+                  ${cat === "ALL" ? "Semua (8)" : cat}
+                </button>
+              `).join("")}
+            </div>
+
+            <div class="space-y-2">
+              ${items.map(t => `
+                <div class="p-3 rounded-xl bg-[var(--paper-card)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-mono-code text-xs font-bold text-[var(--accent-gold)]">${t.name}</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-900 text-amber-300 font-mono-code text-[10px] font-semibold">${t.price}</span>
+                  </div>
+                  <p class="text-[11px] sm:text-xs text-[var(--ink-secondary)] mt-1 leading-relaxed">${t.desc}</p>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+
+        rightPageContent.innerHTML = `
+          <div class="content-reveal space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="font-mono-code text-[11px] font-bold text-[var(--accent-gold)] uppercase tracking-wider">ALAT HITUNG // ATLAS II-B</span>
+                <h2 class="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--ink-primary)]">
+                  Kalkulator Lot &amp; Risiko XAUUSD
+                </h2>
+              </div>
+              <button type="button" onclick="window.__resetCalcDefault()"
+                class="px-2.5 py-1 rounded-lg bg-[var(--accent-gold-soft)] border border-[var(--border-strong)] text-[10px] font-mono-code font-bold text-[var(--accent-gold)] cursor-pointer">
+                Reset Angka Gambar
+              </button>
+            </div>
+
+            <p class="text-xs text-[var(--ink-secondary)]">
+              Pre-filled otomatis dengan angka dari Gambar 4 (<strong>1 lot standar XAUUSD = 100 troy oz</strong> → $1 gerak harga = $100 PnL).
+            </p>
+
+            <div class="p-4 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-3">
+              <div class="grid grid-cols-2 gap-3 text-xs">
+                <label class="space-y-1">
+                  <span class="font-mono-code text-[10px] text-[var(--ink-muted)] uppercase">Saldo Akun ($)</span>
+                  <input id="calc-balance" type="number" step="50" value="${appState.calcBalance}" oninput="window.__recalcLot()"
+                    class="w-full px-3 py-2 rounded-lg bg-slate-950/90 text-white border border-slate-700 font-mono-code text-xs focus:border-amber-400 focus:outline-none"/>
+                </label>
+                <label class="space-y-1">
+                  <span class="font-mono-code text-[10px] text-[var(--ink-muted)] uppercase">Risiko / Trade (%)</span>
+                  <input id="calc-riskpct" type="number" step="0.25" value="${appState.calcRiskPct}" oninput="window.__recalcLot()"
+                    class="w-full px-3 py-2 rounded-lg bg-slate-950/90 text-white border border-slate-700 font-mono-code text-xs focus:border-amber-400 focus:outline-none"/>
+                </label>
+                <label class="space-y-1">
+                  <span class="font-mono-code text-[10px] text-[var(--ink-muted)] uppercase">Entry Sell</span>
+                  <input id="calc-entry" type="number" step="0.01" value="${appState.calcEntry}" oninput="window.__recalcLot()"
+                    class="w-full px-3 py-2 rounded-lg bg-slate-950/90 text-amber-300 border border-slate-700 font-mono-code text-xs focus:border-amber-400 focus:outline-none"/>
+                </label>
+                <label class="space-y-1">
+                  <span class="font-mono-code text-[10px] text-rose-500 uppercase">Stop Loss (SL)</span>
+                  <input id="calc-sl" type="number" step="0.01" value="${appState.calcSL}" oninput="window.__recalcLot()"
+                    class="w-full px-3 py-2 rounded-lg bg-slate-950/90 text-rose-300 border border-slate-700 font-mono-code text-xs focus:border-amber-400 focus:outline-none"/>
+                </label>
+                <label class="col-span-2 space-y-1">
+                  <span class="font-mono-code text-[10px] text-emerald-500 uppercase">Take Profit (TP / Major LQ)</span>
+                  <input id="calc-tp" type="number" step="0.01" value="${appState.calcTP}" oninput="window.__recalcLot()"
+                    class="w-full px-3 py-2 rounded-lg bg-slate-950/90 text-emerald-300 border border-slate-700 font-mono-code text-xs focus:border-amber-400 focus:outline-none"/>
+                </label>
+              </div>
+            </div>
+
+            <div id="calc-output-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 font-mono-code"></div>
+
+            <div class="p-3.5 rounded-xl bg-[var(--accent-gold-soft)] border border-[var(--border-strong)] text-xs text-[var(--ink-secondary)] leading-relaxed">
+              <strong class="text-[var(--accent-gold)]">Catatan TP1 Parsial (~3.685,50):</strong>
+              Menutup 50% posisi pada Internal LQ menghasilkan <strong>+23,02 poin (+2,14R)</strong> dan membuka ruang menggeser SL ke titik impas (3.708,52).
+            </div>
+          </div>
+        `;
+        window.__recalcLot();
+      }
+
+      /* --- CHAPTER SPREAD (BAB 01–12) --- */
+      function renderChapterSpread(ch) {
+        const pillar = PILLARS.find(p => p.id === ch.deptId);
+        const done = appState.completedChapters.includes(ch.num);
+        const babCode = `BAB ${String(ch.num).padStart(2, "0")}`;
+
+        leftPageContent.innerHTML = `
+          <div class="content-reveal space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-[var(--accent-gold-soft)] border border-[var(--border-strong)] font-mono-code text-[10px] sm:text-[11px] font-bold text-[var(--accent-gold)]">
+                ${pillar.code} — ${pillar.name}
+              </span>
+              <span class="font-mono-code text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">${pillar.level}</span>
+            </div>
+
+            <div class="pb-3 border-b border-[var(--border-subtle)]">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="font-mono-code text-xs font-bold text-[var(--accent-gold)] tracking-widest">${babCode} // ANATOMI TEKNIKAL</div>
+                  <h1 class="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--ink-primary)] mt-1 leading-tight">${ch.title}</h1>
+                </div>
+                <button type="button" onclick="window.__toggleChapterComplete(${ch.num})"
+                  class="shrink-0 px-3 py-2 rounded-xl border text-xs font-semibold transition cursor-pointer ${
+                    done
+                      ? "bg-emerald-600/20 border-emerald-500 text-emerald-700 dark:text-emerald-300"
+                      : "bg-[var(--paper-card)] border-[var(--border-strong)] text-[var(--ink-secondary)] hover:border-[var(--accent-gold)]"
+                  }">
+                  ${done ? "✓ Dikuasai" : "○ Tandai"}
+                </button>
+              </div>
+
+              <div class="formula-box mt-3 px-3.5 py-2.5 rounded-xl shadow-md">
+                <div class="font-mono-code text-[9px] uppercase tracking-widest text-amber-400 mb-0.5">Parameter Utama Bab Ini</div>
+                <div class="font-mono-code text-xs font-semibold text-sky-200 overflow-x-auto whitespace-nowrap">${ch.rule}</div>
+              </div>
+
+              <p class="text-xs text-[var(--ink-muted)] mt-2.5">
+                Klik modul riset di bawah untuk membuka kartu keterangan mendalam:
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${ch.topics.map((topic, i) => `
+                <button type="button" onclick="window.__openTopicModal(${ch.num}, ${i})"
+                  class="group text-left p-2.5 rounded-xl bg-[var(--paper-card)] hover:bg-[var(--paper-card-hover)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition flex items-center justify-between gap-2 cursor-pointer">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] shrink-0">0${i + 1}</span>
+                    <span class="text-xs font-medium text-[var(--ink-primary)] truncate group-hover:text-[var(--accent-gold)] transition">${topic}</span>
+                  </div>
+                  <span class="text-[11px] text-[var(--ink-muted)] shrink-0">↗</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+
+        const tabs = [
+          { id: "theory", label: "01 // Teori" },
+          { id: "chart", label: "02 // Animasi" },
+          { id: "code", label: "03 // Pine Script" },
+          { id: "audit", label: "04 // Jurnal" }
+        ];
+
+        rightPageContent.innerHTML = `
+          <div class="content-reveal space-y-3.5">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-xl bg-[var(--paper-card)] border border-[var(--border-subtle)]">
+              ${tabs.map(t => `
+                <button type="button" onclick="window.__switchResearchTab('${t.id}')"
+                  class="py-2 px-2 rounded-lg font-mono-code text-[10px] sm:text-[11px] font-semibold transition cursor-pointer ${
+                    appState.activeTab === t.id
+                      ? "bg-amber-500 text-slate-950 shadow-sm"
+                      : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                  }">
+                  ${t.label}
+                </button>
+              `).join("")}
+            </div>
+            <div id="workbench-tab-body" class="space-y-3.5">${renderTabHTML(ch)}</div>
+          </div>
+        `;
+
+        if (appState.activeTab === "chart") {
+          setTimeout(() => {
+            const canvas = document.getElementById("chapter-chart-canvas");
+            if (canvas) {
+              activeCanvasEl = canvas;
+              activeChartCfg = { range: ch.zoomRange || [0, 60] };
+              bindCanvasPointer(canvas, getCurrentChartOpts);
+              renderTradingViewChart(canvas, getCurrentChartOpts());
+            }
+          }, 30);
+        }
+      }
+
+      function renderTabHTML(ch) {
+        if (appState.activeTab === "theory") {
+          return `
+            <div class="p-4 sm:p-5 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-3.5">
+              <div class="font-mono-code text-xs font-bold text-[var(--accent-gold)] uppercase tracking-wider">Penjelasan Kritis &amp; Konteks Grafik</div>
+              <p class="text-xs sm:text-sm text-[var(--ink-primary)] leading-relaxed">${ch.essay}</p>
+              <div class="p-3.5 rounded-xl bg-[var(--accent-gold-soft)] border-l-4 border-[var(--accent-gold)] space-y-1.5">
+                <div class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase">Studi Kasus XAUUSD 15m</div>
+                <h4 class="font-serif-editorial text-sm sm:text-base font-bold text-[var(--ink-primary)]">${ch.caseStudy.title}</h4>
+                <p class="text-xs text-[var(--ink-secondary)] leading-relaxed">${ch.caseStudy.summary}</p>
+                <p class="text-xs text-[var(--ink-primary)] font-semibold pt-1">Intisari: ${ch.caseStudy.lesson}</p>
+              </div>
+            </div>
+          `;
+        }
+        if (appState.activeTab === "chart") {
+          const info = STAGES_INFO[appState.chartStage - 1];
+          return `
+            <div class="space-y-3">
+              <div class="w-full h-[300px] sm:h-[340px] rounded-xl border-2 border-[var(--border-strong)] bg-white relative overflow-hidden shadow-md">
+                <canvas id="chapter-chart-canvas" class="w-full h-full block cursor-crosshair"></canvas>
+              </div>
+              <div class="p-3 rounded-xl bg-[var(--paper-card)] border border-[var(--border-subtle)]">
+                ${buildChartControlsHTML(false)}
+              </div>
+              <div id="active-stage-caption" class="p-3 rounded-xl bg-[var(--accent-gold-soft)] border-l-4 border-[var(--accent-gold)]">
+                <div class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase mb-0.5">${info.title}</div>
+                <p class="text-xs text-[var(--ink-secondary)] leading-relaxed">${info.desc}</p>
+              </div>
+            </div>
+          `;
+        }
+        if (appState.activeTab === "code") {
+          return `
+            <div class="p-4 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase">TRADINGVIEW PINE SCRIPT v6</span>
+                  <h3 class="font-bold text-xs sm:text-sm text-[var(--ink-primary)]">Indikator / Logika Bab ${String(ch.num).padStart(2, "0")}</h3>
+                </div>
+                <button id="btn-copy-code" type="button" onclick="window.__copyChapterCode(${ch.num})"
+                  class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-mono-code text-[11px] font-bold cursor-pointer">
+                  Salin Script
+                </button>
+              </div>
+              <div class="rounded-xl overflow-hidden border border-slate-700 bg-[#080d1a] text-slate-100">
+                <div class="px-3.5 py-1.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-[10px] font-mono-code text-slate-400">
+                  <span>orixtron_xauusd_bab_${String(ch.num).padStart(2, "0")}.pine</span>
+                  <span class="text-emerald-400">● Siap Tempel di TradingView</span>
+                </div>
+                <pre class="p-3.5 text-[11px] sm:text-xs font-mono-code leading-relaxed overflow-x-auto text-sky-100"><code>${escapeHTML(ch.pineCode)}</code></pre>
+              </div>
+            </div>
+          `;
+        }
+        const noteVal = appState.researchNotes[ch.num] || "";
+        return `
+          <div class="space-y-3.5">
+            <div class="p-4 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-2.5">
+              <div class="font-mono-code text-xs font-bold text-[var(--accent-gold)] uppercase tracking-wider">Checklist Audit Setup XAUUSD 15m</div>
+              ${ch.practical.map((step, i) => {
+                const key = `${ch.num}-${i}`;
+                const checked = !!appState.researchChecks[key];
+                return `
+                  <label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] cursor-pointer transition">
+                    <input type="checkbox" ${checked ? "checked" : ""} onchange="window.__toggleResearchCheck('${key}')"
+                      class="mt-0.5 accent-amber-500 w-4 h-4 cursor-pointer" />
+                    <span class="text-xs text-[var(--ink-primary)] leading-relaxed ${checked ? "line-through opacity-60" : ""}">${step}</span>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+            <div class="p-4 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono-code text-[11px] font-bold text-[var(--accent-gold)] uppercase">Catatan Jurnal Pribadi</span>
+                <span class="font-mono-code text-[10px] text-emerald-600 dark:text-emerald-400">✓ Tersimpan Lokal</span>
+              </div>
+              <textarea rows="3" oninput="window.__saveResearchNote(${ch.num}, this.value)"
+                placeholder="Catat hasil observasi SBR, sudut trend line, atau hasil backtest Bab ${String(ch.num).padStart(2, "0")}..."
+                class="w-full p-2.5 rounded-xl bg-transparent border border-[var(--border-strong)] focus:border-[var(--accent-gold)] focus:outline-none text-xs text-[var(--ink-primary)]">${noteVal}</textarea>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ----------------------------------------------------------------------
+         9. TOC DRAWER, SEARCH & PROGRESS
+         ---------------------------------------------------------------------- */
+      function renderTOCDrawer() {
+        const container = document.getElementById("toc-list-container");
+        container.innerHTML = PILLARS.map(pillar => {
+          const list = CHAPTERS.filter(c => c.deptId === pillar.id);
+          return `
+            <div class="space-y-2">
+              <div class="px-2">
+                <div class="font-mono-code text-[10px] text-amber-400 font-bold tracking-wider">${pillar.code} • ${pillar.level}</div>
+                <div class="text-xs font-bold text-slate-200">${pillar.name}</div>
+              </div>
+              <div class="space-y-1">
+                ${list.map(ch => {
+                  const active = appState.currentPage === ch.num;
+                  const done = appState.completedChapters.includes(ch.num);
+                  return `
+                    <button type="button" onclick="window.__orixJump(${ch.num}); window.__closeTOC();"
+                      class="w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between gap-2 transition cursor-pointer ${
+                        active ? "bg-amber-500 text-slate-950 font-bold" : "bg-slate-900/80 hover:bg-slate-800 text-slate-300"
+                      }">
+                      <span class="truncate"><span class="font-mono-code mr-1.5 ${active ? "text-slate-950" : "text-amber-400"}">${String(ch.num).padStart(2, "0")}</span>${ch.title}</span>
+                      <span class="shrink-0 text-[11px]">${done ? "✓" : ""}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const bmBanner = document.getElementById("drawer-bookmark-banner");
+        if (appState.bookmarkedPage) {
+          bmBanner.classList.remove("hidden");
+          const label = typeof appState.bookmarkedPage === "number"
+            ? `Pita Pembatas: Bab ${String(appState.bookmarkedPage).padStart(2, "0")}`
+            : `Pita Pembatas: ${appState.bookmarkedPage.toUpperCase()}`;
+          document.getElementById("drawer-bookmark-label").textContent = label;
+        } else {
+          bmBanner.classList.add("hidden");
+        }
+      }
+
+      function handleInstantSearch(query) {
+        const dropdown = document.getElementById("search-results-dropdown");
+        const clearBtn = document.getElementById("btn-clear-search");
+        const q = query.trim().toLowerCase();
+        if (!q) { dropdown.classList.add("hidden"); clearBtn.classList.add("hidden"); return; }
+        clearBtn.classList.remove("hidden");
+
+        const matches = [];
+        CHAPTERS.forEach(ch => {
+          if (ch.title.toLowerCase().includes(q) || `bab ${String(ch.num).padStart(2, "0")}`.includes(q) || ch.rule.toLowerCase().includes(q)) {
+            matches.push({ chapter: ch.num, label: `BAB ${String(ch.num).padStart(2, "0")} // ${ch.title}`, sub: ch.rule });
+          }
+          ch.topics.forEach((topic, tIdx) => {
+            if (topic.toLowerCase().includes(q)) {
+              matches.push({ chapter: ch.num, topicIdx: tIdx, label: topic, sub: `BAB ${String(ch.num).padStart(2, "0")} — ${ch.title}` });
+            }
+          });
+        });
+
+        dropdown.innerHTML = matches.length === 0
+          ? `<div class="p-3.5 text-xs text-slate-400">Tidak ditemukan hasil untuk "${escapeHTML(query)}".</div>`
+          : matches.slice(0, 12).map(m => `
+            <button type="button" onclick="window.__selectSearchResult(${m.chapter}, ${m.topicIdx !== undefined ? m.topicIdx : -1})"
+              class="w-full text-left px-3.5 py-2.5 hover:bg-slate-800 transition flex flex-col cursor-pointer">
+              <span class="text-xs font-semibold text-amber-300">${m.label}</span>
+              <span class="font-mono-code text-[10px] text-slate-400 truncate">${m.sub}</span>
+            </button>
+          `).join("");
+        dropdown.classList.remove("hidden");
+      }
+
+      function updateProgressUI() {
+        const count = appState.completedChapters.length;
+        const pct = Math.round((count / CHAPTERS.length) * 100);
+        document.getElementById("progress-bar-fill").style.width = `${pct}%`;
+        document.getElementById("progress-text").textContent = `${count}/${CHAPTERS.length} Bab`;
+      }
+
+      /* ----------------------------------------------------------------------
+         10. GLOBAL WINDOW HANDLERS
+         ---------------------------------------------------------------------- */
+      window.__orixJump = function (page) {
+        const curIdx = PAGE_SEQUENCE.indexOf(appState.currentPage);
+        const nxtIdx = PAGE_SEQUENCE.indexOf(page);
+        navigateToPage(page, nxtIdx >= curIdx ? "next" : "prev");
+      };
+
+      window.__setChartStage = function (stage) {
+        stopChartReplay();
+        appState.chartStage = stage;
+        appState.chartVisibleBars = stage === 1 ? 47 : (stage === 2 ? 48 : (stage === 3 ? 52 : 60));
+        saveState();
+        syncChartUIControls();
+        refreshActiveCharts();
+      };
+
+      window.__toggleChartPlay = function () {
+        if (appState.chartPlaying) {
+          stopChartReplay();
+          syncChartUIControls();
+        } else {
+          startReplayAnimation();
+        }
+      };
+
+      window.__replayFromStart = function () {
+        appState.chartVisibleBars = 1;
+        appState.chartStage = 1;
+        startReplayAnimation();
+      };
+
+      window.__scrubChartBars = function (val) {
+        stopChartReplay();
+        appState.chartVisibleBars = Number(val);
+        syncChartUIControls();
+        refreshActiveCharts();
+      };
+
+      window.__toggleChartTheme = function () {
+        appState.chartMonochrome = !appState.chartMonochrome;
+        saveState();
+        if (fsOpen) document.getElementById("fs-controls-bar").innerHTML = buildChartControlsHTML(true);
+        if (appState.currentPage === "atlas-1") renderAtlasOne();
+        else if (typeof appState.currentPage === "number" && appState.activeTab === "chart") {
+          renderChapterSpread(CHAPTERS.find(c => c.num === appState.currentPage));
+        }
+      };
+
+      window.__toggleAnnotations = function () {
+        appState.chartShowAnnotations = !appState.chartShowAnnotations;
+        saveState();
+        if (fsOpen) document.getElementById("fs-controls-bar").innerHTML = buildChartControlsHTML(true);
+        refreshActiveCharts();
+      };
+
+      window.__toggleProjection = function () {
+        appState.chartShowProjection = !appState.chartShowProjection;
+        saveState();
+        if (fsOpen) document.getElementById("fs-controls-bar").innerHTML = buildChartControlsHTML(true);
+        refreshActiveCharts();
+      };
+
+      window.__cycleSpeed = function () {
+        const speeds = [0.5, 1, 2];
+        const next = speeds[(speeds.indexOf(appState.chartSpeed) + 1) % speeds.length];
+        appState.chartSpeed = next;
+        if (appState.chartPlaying) startReplayAnimation();
+        if (fsOpen) document.getElementById("fs-controls-bar").innerHTML = buildChartControlsHTML(true);
+        if (appState.currentPage === "atlas-1") renderAtlasOne();
+        else if (typeof appState.currentPage === "number" && appState.activeTab === "chart") {
+          renderChapterSpread(CHAPTERS.find(c => c.num === appState.currentPage));
+        }
+      };
+
+      window.__openFullscreenChart = function () {
+        fsOpen = true;
+        const modal = document.getElementById("chart-fullscreen-modal");
+        modal.classList.remove("hidden");
+        document.getElementById("fs-controls-bar").innerHTML = buildChartControlsHTML(true);
+        setTimeout(() => {
+          const fsCanvas = document.getElementById("fs-chart-canvas");
+          bindCanvasPointer(fsCanvas, () => ({ stage: appState.chartStage, visibleBars: appState.chartVisibleBars, range: [0, 60] }));
+          renderTradingViewChart(fsCanvas, { stage: appState.chartStage, visibleBars: appState.chartVisibleBars, range: [0, 60] });
+        }, 40);
+      };
+
+      window.__setDictFilter = function (cat) {
+        appState.dictFilter = cat;
+        renderAtlasTwo();
+      };
+
+      window.__resetCalcDefault = function () {
+        appState.calcBalance = 1000;
+        appState.calcRiskPct = 1.0;
+        appState.calcEntry = 3708.52;
+        appState.calcSL = 3719.26;
+        appState.calcTP = 3660.82;
+        saveState();
+        renderAtlasTwo();
+      };
+
+      window.__recalcLot = function () {
+        const bal = parseFloat(document.getElementById("calc-balance")?.value) || 0;
+        const rPct = parseFloat(document.getElementById("calc-riskpct")?.value) || 0;
+        const entry = parseFloat(document.getElementById("calc-entry")?.value) || 0;
+        const sl = parseFloat(document.getElementById("calc-sl")?.value) || 0;
+        const tp = parseFloat(document.getElementById("calc-tp")?.value) || 0;
+
+        appState.calcBalance = bal; appState.calcRiskPct = rPct;
+        appState.calcEntry = entry; appState.calcSL = sl; appState.calcTP = tp;
+        saveState();
+
+        const riskDist = Math.abs(sl - entry);
+        const rewardDist = Math.abs(entry - tp);
+        const riskUSD = bal * (rPct / 100);
+        // XAUUSD standard lot = 100 troy oz -> $100 per $1 move
+        const lotRaw = riskDist > 0 ? riskUSD / (riskDist * 100) : 0;
+        const profitUSD = lotRaw * rewardDist * 100;
+        const rrr = riskDist > 0 ? (rewardDist / riskDist) : 0;
+        const beWr = rrr > 0 ? (1 / (1 + rrr)) * 100 : 0;
+
+        const grid = document.getElementById("calc-output-grid");
+        if (!grid) return;
+        grid.innerHTML = `
+          <div class="p-3 rounded-xl bg-slate-900 border border-amber-400/40 text-center">
+            <span class="text-[9px] text-amber-300 block">REKOMENDASI LOT</span>
+            <strong class="text-sm sm:text-base text-amber-300">${lotRaw.toFixed(2)} lot</strong>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--paper-card)] border border-rose-500/35 text-center">
+            <span class="text-[9px] text-rose-500 block">RISIKO ($) / JARAK</span>
+            <strong class="text-xs sm:text-sm text-rose-500">$${riskUSD.toFixed(2)} (${riskDist.toFixed(2).replace(".", ",")})</strong>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--paper-card)] border border-emerald-500/35 text-center">
+            <span class="text-[9px] text-emerald-500 block">POTENSI TP ($) / JARAK</span>
+            <strong class="text-xs sm:text-sm text-emerald-500">$${profitUSD.toFixed(2)} (${rewardDist.toFixed(2).replace(".", ",")})</strong>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--paper-card)] border border-[var(--border-subtle)] text-center">
+            <span class="text-[9px] text-[var(--ink-muted)] block">RASIO R:R</span>
+            <strong class="text-sm text-[var(--ink-primary)]">1 : ${rrr.toFixed(2).replace(".", ",")}</strong>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--paper-card)] border border-[var(--border-subtle)] text-center">
+            <span class="text-[9px] text-[var(--ink-muted)] block">IMPAS WIN RATE</span>
+            <strong class="text-sm text-sky-500">${beWr.toFixed(1).replace(".", ",")}%</strong>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--paper-card)] border border-[var(--border-subtle)] text-center">
+            <span class="text-[9px] text-[var(--ink-muted)] block">NILAI / $1 GERAK</span>
+            <strong class="text-sm text-[var(--ink-primary)]">$${(lotRaw * 100).toFixed(2)}</strong>
+          </div>
+        `;
+      };
+
+      window.__toggleChapterComplete = function (chNum) {
+        const i = appState.completedChapters.indexOf(chNum);
+        if (i >= 0) appState.completedChapters.splice(i, 1);
+        else appState.completedChapters.push(chNum);
+        saveState();
+        updateProgressUI();
+        renderChapterSpread(CHAPTERS.find(c => c.num === chNum));
+      };
+
+      window.__switchResearchTab = function (tabId) {
+        stopChartReplay();
+        appState.activeTab = tabId;
+        saveState();
+        renderChapterSpread(CHAPTERS.find(c => c.num === appState.currentPage));
+      };
+
+      window.__copyChapterCode = function (chNum) {
+        const ch = CHAPTERS.find(c => c.num === chNum);
+        if (!ch) return;
+        navigator.clipboard.writeText(ch.pineCode).then(() => {
+          const btn = document.getElementById("btn-copy-code");
+          if (btn) { btn.textContent = "✓ Tersalin!"; setTimeout(() => { btn.textContent = "Salin Script"; }, 1800); }
+        });
+      };
+
+      window.__toggleResearchCheck = function (key) {
+        appState.researchChecks[key] = !appState.researchChecks[key];
+        saveState();
+        renderChapterSpread(CHAPTERS.find(c => c.num === appState.currentPage));
+      };
+
+      window.__saveResearchNote = function (chNum, val) {
+        appState.researchNotes[chNum] = val;
+        saveState();
+      };
+
+      window.__openTopicModal = function (chNum, topicIdx) {
+        const ch = CHAPTERS.find(c => c.num === chNum);
+        if (!ch) return;
+        const topic = ch.topics[topicIdx];
+        const info = getTopicDetail(ch, topic);
+        document.getElementById("topic-modal-badge").textContent = `BAB ${String(ch.num).padStart(2, "0")} // ${ch.title}`;
+        document.getElementById("topic-modal-title").textContent = topic;
+        document.getElementById("topic-modal-def").textContent = info.def;
+        document.getElementById("topic-modal-mech").textContent = info.mech;
+        document.getElementById("topic-modal-ind").textContent = info.ind;
+        const modal = document.getElementById("topic-modal-backdrop");
+        modal.classList.remove("hidden"); modal.classList.add("flex");
+      };
+
+      window.__closeTOC = function () { document.getElementById("toc-drawer-backdrop").classList.add("hidden"); };
+
+      window.__selectSearchResult = function (chNum, topicIdx) {
+        document.getElementById("search-results-dropdown").classList.add("hidden");
+        window.__orixJump(chNum);
+        if (topicIdx >= 0) setTimeout(() => window.__openTopicModal(chNum, topicIdx), 320);
+      };
+
+      /* ----------------------------------------------------------------------
+         11. EVENT LISTENERS
+         ---------------------------------------------------------------------- */
+      document.getElementById("btn-open-book").addEventListener("click", () => openBook("atlas-1"));
+      document.getElementById("btn-resume-book").addEventListener("click", () => openBook(appState.currentPage));
+      document.getElementById("btn-close-book").addEventListener("click", closeBookToCover);
+      document.getElementById("btn-prev-page").addEventListener("click", () => stepPage(-1));
+      document.getElementById("btn-next-page").addEventListener("click", () => stepPage(1));
+      document.getElementById("btn-goto-atlas1").addEventListener("click", () => window.__orixJump("atlas-1"));
+      document.getElementById("btn-goto-atlas2").addEventListener("click", () => window.__orixJump("atlas-2"));
+
+      document.getElementById("btn-toggle-bookmark").addEventListener("click", () => {
+        appState.bookmarkedPage = appState.bookmarkedPage === appState.currentPage ? null : appState.currentPage;
+        saveState(); updateNavigationChrome();
+      });
+
+      document.getElementById("btn-open-toc").addEventListener("click", () => {
+        renderTOCDrawer();
+        document.getElementById("toc-drawer-backdrop").classList.remove("hidden");
+      });
+      document.getElementById("btn-close-toc").addEventListener("click", window.__closeTOC);
+      document.getElementById("toc-backdrop-clickarea").addEventListener("click", window.__closeTOC);
+
+      document.querySelectorAll(".toc-jump-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          window.__orixJump(btn.getAttribute("data-jump-page"));
+          window.__closeTOC();
+        });
+      });
+      document.getElementById("btn-jump-bookmark").addEventListener("click", () => {
+        if (appState.bookmarkedPage) { window.__orixJump(appState.bookmarkedPage); window.__closeTOC(); }
+      });
+
+      const searchInput = document.getElementById("global-search-input");
+      searchInput.addEventListener("input", e => handleInstantSearch(e.target.value));
+      document.getElementById("btn-clear-search").addEventListener("click", () => {
+        searchInput.value = ""; handleInstantSearch("");
+      });
+
+      function closeTopicModal() {
+        const modal = document.getElementById("topic-modal-backdrop");
+        modal.classList.add("hidden"); modal.classList.remove("flex");
+      }
+      document.getElementById("btn-close-topic-modal").addEventListener("click", closeTopicModal);
+      document.getElementById("btn-done-topic-modal").addEventListener("click", closeTopicModal);
+      document.getElementById("topic-modal-backdrop").addEventListener("click", e => {
+        if (e.target.id === "topic-modal-backdrop") closeTopicModal();
+      });
+
+      document.getElementById("btn-close-fs-chart").addEventListener("click", () => {
+        fsOpen = false;
+        document.getElementById("chart-fullscreen-modal").classList.add("hidden");
+        refreshActiveCharts();
+      });
+
+      document.querySelectorAll(".theme-btn").forEach(btn => {
+        btn.addEventListener("click", () => applyTheme(btn.getAttribute("data-theme-btn")));
+      });
+
+      document.addEventListener("keydown", e => {
+        if (!appState.isOpen) return;
+        const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea") return;
+        if (e.key === "ArrowRight") stepPage(1);
+        else if (e.key === "ArrowLeft") stepPage(-1);
+        else if (e.key === "Escape") {
+          closeTopicModal(); window.__closeTOC();
+          if (fsOpen) { fsOpen = false; document.getElementById("chart-fullscreen-modal").classList.add("hidden"); }
+        }
+      });
+
+      let touchStartX = 0, touchStartY = 0;
+      const spreadContainer = document.getElementById("book-spread-container");
+      spreadContainer.addEventListener("touchstart", e => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+      }, { passive: true });
+      spreadContainer.addEventListener("touchend", e => {
+        // Ignore horizontal swipe inside canvas/sliders
+        if (e.target.tagName === "CANVAS" || e.target.tagName === "INPUT") return;
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        const dy = e.changedTouches[0].screenY - touchStartY;
+        if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) stepPage(dx < 0 ? 1 : -1);
+      }, { passive: true });
+
+      window.addEventListener("resize", () => {
+        if (appState.isOpen) refreshActiveCharts();
+      });
+
+      window.onload = function () {
+        applyTheme(appState.theme || "ivory");
+        updateResumeButton();
+        updateProgressUI();
+      };
+    })();
+  </script>
+</body>
+</html>
