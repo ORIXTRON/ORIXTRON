@@ -1,0 +1,3043 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORIXTRON — The Quantum Alchemist | Strategi Alchemist × Algoritma × Quantum</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel, Playfair Display, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & THEME SYSTEM (IVORY PAPER, SEPIA ARCHIVE, NIGHT INTEL)
+       ========================================================================== */
+    :root {
+      --desk-bg: radial-gradient(circle at 50% 25%, #1d283a 0%, #0b101b 75%, #060911 100%);
+      --paper-left: linear-gradient(90deg, #f3ece0 0%, #faf6ee 12%, #fcf9f2 94%, #ebe2d3 100%);
+      --paper-right: linear-gradient(270deg, #f3ece0 0%, #faf6ee 12%, #fcf9f2 94%, #e8decb 100%);
+      --paper-card: rgba(255, 252, 245, 0.88);
+      --paper-card-hover: #ffffff;
+      --ink-primary: #1a1816;
+      --ink-secondary: #4a453e;
+      --ink-muted: #787166;
+      --border-subtle: rgba(166, 138, 86, 0.28);
+      --border-strong: rgba(166, 138, 86, 0.55);
+      --accent-gold: #b48628;
+      --accent-gold-soft: rgba(180, 134, 40, 0.12);
+      --accent-navy: #14243b;
+      --spine-shadow: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(20,15,10,0.06) 45%, rgba(20,15,10,0.22) 50%, rgba(20,15,10,0.06) 55%, rgba(0,0,0,0) 100%);
+      --page-edge-color: #dfd5c3;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+    }
+
+    body.theme-sepia {
+      --desk-bg: radial-gradient(circle at 50% 25%, #2b2118 0%, #17110c 75%, #0d0906 100%);
+      --paper-left: linear-gradient(90deg, #e2d2b5 0%, #efe3cc 12%, #f3e8d3 94%, #d8c5a3 100%);
+      --paper-right: linear-gradient(270deg, #e2d2b5 0%, #efe3cc 12%, #f3e8d3 94%, #d4c09c 100%);
+      --paper-card: rgba(246, 236, 217, 0.88);
+      --paper-card-hover: #fbf3e4;
+      --ink-primary: #291d12;
+      --ink-secondary: #54412e;
+      --ink-muted: #7d664f;
+      --border-subtle: rgba(138, 98, 48, 0.3);
+      --border-strong: rgba(138, 98, 48, 0.58);
+      --accent-gold: #96631c;
+      --accent-gold-soft: rgba(150, 99, 28, 0.14);
+      --accent-navy: #3b2614;
+      --spine-shadow: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(35,20,5,0.08) 45%, rgba(35,20,5,0.28) 50%, rgba(35,20,5,0.08) 55%, rgba(0,0,0,0) 100%);
+      --page-edge-color: #cbb692;
+      --code-bg: #1c150e;
+      --code-text: #f3e8d3;
+    }
+
+    body.theme-night {
+      --desk-bg: radial-gradient(circle at 50% 25%, #131c31 0%, #070b14 75%, #04060b 100%);
+      --paper-left: linear-gradient(90deg, #0e1525 0%, #131c30 12%, #162036 94%, #0b111e 100%);
+      --paper-right: linear-gradient(270deg, #0e1525 0%, #131c30 12%, #162036 94%, #0a0f1c 100%);
+      --paper-card: rgba(24, 35, 58, 0.88);
+      --paper-card-hover: #1e2c49;
+      --ink-primary: #f1f5f9;
+      --ink-secondary: #cbd5e1;
+      --ink-muted: #8494ad;
+      --border-subtle: rgba(212, 175, 55, 0.22);
+      --border-strong: rgba(212, 175, 55, 0.48);
+      --accent-gold: #e5b94c;
+      --accent-gold-soft: rgba(229, 185, 76, 0.14);
+      --accent-navy: #38bdf8;
+      --spine-shadow: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.25) 45%, rgba(0,0,0,0.65) 50%, rgba(0,0,0,0.25) 55%, rgba(0,0,0,0) 100%);
+      --page-edge-color: #1e293b;
+      --code-bg: #070b14;
+      --code-text: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--desk-bg);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.5s ease;
+    }
+
+    .font-display { font-family: 'Cinzel', serif; }
+    .font-serif-editorial { font-family: 'Playfair Display', serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+
+    /* ==========================================================================
+       2. GOLD FOIL EMBOSSED TYPOGRAPHY & LEATHER COVER TEXTURE
+       ========================================================================== */
+    .gold-foil-text {
+      background: linear-gradient(135deg, #b8892a 0%, #f5df96 28%, #d4af37 52%, #fff3c4 75%, #9c711c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.65));
+    }
+
+    .gold-foil-border {
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      box-shadow:
+        inset 0 0 18px rgba(212, 175, 55, 0.12),
+        0 0 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .publisher-imprint {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(6, 10, 18, 0.92) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 243, 196, 0.22),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.85),
+        0 4px 14px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .publisher-imprint::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 243, 196, 0.25), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.75s ease;
+      pointer-events: none;
+    }
+
+    .publisher-imprint:hover {
+      border-color: rgba(245, 223, 150, 0.8);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 243, 196, 0.35),
+        0 0 18px rgba(212, 175, 55, 0.28);
+    }
+
+    .publisher-imprint:hover::after { left: 150%; }
+
+    .leather-cover {
+      background-color: #0b1220;
+      background-image:
+        radial-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0),
+        linear-gradient(145deg, #131f36 0%, #0a101d 55%, #060a12 100%);
+      background-size: 16px 16px, 24px 24px, 100% 100%;
+      background-position: 0 0, 8px 8px, 0 0;
+    }
+
+    /* ==========================================================================
+       3. 3D BOOK COVER STAGE, QUANTUM ORBIT & FLIP ANIMATIONS
+       ========================================================================== */
+    .book-perspective { perspective: 2400px; }
+
+    .cover-wrapper {
+      transform-style: preserve-3d;
+      transition: transform 1.05s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.8s ease;
+      transform-origin: left center;
+    }
+
+    .cover-wrapper.is-opening {
+      transform: rotateY(-165deg) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes reverseSpin {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .orbit-cw { transform-origin: 50px 50px; animation: slowSpin 28s linear infinite; }
+    .orbit-ccw { transform-origin: 50px 50px; animation: reverseSpin 20s linear infinite; }
+
+    .cover-spine-ridge {
+      background: linear-gradient(90deg,
+        #05080f 0%,
+        #1a2844 18%,
+        #090e1a 38%,
+        #18253f 56%,
+        #070b14 82%,
+        rgba(212, 175, 55, 0.35) 98%,
+        #05080f 100%
+      );
+    }
+
+    .gilded-edges-right {
+      background: repeating-linear-gradient(
+        90deg,
+        #d4af37 0px,
+        #f7e49c 1px,
+        #8f6b18 2px,
+        #e5c158 3px
+      );
+    }
+
+    /* ==========================================================================
+       4. OPEN BOOK TWO-PAGE SPREAD & 3D PAGE TURN LEAF
+       ========================================================================== */
+    .book-hardcover-casing {
+      background: linear-gradient(145deg, #182338 0%, #0b111e 100%);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow:
+        0 28px 65px -12px rgba(0, 0, 0, 0.82),
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    }
+
+    .book-page-left {
+      background: var(--paper-left);
+      color: var(--ink-primary);
+      box-shadow:
+        -6px 0 0 var(--page-edge-color),
+        -11px 2px 0 rgba(0, 0, 0, 0.14),
+        -12px 0 0 var(--page-edge-color);
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    .book-page-right {
+      background: var(--paper-right);
+      color: var(--ink-primary);
+      box-shadow:
+        6px 0 0 var(--page-edge-color),
+        11px 2px 0 rgba(0, 0, 0, 0.14),
+        12px 0 0 var(--page-edge-color);
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    .paper-texture::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.25;
+      background-image: radial-gradient(rgba(140, 120, 90, 0.15) 0.75px, transparent 0.75px);
+      background-size: 14px 14px;
+      border-radius: inherit;
+    }
+
+    .book-spine-center {
+      background: var(--spine-shadow);
+      pointer-events: none;
+    }
+
+    .page-flip-leaf {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      z-index: 35;
+      pointer-events: none;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      border-radius: 0.75rem;
+      display: none;
+    }
+
+    .page-flip-leaf.flip-next {
+      display: block;
+      right: 0;
+      transform-origin: left center;
+      background: var(--paper-right);
+      border-left: 1px solid var(--border-strong);
+      box-shadow: -18px 0 38px rgba(0, 0, 0, 0.32);
+      animation: flipForward 0.58s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+    }
+
+    .page-flip-leaf.flip-prev {
+      display: block;
+      left: 0;
+      transform-origin: right center;
+      background: var(--paper-left);
+      border-right: 1px solid var(--border-strong);
+      box-shadow: 18px 0 38px rgba(0, 0, 0, 0.32);
+      animation: flipBackward 0.58s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+    }
+
+    @keyframes flipForward {
+      0% { transform: rotateY(0deg); filter: brightness(1); }
+      45% { filter: brightness(0.9); }
+      100% { transform: rotateY(-178deg); filter: brightness(0.8); opacity: 0.12; }
+    }
+
+    @keyframes flipBackward {
+      0% { transform: rotateY(0deg); filter: brightness(1); }
+      45% { filter: brightness(0.9); }
+      100% { transform: rotateY(178deg); filter: brightness(0.8); opacity: 0.12; }
+    }
+
+    .bookmark-ribbon {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease;
+    }
+    .bookmark-ribbon:hover { transform: translateY(4px); }
+
+    .page-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .page-scroll::-webkit-scrollbar-track { background: transparent; }
+    .page-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 9999px; }
+
+    .content-reveal { animation: contentFadeIn 0.36s ease-out; }
+    @keyframes contentFadeIn {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .formula-box {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.94) 0%, rgba(20, 34, 62, 0.96) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      color: #f8fafc;
+    }
+
+    @media (max-width: 1023px) {
+      .book-page-left, .book-page-right { box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35); }
+      .page-flip-leaf { width: 100%; }
+    }
+  </style>
+</head>
+<body class="theme-ivory antialiased selection:bg-amber-500/30">
+
+  <!-- ========================================================================
+       STAGE 1: 3D INTERACTIVE HARDCOVER BOOK COVER
+       ======================================================================== -->
+  <section id="cover-stage" class="min-h-screen flex items-center justify-center p-4 sm:p-6 md:p-10 book-perspective relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+      <div class="w-[560px] h-[560px] rounded-full bg-amber-500/10 blur-[130px]"></div>
+      <div class="w-[340px] h-[340px] rounded-full bg-sky-500/10 blur-[100px] translate-x-24 -translate-y-16"></div>
+    </div>
+
+    <div id="book-cover-card" class="cover-wrapper relative w-full max-w-[680px] rounded-r-2xl rounded-l-md leather-cover gold-foil-border shadow-[0_35px_90px_rgba(0,0,0,0.88)] overflow-hidden flex">
+      <!-- Realistic Book Spine Ridge -->
+      <div class="w-6 sm:w-9 shrink-0 cover-spine-ridge border-r border-amber-500/30 relative flex flex-col justify-between py-8 items-center">
+        <span class="w-4 h-[2px] bg-amber-400/50"></span>
+        <span class="w-4 h-[2px] bg-amber-400/50"></span>
+        <span class="font-mono-code text-[9px] tracking-[0.22em] text-amber-300/60 -rotate-90 whitespace-nowrap">ORIXTRON • QUANTUM ALCHEMIST • VOL. II</span>
+        <span class="w-4 h-[2px] bg-amber-400/50"></span>
+        <span class="w-4 h-[2px] bg-amber-400/50"></span>
+      </div>
+
+      <!-- Main Front Cover Board -->
+      <div class="flex-1 p-5 sm:p-9 md:p-11 relative flex flex-col justify-between min-h-[660px] sm:min-h-[740px]">
+        <!-- Inner Gold Foil Filigree Frame -->
+        <div class="pointer-events-none absolute inset-3 sm:inset-5 border border-amber-400/35 rounded-lg"></div>
+        <div class="pointer-events-none absolute inset-4 sm:inset-6 border border-amber-400/15 rounded-md"></div>
+
+        <!-- Corner Gold Ornaments -->
+        <svg class="pointer-events-none absolute top-4 left-4 sm:top-6 sm:left-6 w-8 h-8 text-amber-400/70" viewBox="0 0 32 32" fill="none">
+          <path d="M2 24V2H24M2 10H10V2" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="6" cy="6" r="1.5" fill="currentColor"/>
+        </svg>
+        <svg class="pointer-events-none absolute top-4 right-4 sm:top-6 sm:right-6 w-8 h-8 text-amber-400/70 rotate-90" viewBox="0 0 32 32" fill="none">
+          <path d="M2 24V2H24M2 10H10V2" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="6" cy="6" r="1.5" fill="currentColor"/>
+        </svg>
+        <svg class="pointer-events-none absolute bottom-4 left-4 sm:bottom-6 sm:left-6 w-8 h-8 text-amber-400/70 -rotate-90" viewBox="0 0 32 32" fill="none">
+          <path d="M2 24V2H24M2 10H10V2" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="6" cy="6" r="1.5" fill="currentColor"/>
+        </svg>
+        <svg class="pointer-events-none absolute bottom-4 right-4 sm:bottom-6 sm:right-6 w-8 h-8 text-amber-400/70 rotate-180" viewBox="0 0 32 32" fill="none">
+          <path d="M2 24V2H24M2 10H10V2" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="6" cy="6" r="1.5" fill="currentColor"/>
+        </svg>
+
+        <!-- Top Institutional Crest & Badge -->
+        <div class="relative z-10 text-center pt-2">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-amber-400/40 bg-amber-500/10 mb-5">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+            <span class="font-mono-code text-[10px] sm:text-xs tracking-[0.2em] text-amber-200 uppercase">
+              SAHAM • FOREX • KOMODITAS • QUANTUM
+            </span>
+          </div>
+
+          <!-- Animated Alchemical Transmutation + Quantum Atom Crest SVG -->
+          <div class="mx-auto w-24 h-24 sm:w-28 sm:h-28 mb-4 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_4px_14px_rgba(212,175,55,0.42)]">
+              <defs>
+                <linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f7e49c"/>
+                  <stop offset="50%" stop-color="#d4af37"/>
+                  <stop offset="100%" stop-color="#8f6b18"/>
+                </linearGradient>
+              </defs>
+              <!-- Outer Alchemical Circle & Square -->
+              <circle cx="50" cy="50" r="44" fill="none" stroke="url(#crestGold)" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <rect x="20" y="20" width="60" height="60" fill="none" stroke="url(#crestGold)" stroke-width="1.3" class="orbit-cw"/>
+              <polygon points="50,12 84,70 16,70" fill="rgba(212,175,55,0.06)" stroke="url(#crestGold)" stroke-width="1.5"/>
+              <!-- Quantum Elliptical Orbits -->
+              <ellipse cx="50" cy="50" rx="36" ry="13" fill="none" stroke="#38bdf8" stroke-width="1.1" opacity="0.8" transform="rotate(30 50 50)"/>
+              <ellipse cx="50" cy="50" rx="36" ry="13" fill="none" stroke="#38bdf8" stroke-width="1.1" opacity="0.8" transform="rotate(-30 50 50)"/>
+              <ellipse cx="50" cy="50" rx="36" ry="13" fill="none" stroke="url(#crestGold)" stroke-width="1.1" opacity="0.7" transform="rotate(90 50 50)"/>
+              <!-- Philosopher's Core Singularity -->
+              <circle cx="50" cy="50" r="7" fill="rgba(212,175,55,0.2)" stroke="url(#crestGold)" stroke-width="1.6"/>
+              <circle cx="50" cy="50" r="3" fill="url(#crestGold)"/>
+            </svg>
+          </div>
+
+          <p class="font-mono-code text-xs tracking-[0.32em] text-amber-400/90 uppercase mb-2">
+            ORIXTRON — KITAB QUANTITATIVE ALCHEMY
+          </p>
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-wider gold-foil-text leading-tight">
+            THE QUANTUM ALCHEMIST
+          </h1>
+          <p class="font-mono-code text-xs sm:text-sm tracking-[0.18em] text-sky-300/90 uppercase mt-2">
+            STRATEGY ALCHEMIST × ALGORITMA × QUANTUM
+          </p>
+          <div class="w-36 h-[1.5px] mx-auto my-3.5 bg-gradient-to-r from-transparent via-amber-400 to-transparent"></div>
+          <p class="font-serif-editorial italic text-sm sm:text-base text-amber-100/90 max-w-lg mx-auto leading-relaxed">
+            “Mentransmutasi entropi data mentah menjadi alfa lintas kelas aset melalui hukum fisika statistik, kalkulus stokastik, algoritma adaptif, dan superposisi kuantum.”
+          </p>
+        </div>
+
+        <!-- Middle 4-Metric Gold Embossed Grid -->
+        <div class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 my-5">
+          <div class="rounded-xl border border-amber-400/30 bg-slate-950/65 p-3 text-center backdrop-blur-sm">
+            <div class="font-display text-xl sm:text-2xl font-bold text-amber-300">20</div>
+            <div class="text-[11px] text-slate-300 font-medium mt-0.5">Bab Riset</div>
+          </div>
+          <div class="rounded-xl border border-amber-400/30 bg-slate-950/65 p-3 text-center backdrop-blur-sm">
+            <div class="font-display text-xl sm:text-2xl font-bold text-amber-300">5</div>
+            <div class="text-[11px] text-slate-300 font-medium mt-0.5">Pilar Disiplin</div>
+          </div>
+          <div class="rounded-xl border border-amber-400/30 bg-slate-950/65 p-3 text-center backdrop-blur-sm">
+            <div class="font-display text-lg sm:text-xl font-bold text-sky-300 pt-0.5">3 Aset</div>
+            <div class="text-[11px] text-slate-300 font-medium mt-0.5">Saham • FX • Komoditas</div>
+          </div>
+          <div class="rounded-xl border border-amber-400/30 bg-slate-950/65 p-3 text-center backdrop-blur-sm">
+            <div class="font-display text-lg sm:text-xl font-bold text-amber-300 pt-0.5">Code+Lab</div>
+            <div class="text-[11px] text-slate-300 font-medium mt-0.5">Fisika &amp; Matematika</div>
+          </div>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="relative z-10 text-center pb-2">
+          <p class="font-mono-code text-[10px] tracking-[0.16em] text-slate-400 uppercase mb-4">
+            Bedah Data Tick • Kode Python/Qiskit/Pine • Termodinamika Pasar • Kalkulus Itô
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button id="btn-open-book" type="button"
+              class="group w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 font-bold text-sm sm:text-base tracking-wide shadow-[0_10px_30px_rgba(212,175,55,0.4)] hover:shadow-[0_14px_38px_rgba(212,175,55,0.65)] transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5 cursor-pointer">
+              <span>Buka Kitab Quantum Alchemist</span>
+              <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+              </svg>
+            </button>
+
+            <button id="btn-resume-book" type="button"
+              class="hidden w-full sm:w-auto px-5 py-3.5 rounded-xl border border-amber-400/50 bg-slate-900/80 text-amber-200 hover:bg-amber-500/15 font-medium text-sm transition-all cursor-pointer">
+              Lanjutkan Terakhir Dibaca
+            </button>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-amber-400/20 flex flex-col items-center justify-center">
+            <div class="publisher-imprint inline-flex items-center gap-2.5 px-5 py-2 rounded-full">
+              <span class="w-1.5 h-1.5 rotate-45 bg-amber-400/80"></span>
+              <span class="font-display text-xs sm:text-sm font-bold tracking-[0.22em] gold-foil-text lowercase">
+                created by orixtron tech.
+              </span>
+              <span class="w-1.5 h-1.5 rotate-45 bg-amber-400/80"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gilded Gold Page Fore-Edge -->
+      <div class="w-2.5 sm:w-3.5 shrink-0 gilded-edges-right opacity-90"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       STAGE 2: OPEN HARDCOVER BOOK SPREAD (TWO-PAGE QUANTUM WORKBENCH)
+       ======================================================================== -->
+  <main id="book-workspace" class="hidden min-h-screen flex flex-col justify-between py-3 px-2 sm:px-5 md:px-8 max-w-[1640px] mx-auto">
+
+    <!-- TOP EDITORIAL CONTROL BAR -->
+    <header class="w-full rounded-2xl bg-slate-900/85 backdrop-blur-md border border-amber-500/25 px-3 sm:px-5 py-2.5 mb-3 flex flex-wrap items-center justify-between gap-2.5 shadow-xl">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="btn-open-toc" type="button"
+          class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
+          </svg>
+          <span>Daftar Isi</span>
+        </button>
+
+        <button id="btn-goto-atlas1" type="button"
+          class="hidden md:inline-flex px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition cursor-pointer">
+          Peta 5 Pilar
+        </button>
+
+        <button id="btn-goto-atlas2" type="button"
+          class="hidden md:inline-flex px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition cursor-pointer">
+          Arsitek &amp; Mesin Aset
+        </button>
+      </div>
+
+      <!-- Instant Search Input -->
+      <div class="relative flex-1 max-w-md min-w-[180px]">
+        <div class="relative flex items-center">
+          <svg class="w-4 h-4 text-amber-400/80 absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+          </svg>
+          <input id="global-search-input" type="text" autocomplete="off"
+            placeholder="Cari bab, rumus, kode (Itô, Kalman, QUBO, Hurst, XAUUSD, IHSG)..."
+            class="w-full pl-9 pr-8 py-1.5 sm:py-2 rounded-xl bg-slate-950/80 border border-slate-700 focus:border-amber-400 focus:outline-none text-xs sm:text-sm text-slate-100 placeholder-slate-400 transition" />
+          <button id="btn-clear-search" type="button" class="hidden absolute right-2.5 text-slate-400 hover:text-white text-xs cursor-pointer">✕</button>
+        </div>
+        <div id="search-results-dropdown"
+          class="hidden absolute left-0 right-0 mt-2 max-h-80 overflow-y-auto rounded-xl bg-slate-900 border border-amber-500/40 shadow-2xl z-50 divide-y divide-slate-800">
+        </div>
+      </div>
+
+      <!-- Progress Pill, Theme Switcher & Close Cover -->
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/70 border border-slate-800">
+          <div class="w-16 h-1.5 rounded-full bg-slate-800 overflow-hidden">
+            <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <span id="progress-text" class="font-mono-code text-[11px] text-amber-300 font-semibold">0/20 Bab</span>
+        </div>
+
+        <div class="flex items-center rounded-xl bg-slate-950/80 p-1 border border-slate-800" title="Tema Kertas Bacaan">
+          <button type="button" data-theme-btn="ivory"
+            class="theme-btn px-2 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer bg-amber-500 text-slate-950">
+            Gading
+          </button>
+          <button type="button" data-theme-btn="sepia"
+            class="theme-btn px-2 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer text-slate-300 hover:text-white">
+            Sepia
+          </button>
+          <button type="button" data-theme-btn="night"
+            class="theme-btn px-2 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer text-slate-300 hover:text-white">
+            Malam
+          </button>
+        </div>
+
+        <button id="btn-close-book" type="button" title="Tutup Sampul Buku"
+          class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-amber-300 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         HARDCOVER OPEN BOOK CASING & TWO-PAGE SPREAD
+         ====================================================================== -->
+    <div id="book-spread-container" class="book-perspective relative flex-1 flex items-stretch my-1">
+      <div class="book-hardcover-casing w-full rounded-2xl p-1.5 sm:p-3 md:p-4 relative flex flex-col lg:flex-row gap-3 lg:gap-0 shadow-2xl">
+
+        <!-- Hanging Silk Bookmark Ribbon -->
+        <button id="btn-toggle-bookmark" type="button" title="Pasang / Lepas Pita Pembatas Halaman"
+          class="bookmark-ribbon absolute -top-1 right-8 sm:right-14 z-30 w-7 h-12 bg-red-700 hover:bg-red-600 shadow-lg flex items-start justify-center pt-1.5 text-amber-200 cursor-pointer">
+          <svg id="bookmark-star-icon" class="w-3.5 h-3.5 opacity-60" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+          </svg>
+        </button>
+
+        <!-- 3D Animated Turning Leaf Overlay -->
+        <div id="page-flip-leaf" class="page-flip-leaf"></div>
+
+        <!-- Central Spine Crease Shadow -->
+        <div class="hidden lg:block book-spine-center absolute top-3 bottom-3 left-1/2 -translate-x-1/2 w-12 z-20"></div>
+
+        <!-- LEFT PAGE -->
+        <article id="left-page"
+          class="book-page-left paper-texture relative w-full lg:w-1/2 rounded-xl lg:rounded-r-none lg:rounded-l-xl p-5 sm:p-7 md:p-8 flex flex-col justify-between lg:min-h-[690px] lg:max-h-[79vh] overflow-y-auto page-scroll">
+          <div id="left-page-content" class="relative z-10 flex-1 flex flex-col"></div>
+
+          <div class="relative z-10 pt-4 mt-5 border-t border-[var(--border-subtle)] flex items-center justify-between text-[11px] font-mono-code text-[var(--ink-muted)]">
+            <span id="left-folio-label">ORIXTRON // QUANTUM ALCHEMIST</span>
+            <span id="left-page-number">FOLIO L-01</span>
+          </div>
+        </article>
+
+        <!-- RIGHT PAGE -->
+        <article id="right-page"
+          class="book-page-right paper-texture relative w-full lg:w-1/2 rounded-xl lg:rounded-l-none lg:rounded-r-xl p-5 sm:p-7 md:p-8 flex flex-col justify-between lg:min-h-[690px] lg:max-h-[79vh] overflow-y-auto page-scroll">
+          <div id="right-page-content" class="relative z-10 flex-1 flex flex-col"></div>
+
+          <div class="relative z-10 pt-4 mt-5 border-t border-[var(--border-subtle)] flex items-center justify-between text-[11px] font-mono-code text-[var(--ink-muted)]">
+            <span id="right-folio-label">LABORATORIUM KUANTITATIF</span>
+            <span id="right-page-number">FOLIO R-01</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- BOTTOM PAGE TURN NAVIGATION BAR -->
+    <footer class="w-full rounded-2xl bg-slate-900/85 backdrop-blur-md border border-amber-500/25 px-3 sm:px-6 py-2.5 mt-3 flex items-center justify-between gap-3 shadow-xl">
+      <button id="btn-prev-page" type="button"
+        class="px-3.5 sm:px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-100 text-xs sm:text-sm font-semibold flex items-center gap-2 border border-slate-700 transition cursor-pointer">
+        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+        </svg>
+        <span>Halaman Sebelumnya</span>
+      </button>
+
+      <div class="flex flex-col sm:flex-row items-center gap-1 sm:gap-3 text-center">
+        <span id="footer-page-indicator" class="font-mono-code text-xs sm:text-sm font-semibold text-amber-300">
+          ATLAS I — PETA LIMA PILAR QUANTUM ALCHEMIST
+        </span>
+        <span class="hidden md:inline text-[11px] text-slate-400">
+          (Gunakan tombol ← / → atau geser layar)
+        </span>
+      </div>
+
+      <button id="btn-next-page" type="button"
+        class="px-3.5 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 disabled:opacity-40 disabled:pointer-events-none text-slate-950 text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md transition cursor-pointer">
+        <span>Halaman Berikutnya</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </footer>
+  </main>
+
+  <!-- ========================================================================
+       TABLE OF CONTENTS DRAWER
+       ======================================================================== -->
+  <div id="toc-drawer-backdrop" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex">
+    <aside class="w-full max-w-lg bg-slate-950 border-r border-amber-500/35 h-full flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <p class="font-mono-code text-[10px] tracking-[0.25em] text-amber-400 uppercase">ORIXTRON // INDEKS KITAB</p>
+          <h2 class="font-display text-xl font-bold text-white">Daftar Isi &amp; Lima Pilar Riset</h2>
+        </div>
+        <button id="btn-close-toc" type="button" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-4 bg-slate-900/70 border-b border-slate-800 grid grid-cols-2 gap-2">
+        <button type="button" data-jump-page="atlas-1"
+          class="toc-jump-btn p-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-left transition cursor-pointer">
+          <div class="font-mono-code text-[10px] text-amber-300">ATLAS I</div>
+          <div class="text-xs font-semibold text-white">Manifesto &amp; Peta 5 Pilar</div>
+        </button>
+        <button type="button" data-jump-page="atlas-2"
+          class="toc-jump-btn p-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-left transition cursor-pointer">
+          <div class="font-mono-code text-[10px] text-amber-300">ATLAS II</div>
+          <div class="text-xs font-semibold text-white">8 Arsitek &amp; 6 Mesin Aset</div>
+        </button>
+      </div>
+
+      <div id="drawer-bookmark-banner" class="hidden px-4 py-2.5 bg-red-950/60 border-b border-red-500/30 flex items-center justify-between">
+        <span id="drawer-bookmark-label" class="text-xs text-red-200 font-medium">Pita Pembatas: Bab 01</span>
+        <button id="btn-jump-bookmark" type="button" class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-xs font-semibold cursor-pointer">Buka</button>
+      </div>
+
+      <div id="toc-list-container" class="flex-1 overflow-y-auto p-4 space-y-5 page-scroll"></div>
+    </aside>
+    <div id="toc-backdrop-clickarea" class="flex-1"></div>
+  </div>
+
+  <!-- ========================================================================
+       TOPIC CONCEPT DETAIL MODAL
+       ======================================================================== -->
+  <div id="topic-modal-backdrop" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 items-center justify-center p-4">
+    <div class="w-full max-w-xl rounded-2xl bg-slate-900 border border-amber-400/45 shadow-2xl overflow-hidden content-reveal">
+      <div class="px-6 py-4 bg-gradient-to-r from-slate-950 to-slate-900 border-b border-amber-500/25 flex items-start justify-between gap-4">
+        <div>
+          <span id="topic-modal-badge" class="font-mono-code text-[11px] text-amber-400 uppercase tracking-wider">BAB 01 // KONSEP INTI</span>
+          <h3 id="topic-modal-title" class="font-serif-editorial text-xl sm:text-2xl font-bold text-white mt-0.5">Entropi Shannon</h3>
+        </div>
+        <button id="btn-close-topic-modal" type="button" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-sm text-slate-200 leading-relaxed">
+        <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+          <div class="font-mono-code text-[11px] text-amber-400 uppercase mb-1">01 // Formulasi Matematika &amp; Fisika</div>
+          <p id="topic-modal-def" class="text-slate-200"></p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+          <div class="font-mono-code text-[11px] text-sky-400 uppercase mb-1">02 // Implementasi Algoritmik &amp; Quantum</div>
+          <p id="topic-modal-mech" class="text-slate-300"></p>
+        </div>
+        <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-400/30">
+          <div class="font-mono-code text-[11px] text-amber-300 uppercase mb-1">03 // Eksekusi Lintas Aset (Saham • Forex • Komoditas)</div>
+          <p id="topic-modal-ind" class="text-amber-100/90"></p>
+        </div>
+      </div>
+      <div class="px-6 py-3.5 bg-slate-950/80 border-t border-slate-800 flex justify-end">
+        <button id="btn-done-topic-modal" type="button"
+          class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm cursor-pointer">
+          Tutup Kartu Riset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION DATA & INTERACTIVE BOOK ENGINE
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. FIVE PILLARS (DISCIPLINES) & 20 CHAPTERS DATA
+         ---------------------------------------------------------------------- */
+      const PILLARS = [
+        {
+          id: "PILLAR-01",
+          code: "PILAR I",
+          name: "ALKIMIA DATA & MIKROSTRUKTUR PASAR",
+          level: "BEDAH DATA TICK, ENTROPI & FRAKTAL",
+          chapters: [1, 2, 3, 4]
+        },
+        {
+          id: "PILLAR-02",
+          code: "PILAR II",
+          name: "FISIKA EKONOMI & MEKANIKA STATISTIK",
+          level: "TERMODINAMIKA, FLUIDA & TRANSISI FASE",
+          chapters: [5, 6, 7, 8]
+        },
+        {
+          id: "PILLAR-03",
+          code: "PILAR III",
+          name: "MATEMATIKA STOKASTIK & KALKULUS KUANTITATIF",
+          level: "KALKULUS ITÔ, PDE, KOPULA & KONTROL OPTIMAL",
+          chapters: [9, 10, 11, 12]
+        },
+        {
+          id: "PILLAR-04",
+          code: "PILAR IV",
+          name: "ARSITEKTUR ALGORITMA & KECERDASAN MESIN",
+          level: "PIPELINE, KALMAN FILTER, HMM & DEEP RL",
+          chapters: [13, 14, 15, 16]
+        },
+        {
+          id: "PILLAR-05",
+          code: "PILAR V",
+          name: "KOMPUTASI KUANTUM & ALKIMIA PORTOFOLIO",
+          level: "SUPERPOSISI, QAE MONTE CARLO & QUBO ANNEALING",
+          chapters: [17, 18, 19, 20]
+        }
+      ];
+
+      const PILLAR_STAGES = [
+        {
+          stage: "PILAR I // ALKIMIA DATA & MIKROSTRUKTUR PASAR",
+          range: "BAB 01–04",
+          startChapter: 1,
+          desc: "Memurnikan data mentah tick-by-tick menjadi sinyal alfa: Entropi Order Book, Eksponen Hurst fraktal, Dekomposisi Fourier/Wavelet, dan struktur likuiditas Saham, Forex, serta Komoditas."
+        },
+        {
+          stage: "PILAR II // FISIKA EKONOMI & MEKANIKA STATISTIK",
+          range: "BAB 05–08",
+          startChapter: 5,
+          desc: "Memodelkan pasar sebagai sistem fisik dinamis: Difusi Fokker-Planck, Suhu Volatilitas Boltzmann, Viskositas Fluida Order Flow, dan Transisi Fase Model Ising."
+        },
+        {
+          stage: "PILAR III // MATEMATIKA STOKASTIK & KALKULUS KUANTITATIF",
+          range: "BAB 09–12",
+          startChapter: 9,
+          desc: "Menurunkan persamaan diferensial stokastik Itô, dinamika Greeks & permukaan volatilitas, matriks eigenvalue korelasi lintas aset, hingga eksekusi optimal Almgren-Chriss & Kelly."
+        },
+        {
+          stage: "PILAR IV // ARSITEKTUR ALGORITMA & KECERDASAN MESIN",
+          range: "BAB 13–16",
+          startChapter: 13,
+          desc: "Membangun mesin eksekusi algoritmik: Event-Driven Backtester, Kalman Filter Statistical Arbitrage, Hidden Markov Model deteksi rezim pasar, dan Deep Reinforcement Learning."
+        },
+        {
+          stage: "PILAR V // KOMPUTASI KUANTUM & ALKIMIA PORTOFOLIO",
+          range: "BAB 17–20",
+          startChapter: 17,
+          desc: "Melompat ke batas komputasi kuantum: Superposisi probabilitas harga, Quantum Amplitude Estimation (QAE), Quantum Annealing QUBO untuk portofolio lintas aset, dan Sintesis Agung."
+        }
+      ];
+
+      const CORE_PILLARS = [
+        "Bedah Data Tick & Entropi",
+        "Ekonofisika & Termodinamika",
+        "Kalkulus Stokastik Itô & PDE",
+        "Algoritma Kalman, HMM & RL",
+        "Superposisi & QUBO Quantum",
+        "Sintesis Saham • FX • Komoditas"
+      ];
+
+      const ARCHITECTS_ARCHIVE = [
+        {
+          name: "Louis Bachelier & Kiyoshi Itô",
+          era: "Matematika Stokastik (1900 / 1944)",
+          focus: "Gerak Brown & Lema Itô",
+          category: "Matematika & Stokastik",
+          detail: "Bachelier merumuskan gerak acak harga aset lima tahun sebelum Einstein menjelaskan gerak Brown fisik; Itô kemudian menciptakan kalkulus diferensial stokastik dX = μdt + σdW yang menjadi tulang punggung seluruh keuangan kuantitatif."
+        },
+        {
+          name: "Claude Shannon & Benoit Mandelbrot",
+          era: "Teori Informasi & Fraktal (1948 / 1963)",
+          focus: "Entropi Informasi & Dimensi Fraktal",
+          category: "Bedah Data & Informasi",
+          detail: "Shannon mengukur tingkat ketidakpastian aliran bit (dan buku order), sedangkan Mandelbrot membuktikan bahwa ekor distribusi return saham, forex, dan komoditas bersifat fraktal berekor tebal (fat-tailed), bukan kurva lonceng Gaussian."
+        },
+        {
+          name: "Ludwig Boltzmann & H. Eugene Stanley",
+          era: "Termodinamika & Ekonofisika (1877 / 1995)",
+          focus: "Mekanika Statistik & Hukum Pangkat",
+          category: "Fisika & Termodinamika",
+          detail: "Menghubungkan mikro-interaksi jutaan partikel (atau pesanan trader) dengan besaran makro seperti suhu volatilitas, entropi sistem, dan hukum pangkat (power-law) pada kejatuhan pasar."
+        },
+        {
+          name: "Rudolf E. Kálmán",
+          era: "Teori Kontrol & Estimasi (1960)",
+          focus: "Kalman Filter & State-Space Model",
+          category: "Algoritma & AI",
+          detail: "Algoritma rekursif yang memisahkan sinyal keadaan tersembunyi (seperti rasio lindung nilai dinamis antar pasangan saham atau komoditas) dari derau pengukuran pasar secara real-time."
+        },
+        {
+          name: "Jim Simons (Renaissance Medallion)",
+          era: "Alkimia Kuantitatif Modern (1988–2024)",
+          focus: "Pengenalan Pola Non-Linier & HMM",
+          category: "Algoritma & AI",
+          detail: "Membuktikan bahwa tim fisikawan, matematikawan, dan kriptografer dapat mengekstrak sinyal statistik mikroskopis secara konsisten dari lautan data historis lintas ekuitas, mata uang, dan berjangka komoditas."
+        },
+        {
+          name: "Richard Feynman & Peter Shor",
+          era: "Komputasi Kuantum (1982 / 1994)",
+          focus: "Simulasi Kuantum & Amplitudo Probabilitas",
+          category: "Komputasi Kuantum",
+          detail: "Menggagas komputer yang memanfaatkan superposisi dan interferensi kuantum untuk menyimulasikan sistem probabilistik kompleks secara eksponensial lebih efisien dibanding simulasi Monte Carlo klasik."
+        },
+        {
+          name: "Robert Almgren & Neil Chriss",
+          era: "Mikrostruktur & Eksekusi Optimal (2000)",
+          focus: "Minimalisasi Dampak Pasar (Market Impact)",
+          category: "Matematika & Stokastik",
+          detail: "Merumuskan kerangka matematika untuk memecah pesanan institusional raksasa agar keseimbangan antara biaya dampak likuiditas permanen/temporer dan risiko volatilitas tercapai secara optimal."
+        },
+        {
+          name: "Hermes Trismegistus & Newton (Alchemist)",
+          era: "Filsafat Transmutasi & Hukum Gerak",
+          focus: "Solve et Coagula (Uraikan & Satukan)",
+          category: "Fisika & Termodinamika",
+          detail: "Prinsip alkimia klasik 'Solve et Coagula' menjadi metafora kerja kuantitatif: menguraikan (Solve) rangkaian waktu harga yang kacau menjadi komponen frekuensi dan entropi, lalu menyatukannya kembali (Coagula) menjadi strategi eksekusi bermargin."
+        }
+      ];
+
+      const ASSET_ENGINES = [
+        {
+          name: "Ekuitas / Saham (IDX & Global)",
+          monogram: "EQT",
+          surface: "Order book bid-ask bertingkat, frekuensi lot ritel vs institusi, dan rotasi sektor.",
+          behind: "Bandarmology kuantitatif (net foreign flow, broker concentration), kointegrasi pasangan saham sektoral, dan faktor eigenvalue Fama-French."
+        },
+        {
+          name: "Valuta Asing / Forex (G10 & EM)",
+          monogram: "FX",
+          surface: "Pasangan mata uang 24 jam (EURUSD, USDJPY, USDIDR) dengan spread mikro.",
+          behind: "Paritas suku bunga (Covered Interest Parity), carry trade momentum, dekomposisi siklus sesi London-New York, dan aliran likuiditas antarbank."
+        },
+        {
+          name: "Komoditas (XAUUSD, Minyak, Nikel)",
+          monogram: "CMD",
+          surface: "Kontrak spot dan berjangka (futures) dengan struktur contango dan backwardation.",
+          behind: "Korelasi imbal hasil riil obligasi (TIPS) pada Emas, keseimbangan inventori fisik, musiman (seasonality), dan lompatan Poisson saat rilis data makro."
+        },
+        {
+          name: "Mesin Alchemist (Feature Extraction)",
+          monogram: "ALC",
+          surface: "Data mentah OHLCV dan tick yang penuh derau acak (white noise).",
+          behind: "Fractional differentiation (menjaga stasioneritas tanpa menghapus memori jangka panjang), transformasi Wavelet, dan skor entropi."
+        },
+        {
+          name: "Mesin Algoritma (Execution Core)",
+          monogram: "ALG",
+          surface: "Sinyal beli/jual diskret pada grafik candlestick standar.",
+          behind: "State-space Kalman Filter, Hidden Markov Regime Switching, dan eksekusi TWAP/VWAP adaptif berbasis Reinforcement Learning."
+        },
+        {
+          name: "Mesin Quantum (Portfolio & Pricing)",
+          monogram: "QTM",
+          surface: "Optimasi bobot portofolio multi-aset yang terbentur kompleksitas kombinatorial NP-Hard.",
+          behind: "Pemetaan matriks kovarians ke Hamiltonian Ising/QUBO untuk Quantum Annealing serta percepatan kuadratik Quantum Monte Carlo (QAE)."
+        }
+      ];
+
+      const CHAPTERS = [
+        {
+          num: 1,
+          deptId: "PILLAR-01",
+          stage: "PILAR I // ALKIMIA DATA & MIKROSTRUKTUR",
+          title: "TRANSMUTASI DATA MENTAH & ENTROPI ORDER BOOK",
+          vizType: "orderbook",
+          vizTitle: "Simulasi Order Book L2 & Entropi Informasi Shannon (H)",
+          formula: "H(X) = -∑ P(xᵢ) log₂ P(xᵢ)   |   OFIₜ = ΔVᵇᵢᵈ - ΔVᵃˢᵏ",
+          codeLang: "Python (NumPy / Pandas)",
+          codeSnippet: `import numpy as np
+import pandas as pd
+
+def orderbook_entropy_and_ofi(bids_vol, asks_vol, prev_bids, prev_asks):
+    """Menghitung Entropi Shannon & Order Flow Imbalance (OFI)."""
+    total_depth = np.sum(bids_vol) + np.sum(asks_vol)
+    probs = np.concatenate([bids_vol, asks_vol]) / (total_depth + 1e-12)
+    probs = probs[probs > 0]
+    shannon_entropy = -np.sum(probs * np.log2(probs))
+    
+    # Order Flow Imbalance pada level terbaik (L1-L5)
+    ofi = np.sum(bids_vol - prev_bids) - np.sum(asks_vol - prev_asks)
+    imbalance_ratio = (np.sum(bids_vol) - np.sum(asks_vol)) / (total_depth + 1e-12)
+    return {"entropy": round(shannon_entropy, 4), "ofi": ofi, "imb": round(imbalance_ratio, 4)}`,
+          topics: [
+            "Entropi Shannon Order Book", "Order Flow Imbalance (OFI)", "Fractional Differentiation",
+            "Tick Data Reconstruction", "Volume Clock & Dollar Bars", "Micro-Price Estimator",
+            "Noise Filtering Savitzky-Golay", "Anomali Bid-Ask Spread"
+          ],
+          essay: "Dalam alkimia klasik, tahap pertama karya agung adalah Nigredo—memecah materi kasar menjadi unsur paling murni. Dalam analisis kuantitatif modern, materi kasar itu adalah aliran data tick mentah pada Saham (IDX/NYSE), Forex, dan Komoditas. Grafik berbasis waktu tetap (seperti candle 5 menit) sering mendistorsi informasi karena aktivitas transaksi tidak seragam sepanjang hari. Dengan mengubah sampling menjadi Volume Bars atau Dollar Bars serta mengukur Entropi Shannon pada antrean buku order (Order Book), kita mendeteksi saat ketidakpastian pasar menyusut tepat sebelum ledakan tren institusional.",
+          caseStudy: {
+            title: "Bedah Data Tick: Dollar Bars & OFI pada Saham Blue-Chip dan XAUUSD",
+            summary: "Ketika volume transaksi melonjak menjelang rilis data inflasi AS atau penutupan sesi Bursa Efek, sampling berbasis waktu menciptakan kemiringan (skewness) ekstrem. Menggunakan Dollar Bars dan mengukur Order Flow Imbalance (OFI) menormalkan distribusi return dan mengungkap penyerapan pesanan (absorption) tersembunyi.",
+            lesson: "Jangan menganalisis harga dalam ruang waktu jam dinding; ukurlah harga dalam satuan aliran modal (Dollar Volume) dan entropi antrean."
+          },
+          practical: [
+            "Konversi data historis OHLCV standar menjadi Dollar Bars atau Volume Bars untuk menstabilkan varians.",
+            "Hitung rasio Order Flow Imbalance (OFI) pada 5 level bid-ask teratas sebelum entry posisi.",
+            "Terapkan Fractional Differentiation (d ≈ 0.35) agar deret waktu stasioner tanpa menghapus memori tren.",
+            "Bandingkan nilai Entropi Shannon saat pasar konsolidasi sempit vs saat breakout valid."
+          ]
+        },
+        {
+          num: 2,
+          deptId: "PILLAR-01",
+          stage: "PILAR I // ALKIMIA DATA & MIKROSTRUKTUR",
+          title: "FRAKTAL HARGA, DIMENSI HURST & MEMORI PASAR",
+          vizType: "fractal",
+          vizTitle: "Analisis Rescaled Range (R/S) & Eksponen Hurst (H) Lintas Skala",
+          formula: "E[R(n)/S(n)] = C · nᴴ   |   D_fraktal = 2 - H",
+          codeLang: "Python (Rescaled Range Hurst)",
+          codeSnippet: `import numpy as np
+
+def hurst_exponent(ts, min_chunk=10, max_chunk=200):
+    """Estimasi Eksponen Hurst (H) untuk deteksi Trending vs Mean-Reverting."""
+    lags = np.unique(np.logspace(np.log10(min_chunk), np.log10(max_chunk), 20).astype(int))
+    rs_values = []
+    for lag in lags:
+        chunks = [ts[i:i+lag] for i in range(0, len(ts) - lag, lag)]
+        rs_chunk = []
+        for c in chunks:
+            mean_c = np.mean(c)
+            dev = np.cumsum(c - mean_c)
+            R = np.max(dev) - np.min(dev)
+            S = np.std(c, ddof=1)
+            if S > 0:
+                rs_chunk.append(R / S)
+        rs_values.append(np.mean(rs_chunk))
+    H, _ = np.polyfit(np.log(lags), np.log(rs_values), 1)
+    return round(float(H), 4)  # H>0.5: Trending | H<0.5: Mean-Reverting`,
+          topics: [
+            "Eksponen Hurst (H)", "Dimensi Fraktal Mandelbrot", "Rescaled Range (R/S) Analysis",
+            "Long-Term Memory Kernels", "Distribusi Lévy Stable", "Fat-Tail Kurtosis",
+            "Rezim Trending vs Mean-Reversion", "Multifractal Detrended Fluctuation"
+          ],
+          essay: "Hipotesis Pasar Efisien klasik berasumsi bahwa pergerakan harga mengikuti jalan acak murni (Random Walk) dengan Eksponen Hurst H = 0.50. Namun riset Benoit Mandelbrot membuktikan bahwa pasar Saham, Forex, dan Komoditas memiliki struktur fraktal yang serupa diri (self-similar) lintas kerangka waktu. Ketika H > 0.55, pasar memiliki memori persisten yang menguntungkan algoritma Trend-Following; ketika H < 0.45, pasar bersifat anti-persisten yang ideal bagi algoritma Mean-Reversion.",
+          caseStudy: {
+            title: "Pemisahan Otomatis Strategi EURUSD & Saham Komoditas Berbasis Hurst",
+            summary: "Pasangan mata uang seperti EURUSD sering berada pada rezim H ≈ 0.42 selama sesi Asia (mean-reverting), lalu bergeser menuju H ≈ 0.64 saat likuiditas sesi London-New York terbuka. Mengganti parameter algoritma secara otomatis berdasarkan H memangkas drawdown hingga lebih dari 35%.",
+            lesson: "Satu strategi untuk semua kondisi pasar adalah kesesatan; ukur dimensi fraktal terlebih dahulu sebelum memilih senjata algoritmik."
+          },
+          practical: [
+            "Hitung Eksponen Hurst bergulir (rolling 100 bar) pada instrumen Saham, Forex, dan Komoditas utama Anda.",
+            "Aktifkan modul Mean-Reversion hanya ketika H < 0.46 dan modul Momentum ketika H > 0.54.",
+            "Ganti metrik risiko standar deviasi Gaussian dengan Expected Shortfall (CVaR) untuk mengantisipasi fat-tail.",
+            "Uji kemiripan bentuk gelombang harga antara grafik 15 menit dan grafik harian (self-affinity)."
+          ]
+        },
+        {
+          num: 3,
+          deptId: "PILLAR-01",
+          stage: "PILAR I // ALKIMIA DATA & MIKROSTRUKTUR",
+          title: "DEKOMPOSISI SPEKTRAL (FOURIER & WAVELET) SIKLUS ASET",
+          vizType: "fractal",
+          vizTitle: "Transformasi Fourier Cepat (FFT) & Spektrum Frekuensi Siklus Harga",
+          formula: "X(k) = ∑ₙ x(n) · e^(-i 2π k n / N)   |   W(a,b) = (1/√a) ∫ x(t) ψ*((t-b)/a) dt",
+          codeLang: "Python (SciPy FFT Spectral Filter)",
+          codeSnippet: `import numpy as np
+from scipy.fft import rfft, irfft, rfftfreq
+
+def spectral_cycle_extractor(prices, top_k_harmonics=5):
+    """Mengekstrak siklus harmonik dominan & membuang derau frekuensi tinggi."""
+    detrended = prices - np.linspace(prices[0], prices[-1], len(prices))
+    yf = rfft(detrended)
+    xf = rfftfreq(len(detrended), d=1.0)
+    
+    # Ambil K frekuensi dengan energi spektral terbesar
+    power = np.abs(yf)
+    top_indices = np.argsort(power)[-top_k_harmonics:]
+    filtered_yf = np.zeros_like(yf)
+    filtered_yf[top_indices] = yf[top_indices]
+    
+    reconstructed_cycle = irfft(filtered_yf, n=len(detrended))
+    dominant_periods = [round(1.0 / xf[i], 1) for i in top_indices if xf[i] > 0]
+    return reconstructed_cycle, dominant_periods`,
+          topics: [
+            "Fast Fourier Transform (FFT)", "Continuous Wavelet Transform", "Spektrum Daya (Power Spectral Density)",
+            "Filter Band-Pass Ehlers", "Siklus Musiman Komoditas", "Aliasing & Nyquist Frequency",
+            "Fase Gelombang & Titik Balik", "Denoising Multi-Resolusi"
+          ],
+          essay: "Dalam fisika gelombang, sinyal kompleks apa pun dapat diuraikan menjadi penjumlahan gelombang sinus dan kosinus murni dengan frekuensi serta fase berbeda. Pasar finansial digerakkan oleh osilasi beragam pelaku: algoritma frekuensi tinggi (milidetik), trader harian (jam), penyeimbangan portofolio bulanan, hingga siklus makro dan panen komoditas tahunan. Melalui Transformasi Fourier dan Wavelet, seorang Quantum Alchemist memisahkan 'melodi siklus makro' dari 'desis acak pasar'.",
+          caseStudy: {
+            title: "Ekstraksi Siklus Musiman Minyak Mentah (WTI) & Rotasi Kuartalan Saham",
+            summary: "Dengan menerapkan Wavelet Daubechies (db4) pada harga komoditas energi dan indeks ekuitas, derau berita harian dapat disingkirkan sehingga siklus akumulasi 22-hari dan 63-hari (kuartalan) terlihat jernih tanpa kelambatan fase (zero-lag) yang biasa menghantui Moving Average konvensional.",
+            lesson: "Moving Average konvensional selalu terlambat karena merata-ratakan masa lalu; dekomposisi spektral membaca ritme dan fase gelombang secara langsung."
+          },
+          practical: [
+            "Terapkan FFT pada data harga yang telah di-detrend untuk menemukan 3 periode siklus dominan aset Anda.",
+            "Gunakan Transformasi Wavelet untuk memisahkan tren jangka menengah dari lonjakan volatilitas sesaat.",
+            "Sinkronkan siklus musiman komoditas (seperti emas dan energi) dengan kalender makro global.",
+            "Hindari overfitting dengan membatasi jumlah harmonik (top 3–5 frekuensi) saat merekonstruksi gelombang."
+          ]
+        },
+        {
+          num: 4,
+          deptId: "PILLAR-01",
+          stage: "PILAR I // ALKIMIA DATA & MIKROSTRUKTUR",
+          title: "MIKROSTRUKTUR LIKUIDITAS: SAHAM, FOREX & KOMODITAS",
+          vizType: "orderbook",
+          vizTitle: "Peta Kedalaman Likuiditas Lintas Aset & Biaya Dampak Kyle's Lambda (λ)",
+          formula: "ΔPₜ = λ · (Vᵇᵘʸ - Vˢᵉˡˡ) + εₜ   |   VPIN = ∑ |Vˢ - Vᵇ| / (n · V)",
+          codeLang: "Python (Kyle's Lambda & VPIN)",
+          codeSnippet: `import numpy as np
+
+def estimate_kyles_lambda_and_vpin(price_changes, signed_volumes, bucket_vol):
+    """Mengukur kedalaman likuiditas (Kyle's Lambda) & toksisitas aliran (VPIN)."""
+    # Regresi linear ΔP = lambda * SignedVolume
+    cov = np.cov(price_changes, signed_volumes)[0, 1]
+    var_v = np.var(signed_volumes) + 1e-12
+    kyles_lambda = cov / var_v
+    
+    # VPIN (Volume-Synchronized Probability of Informed Trading)
+    abs_imbalance = np.abs(signed_volumes)
+    vpin = np.mean(abs_imbalance) / (bucket_vol + 1e-12)
+    return {"kyles_lambda": float(kyles_lambda), "vpin_toxicity": round(float(vpin), 4)}`,
+          topics: [
+            "Kyle's Lambda (Kedalaman Pasar)", "VPIN (Toksisitas Order Flow)", "Iceberg Orders & Dark Pools",
+            "Contango & Backwardation Futures", "Last Look & ECN Forex", "Autoreject & Fraksi Harga Saham",
+            "Sweep Likuiditas Institusional", "Spread Efektif vs Spread Kuotasi"
+          ],
+          essay: "Setiap kelas aset memiliki hukum fisika mikrostruktur yang unik. Pada Saham (seperti BEI/IDX), likuiditas terpusat pada buku order sentral dengan aturan fraksi harga dan batas auto-rejection; pada Forex, likuiditas terfragmentasi di antara bank penyedia likuiditas (LP) ECN tanpa bursa tunggal; sedangkan pada Komoditas, kurva berjangka (futures term structure) menyimpan informasi biaya penyimpanan dan kelangkaan fisik. Mengukur Kyle's Lambda dan VPIN mengungkap kapan pelaku berinformasi orang dalam (informed traders) sedang menyapu pasar.",
+          caseStudy: {
+            title: "Lonjakan VPIN Sebelum Flash Crash & Pergerakan Tajam Emas (XAUUSD)",
+            summary: "Studi mikrostruktur menunjukkan bahwa sebelum lonjakan volatilitas ekstrem terjadi, metrik VPIN meningkat tajam ke persentil ke-95 karena market maker menarik kuotasi likuiditasnya untuk menghindari kerugian akibat adverse selection.",
+            lesson: "Likuiditas selalu melimpah saat tidak dibutuhkan dan menghilang tepat saat badai dimulai—pantau VPIN sebagai barometer dini."
+          },
+          practical: [
+            "Ukur Kyle's Lambda untuk mengetahui berapa poin harga bergeser per setiap satuan volume institusional.",
+            "Pantau kurva futures komoditas (Contango vs Backwardation) sebelum membuka posisi swing jangka menengah.",
+            "Pada saham berkapitalisasi menengah, deteksi pesanan Iceberg melalui pengisian ulang volume bid/ask pada harga yang sama.",
+            "Kurangi ukuran posisi otomatis ketika VPIN melewati ambang persentil ke-90."
+          ]
+        },
+        {
+          num: 5,
+          deptId: "PILLAR-02",
+          stage: "PILAR II // FISIKA EKONOMI & MEKANIKA STATISTIK",
+          title: "GERAK BROWN GEOMETRIK & PERSAMAAN FOKKER-PLANCK",
+          vizType: "physics_diffusion",
+          vizTitle: "Evolusi Kepadatan Probabilitas Harga ∂P(x,t)/∂t (Difusi Fokker-Planck)",
+          formula: "∂P(x,t)/∂t = -∂/∂x [μ(x,t)P(x,t)] + ½ ∂²/∂x² [D(x,t)P(x,t)]",
+          codeLang: "Python (Fokker-Planck Density Solver)",
+          codeSnippet: `import numpy as np
+
+def fokker_planck_step(P, dx, dt, drift_mu, diffusion_D):
+    """Satu langkah evolusi numerik distribusi probabilitas harga P(x,t)."""
+    dP_dx = np.gradient(drift_mu * P, dx)
+    d2P_dx2 = np.gradient(np.gradient(diffusion_D * P, dx), dx)
+    P_next = P + dt * (-dP_dx + 0.5 * d2P_dx2)
+    P_next = np.maximum(P_next, 0)
+    return P_next / (np.sum(P_next) * dx + 1e-12)`,
+          topics: [
+            "Gerak Brown Geometrik (GBM)", "Persamaan Difusi Fokker-Planck", "Koefisien Drift & Difusi",
+            "Potensial Sumur Likuiditas", "First-Passage Time (Waktu Tembus)", "Distribusi Stasioner",
+            "Anomalous Super-Diffusion", "Medan Gaya Mean-Reversion"
+          ],
+          essay: "Dalam fisika statistik, partikel mikroskopis yang bertumbukan dengan molekul fluida bergerak menyebar mengikuti persamaan difusi Fokker-Planck. Demikian pula jutaan pesanan beli dan jual mendorong 'awan probabilitas harga' ke masa depan: suku pertama persamaan (Drift μ) bertindak sebagai arus angin makro yang menggeser pusat distribusi, sementara suku kedua (Difusi D) memperlebar kerucut ketidakpastian seiring waktu. Alih-alih menebak satu titik harga masa depan, fisikawan kuantitatif memetakan seluruh permukaan kepadatan probabilitas P(x,t).",
+          caseStudy: {
+            title: "Menghitung Probabilitas Sentuh Target (First-Passage Time) pada USDJPY & Komoditas",
+            summary: "Dengan menyertakan 'sumur potensial' pada level opsi penghalang (barrier options) ke dalam persamaan Fokker-Planck, model dapat menghitung peluang tepat suatu pasangan mata uang menyentuh level psikologis dalam horizon 48 jam ke depan.",
+            lesson: "Berhentilah meramal satu angka harga; jadilah arsitek yang memetakan seluruh kerucut probabilitas masa depan."
+          },
+          practical: [
+            "Ganti target harga tunggal dengan pita probabilitas (1σ, 2σ) hasil integrasi persamaan Fokker-Planck.",
+            "Kalibrasi koefisien difusi D menggunakan volatilitas tersirat (implied volatility) terbaru.",
+            "Identifikasi zona 'sumur potensial' di mana konsentrasi opsi atau pesanan besar menahan laju difusi harga.",
+            "Gunakan distribusi First-Passage Time untuk menentukan rasio Take-Profit vs Stop-Loss berbasis probabilitas."
+          ]
+        },
+        {
+          num: 6,
+          deptId: "PILLAR-02",
+          stage: "PILAR II // FISIKA EKONOMI & MEKANIKA STATISTIK",
+          title: "TERMODINAMIKA PASAR: SUHU VOLATILITAS & ENERGI BEBAS",
+          vizType: "physics_diffusion",
+          vizTitle: "Distribusi Boltzmann-Gibbs & Suhu Termodinamika Pasar (T_market)",
+          formula: "P(Eᵢ) = (1 / Z) · exp(-Eᵢ / k_B T)   |   F = U - T · S",
+          codeLang: "Python (Boltzmann Market Temperature)",
+          codeSnippet: `import numpy as np
+
+def market_thermodynamics(returns, volumes):
+    """Menghitung Suhu Pasar (T), Entropi (S), dan Energi Bebas Helmholtz (F)."""
+    kinetic_energy = 0.5 * volumes * (returns ** 2)
+    market_temp = np.mean(kinetic_energy) + 1e-12
+    
+    # Distribusi energi Boltzmann
+    weights = np.exp(-kinetic_energy / market_temp)
+    probs = weights / np.sum(weights)
+    entropy_S = -np.sum(probs * np.log(probs + 1e-12))
+    internal_energy_U = np.mean(kinetic_energy)
+    helmholtz_free_energy = internal_energy_U - market_temp * entropy_S
+    return {"T": round(float(market_temp), 6), "S": round(float(entropy_S), 4), "F": round(float(helmholtz_free_energy), 6)}`,
+          topics: [
+            "Hukum Termodinamika Pertama & Kedua", "Suhu Volatilitas (k_B T)", "Distribusi Boltzmann-Gibbs",
+            "Energi Bebas Helmholtz (F = U - TS)", "Kompresi Adiabatik Harga", "Keseimbangan Termal Aset",
+            "Entropi Maksimum Jaynes", "Dissipasi Energi Spekulatif"
+          ],
+          essay: "Pasar finansial adalah sistem termodinamika terbuka yang terus menerima suntikan energi berupa likuiditas dan berita makro, lalu melepaskannya dalam bentuk volatilitas. Ketika volatilitas menyempit ekstrem (Bollinger Squeeze), sistem mengalami 'kompresi adiabatik'—energi potensial menumpuk di ruang sempit. Begitu pemicu muncul, energi potensial berubah menjadi energi kinetik pergerakan harga yang eksplosif hingga tercapai keseimbangan termal baru.",
+          caseStudy: {
+            title: "Kompresi Termodinamika Sebelum Breakout Emas & Saham Teknologi",
+            summary: "Saat suhu pasar (T) turun ke titik terendah kuartalan sementara volume akumulasi tetap terjaga, Energi Bebas Helmholtz mencapai puncak ketegangan—menandakan bahwa pergeseran tren besar secara termodinamika tidak terelakkan.",
+            lesson: "Ketenangan ekstrem di pasar bukanlah ketiadaan aktivitas, melainkan akumulasi energi potensial sebelum ekspansi."
+          },
+          practical: [
+            "Pantau rasio kompresi volatilitas (ATR jangka pendek dibagi ATR jangka panjang) sebagai indikator suhu pasar.",
+            "Hindari menjual opsi (short volatility) saat suhu pasar berada pada titik beku kompresi ekstrem.",
+            "Gunakan prinsip Entropi Maksimum untuk membangun distribusi prior tanpa bias asumsi berlebih.",
+            "Ambil keuntungan bertahap ketika energi kinetik pergerakan mencapai puncak euforia termal."
+          ]
+        },
+        {
+          num: 7,
+          deptId: "PILLAR-02",
+          stage: "PILAR II // FISIKA EKONOMI & MEKANIKA STATISTIK",
+          title: "DINAMIKA FLUIDA ORDER FLOW & TEKANAN LIKUIDITAS",
+          vizType: "physics_diffusion",
+          vizTitle: "Aliran Fluida Likuiditas: Bilangan Reynolds Pasar (Re) & Turbulensi",
+          formula: "Re = (ρ · v · L) / η   |   ∂u/∂t + (u · ∇)u = -∇P/ρ + ν∇²u",
+          codeLang: "Python (Reynolds Liquidity Turbulence)",
+          codeSnippet: `import numpy as np
+
+def liquidity_reynolds_number(flow_velocity, volume_density, price_range, spread_viscosity):
+    """Mengukur transisi aliran order dari Laminar (tren mulus) ke Turbulen (whipsaw)."""
+    reynolds = (volume_density * np.abs(flow_velocity) * price_range) / (spread_viscosity + 1e-9)
+    regime = "TURBULEN (Whipsaw)" if reynolds > 2300 else "LAMINAR (Tren Teratur)"
+    return {"reynolds": round(float(reynolds), 2), "regime": regime}`,
+          topics: [
+            "Persamaan Navier-Stokes Likuiditas", "Bilangan Reynolds Pasar (Re)", "Aliran Laminar vs Turbulen",
+            "Viskositas Spread & Kedalaman", "Gelombang Kejut (Shockwaves) Berita", "Kavitasi Likuiditas",
+            "Gradien Tekanan Order Book", "Konservasi Momentum Aliran"
+          ],
+          essay: "Bayangkan likuiditas di buku order sebagai fluida kental dan aliran pesanan agresif sebagai arus sungai. Ketika viskositas (kedalaman antrean limit order) tinggi dan kecepatan arus teratur, pergerakan harga mengalir secara Laminar—membentuk tren halus yang mudah diikuti oleh algoritma momentum. Namun ketika kedalaman likuiditas menipis (viskositas rendah) sementara volume agresif melonjak, Bilangan Reynolds melewati batas kritis dan pasar memasuki rezim Turbulen yang penuh pusaran whipsaw.",
+          caseStudy: {
+            title: "Turbulensi Rilis NFP Forex & Kavitasi Likuiditas Saham Berkapitalisasi Kecil",
+            summary: "Beberapa detik sebelum rilis data Non-Farm Payrolls (NFP) atau keputusan suku bunga FOMC, penyedia likuiditas menarik kedalaman buku order sehingga viskositas η mendekati nol—menyebabkan lonjakan Bilangan Reynolds dan slip harga (slippage) ekstrem.",
+            lesson: "Algoritma trend-following berkembang dalam aliran laminar; di tengah turbulensi Reynolds tinggi, hanya market-making pasif atau jeda eksekusi yang selamat."
+          },
+          practical: [
+            "Hitung proxy Bilangan Reynolds sebelum mengeksekusi pesanan pasar (market order) berukuran besar.",
+            "Dalam rezim laminar (Re rendah-menengah), gunakan trailing stop berbasis struktur gelombang.",
+            "Dalam rezim turbulen (Re tinggi), beralihlah ke limit order pasif pada batas ekstrem atau kurangi leverage.",
+            "Waspadai 'kavitasi likuiditas' ketika ruang kosong muncul di antara level harga buku order."
+          ]
+        },
+        {
+          num: 8,
+          deptId: "PILLAR-02",
+          stage: "PILAR II // FISIKA EKONOMI & MEKANIKA STATISTIK",
+          title: "TRANSISI FASE, KRITIKALITAS & MODEL ISING KERUMUNAN",
+          vizType: "physics_diffusion",
+          vizTitle: "Simulasi Kisi Spin Model Ising: Transisi dari Acak ke Kepanikan Kolektif",
+          formula: "H = -J ∑⟨i,j⟩ sᵢ sⱼ - h ∑ᵢ sᵢ   |   M = (1/N) ∑ᵢ sᵢ",
+          codeLang: "Python (Ising Market Magnetization)",
+          codeSnippet: `import numpy as np
+
+def simulate_ising_crowd(grid_size=20, coupling_J=0.45, ext_news_h=0.05, steps=200):
+    """Simulasi psikologi kerumunan pasar menggunakan Model Ising 2D."""
+    spins = np.random.choice([-1, 1], size=(grid_size, grid_size))
+    for _ in range(steps):
+        i, j = np.random.randint(0, grid_size, size=2)
+        neighbors = (
+            spins[(i+1)%grid_size, j] + spins[(i-1)%grid_size, j] +
+            spins[i, (j+1)%grid_size] + spins[i, (j-1)%grid_size]
+        )
+        dE = 2 * spins[i, j] * (coupling_J * neighbors + ext_news_h)
+        if dE < 0 or np.random.rand() < np.exp(-dE):
+            spins[i, j] *= -1
+    magnetization = float(np.mean(spins))  # Mendekati +1 (Euforia) atau -1 (Panik)
+    return round(magnetization, 4)`,
+          topics: [
+            "Model Ising 2D Kerumunan", "Kopling Peniruan (Herding J)", "Suhu Kritis Curie (T_c)",
+            "Self-Organized Criticality (SOC)", "Longsoran Pasir Bak-Tang-Wiesenfeld", "Korelasi Jarak Jauh",
+            "Pecahnya Simetri Spontan", "Indikator Peringatan Dini Crash"
+          ],
+          essay: "Mengapa pasar saham, mata uang, dan komoditas dapat runtuh secara serentak tanpa satu berita tunggal yang sepadan? Fisika zat padat menjelaskannya melalui Model Ising dan Self-Organized Criticality. Setiap pelaku pasar adalah spin magnetik (beli +1 atau jual -1) yang dipengaruhi oleh berita eksternal (h) sekaligus tekanan meniru tetangganya (kopling J). Ketika kekuatan peniruan melewati ambang kritis, korelasi menyebar ke seluruh kisi dalam sekejap—mengubah kerumunan yang independen menjadi satu gelombang euforia atau kepanikan kolektif.",
+          caseStudy: {
+            title: "Transisi Fase Kepanikan Lintas Aset & Runtuhnya Korelasi Diversifikasi",
+            summary: "Pada fase kritis transisi pasar, aset-aset yang biasanya tidak berkorelasi tiba-tiba bergerak dengan magnetisasi negatif seragam (M → -1) karena margin call memaksa likuidasi lintas portofolio.",
+            lesson: "Ketika kopling peniruan (J) mencapai puncaknya, seluruh kelas aset menyatu menjadi satu perdagangan risiko tunggal."
+          },
+          practical: [
+            "Ukur rata-rata korelasi pasangan (pairwise correlation) lintas saham indeks sebagai proxy kopling Ising J.",
+            "Waspadai tanda peringatan dini kritis: meningkatnya autokorelasi lag-1 dan varians sebelum titik balik besar.",
+            "Siapkan lindung nilai (tail-risk hedge) ketika magnetisasi sentimen ritel mencapai ekstrem +0.85 atau -0.85.",
+            "Manfaatkan pecahnya simetri setelah kepanikan mereda untuk mengakumulasi aset berkualitas berdiskon."
+          ]
+        },
+        {
+          num: 9,
+          deptId: "PILLAR-03",
+          stage: "PILAR III // MATEMATIKA STOKASTIK & KALKULUS",
+          title: "KALKULUS STOKASTIK ITÔ & PERSAMAAN DIFERENSIAL HARGA",
+          vizType: "stochastic_math",
+          vizTitle: "Simulasi Jalur Stokastik Itô & Lema Itô untuk Fungsi Derivatif f(S,t)",
+          formula: "df = (∂f/∂t + μS ∂f/∂S + ½σ²S² ∂²f/∂S²)dt + σS(∂f/∂S)dWₜ",
+          codeLang: "Python (Itô Jump-Diffusion Monte Carlo)",
+          codeSnippet: `import numpy as np
+
+def merton_jump_diffusion_paths(S0, mu, sigma, lam, jump_mu, jump_sig, T=1.0, steps=252, paths=500):
+    """Simulasi harga aset dengan difusi Itô + lompatan Poisson (Merton)."""
+    dt = T / steps
+    S = np.zeros((paths, steps + 1))
+    S[:, 0] = S0
+    for t in range(1, steps + 1):
+        Z = np.random.standard_normal(paths)
+        N_jumps = np.random.poisson(lam * dt, paths)
+        J = np.exp(N_jumps * jump_mu + np.sqrt(N_jumps) * jump_sig * np.random.standard_normal(paths))
+        kappa = np.exp(jump_mu + 0.5 * jump_sig**2) - 1
+        drift = (mu - 0.5 * sigma**2 - lam * kappa) * dt
+        diffusion = sigma * np.sqrt(dt) * Z
+        S[:, t] = S[:, t-1] * np.exp(drift + diffusion) * J
+    return S`,
+          topics: [
+            "Gerak Brown Standar (Wiener Process)", "Lema Itô (Itô's Lemma)", "Variasi Kuadratik (dWₜ)² = dt",
+            "Merton Jump-Diffusion Model", "Proses Ornstein-Uhlenbeck", "Girsanov Theorem (Risk-Neutral)",
+            "Martingale & Arbitrage-Free", "Kalibrasi Parameter SDE"
+          ],
+          essay: "Dalam kalkulus biasa Newton-Leibniz, suku turunan kedua (dx)² diabaikan karena terlalu kecil. Namun pada proses stokastik harga aset, fluktuasi acak memiliki variasi kuadratik (dWₜ)² = dt yang tidak nol! Penemuan Kiyoshi Itô ini melahirkan suku koreksi konveksitas ½σ²S²(∂²f/∂S²) yang menjelaskan mengapa volatilitas secara matematis menggerus imbal hasil geometrik (volatility drag) pada aset leverage, sekaligus menciptakan nilai pada opsi dan strategi penyeimbangan ulang.",
+          caseStudy: {
+            title: "Volatility Drag pada ETF Leverage & Suku Koreksi Itô pada Komoditas",
+            summary: "Dua portofolio dengan rata-rata return aritmetika yang sama akan memiliki kekayaan akhir yang jauh berbeda jika satu di antaranya memiliki varians σ² dua kali lebih besar, persis karena pengurangan -½σ² dalam eksponen Lema Itô.",
+            lesson: "Mengendalikan varians portofolio bukan sekadar soal kenyamanan psikologis—melainkan syarat mutlak memaksimalkan pertumbuhan majemuk (CAGR)."
+          },
+          practical: [
+            "Gunakan proses Ornstein-Uhlenbeck untuk memodelkan spread pasangan saham (pairs trading) dan suku bunga.",
+            "Tambahkan komponen lompatan Poisson (Merton Jump) saat memodelkan risiko gap pembukaan pasar atau berita makro.",
+            "Hitung ekspektasi pertumbuhan geometrik g = μ - ½σ² sebelum menggunakan leverage pada Forex atau Komoditas.",
+            "Kalibrasi parameter μ dan σ menggunakan estimasi Maximum Likelihood (MLE)."
+          ]
+        },
+        {
+          num: 10,
+          deptId: "PILLAR-03",
+          stage: "PILAR III // MATEMATIKA STOKASTIK & KALKULUS",
+          title: "PERMUKAAN VOLATILITAS, GREEKS & ARBITRASE OPSI",
+          vizType: "stochastic_math",
+          vizTitle: "Kurva Volatility Smile, Gamma Exposure (GEX) & Dinamika Delta-Hedging",
+          formula: "∂V/∂t + ½σ²S² ∂²V/∂S² + rS ∂V/∂S - rV = 0   |   GEX = Γ · OI · 100 · S²",
+          codeLang: "Python (Black-Scholes & Greeks Engine)",
+          codeSnippet: `import numpy as np
+from scipy.stats import norm
+
+def black_scholes_greeks(S, K, T, r, sigma, option_type="call"):
+    """Menghitung harga teoritis opsi & sensitivitas Greeks utama."""
+    d1 = (np.log(S / K) + (r + 0.5 * sigma**2) * T) / (sigma * np.sqrt(T))
+    d2 = d1 - sigma * np.sqrt(T)
+    if option_type == "call":
+        price = S * norm.cdf(d1) - K * np.exp(-r * T) * norm.cdf(d2)
+        delta = norm.cdf(d1)
+    else:
+        price = K * np.exp(-r * T) * norm.cdf(-d2) - S * norm.cdf(-d1)
+        delta = norm.cdf(d1) - 1.0
+    gamma = norm.pdf(d1) / (S * sigma * np.sqrt(T))
+    vega = S * norm.pdf(d1) * np.sqrt(T) / 100.0
+    theta = (-S * norm.pdf(d1) * sigma / (2 * np.sqrt(T)) - r * K * np.exp(-r * T) * norm.cdf(d2)) / 365.0
+    return {"price": round(price, 4), "delta": round(delta, 4), "gamma": round(gamma, 5), "vega": round(vega, 4), "theta": round(theta, 4)}`,
+          topics: [
+            "PDE Black-Scholes-Merton", "Volatility Smile & Skew", "Gamma Exposure (GEX) Dealer",
+            "Vanna & Charm Flows", "Delta-Neutral Hedging", "Volatilitas Tersirat vs Realisasi",
+            "Dispersion Trading Indeks", "Model Volatilitas Stokastik Heston"
+          ],
+          essay: "Pasar derivatif opsi bukan sekadar cermin dari pasar spot; dalam banyak kasus, pasar opsi adalah ekor yang mengibaskan anjing. Ketika dealer institusional menjual opsi dalam jumlah masif, mereka harus melakukan lindung nilai dinamis (Delta-Hedging) di pasar saham, forex, atau komoditas berjangka. Saat Net Gamma Exposure (GEX) dealer positif, mereka membeli saat harga turun dan menjual saat harga naik—meredam volatilitas. Saat GEX negatif, lindung nilai mereka justru mempercepat tren menjadi ledakan harga.",
+          caseStudy: {
+            title: "Pinning Harga di Sekitar Strike Gamma Terbesar Menjelang Kadaluarsa Opsi",
+            summary: "Pada indeks ekuitas global maupun komoditas emas dan minyak, harga spot sering tertarik ke level strike dengan konsentrasi Open Interest Gamma tertinggi menjelang jam penutupan kontrak opsi.",
+            lesson: "Membaca peta Gamma Exposure dan Volatility Skew memberi tahu di mana dealer terpaksa menjadi pembeli atau penjual mekanis."
+          },
+          practical: [
+            "Bandingkan Implied Volatility (IV) dengan Realized Volatility (RV) untuk mendeteksi premi risiko volatilitas (VRP).",
+            "Gunakan kemiringan Volatility Skew (25-Delta Risk Reversal) pada Forex dan Emas untuk membaca ketakutan ekor pasar.",
+            "Identifikasi level Zero-Gamma sebagai batas pemisah antara rezim pasar tenang dan rezim akselerasi tren.",
+            "Bangun posisi kalender atau spread saat struktur jangka waktu volatilitas mengalami inversi ekstrem."
+          ]
+        },
+        {
+          num: 11,
+          deptId: "PILLAR-03",
+          stage: "PILAR III // MATEMATIKA STOKASTIK & KALKULUS",
+          title: "MATRIKS KOVARIANS, EIGENVALUE & KOPULA LINTAS ASET",
+          vizType: "stochastic_math",
+          vizTitle: "Random Matrix Theory (Hukum Marchenko-Pastur) & Korelasi Ekor Kopula",
+          formula: "λ± = σ² (1 ± √(N/T))²   |   C(u, v) = P(U ≤ u, V ≤ v)",
+          codeLang: "Python (Marchenko-Pastur Denoising)",
+          codeSnippet: `import numpy as np
+
+def denoise_correlation_rmt(returns_matrix):
+    """Membersihkan matriks korelasi multi-aset menggunakan batas Marchenko-Pastur."""
+    T, N = returns_matrix.shape
+    corr = np.corrcoef(returns_matrix, rowvar=False)
+    eigvals, eigvecs = np.linalg.eigh(corr)
+    
+    q = N / float(T)
+    lambda_max = (1 + np.sqrt(q)) ** 2  # Batas atas derau acak
+    
+    # Ganti eigenvalue derau (<= lambda_max) dengan rata-ratanya
+    noise_mask = eigvals <= lambda_max
+    eigvals_clean = eigvals.copy()
+    eigvals_clean[noise_mask] = np.mean(eigvals[noise_mask])
+    
+    corr_clean = eigvecs @ np.diag(eigvals_clean) @ eigvecs.T
+    np.fill_diagonal(corr_clean, 1.0)
+    return corr_clean, round(float(lambda_max), 4)`,
+          topics: [
+            "Random Matrix Theory (RMT)", "Distribusi Marchenko-Pastur", "Dekomposisi Eigenvalue (PCA)",
+            "Clayton & Student-t Copula", "Tail Dependence (Ketergantungan Ekor)", "Eigenportfolio Faktor Pasar",
+            "Korelasi Dinamis DCC-GARCH", "Diversifikasi Lintas Kelas Aset"
+          ],
+          essay: "Ketika Anda menggabungkan 50 saham, 10 pasangan forex, dan 8 komoditas ke dalam satu matriks kovarians historis, sebagian besar korelasi kecil di dalamnya hanyalah derau statistik (false correlation). Melalui Random Matrix Theory dan hukum Marchenko-Pastur, kita memisahkan eigenvalue sinyal struktural sejati (seperti faktor likuiditas global dan inflasi) dari lautan derau acak. Selanjutnya, fungsi Kopula memodelkan ketergantungan ekstrem di ekor distribusi yang sering luput dari korelasi Pearson biasa.",
+          caseStudy: {
+            title: "Mengapa Korelasi Linear Gagal Saat Krisis & Solusi Student-t Copula",
+            summary: "Korelasi linear Pearson antara saham dan komoditas energi mungkin tampak rendah (+0.15) pada kondisi normal, namun ketergantungan ekor bawah (lower tail dependence) dalam Clayton/Student-t Copula melonjak di atas 0.70 saat kontraksi likuiditas.",
+            lesson: "Bersihkan matriks kovarians dengan Marchenko-Pastur sebelum mengoptimalkan portofolio lintas aset."
+          },
+          practical: [
+            "Terapkan pembersihan eigenvalue Marchenko-Pastur sebelum menghitung bobot portofolio Mean-Variance.",
+            "Ekstrak 3 komponen utama (PCA Eigenportfolios) untuk mengisolasi risiko pasar umum dari alfa spesifik aset.",
+            "Ukur ketergantungan ekor (tail dependence) antar portofolio Saham, Forex, dan Komoditas Anda.",
+            "Gunakan korelasi bergulir (DCC-GARCH) untuk mendeteksi pergeseran hubungan terbalik antara Dolar AS (DXY) dan Emas."
+          ]
+        },
+        {
+          num: 12,
+          deptId: "PILLAR-03",
+          stage: "PILAR III // MATEMATIKA STOKASTIK & KALKULUS",
+          title: "KONTROL OPTIMAL HJB, EKSEKUSI ALMGREN-CHRISS & KELLY",
+          vizType: "stochastic_math",
+          vizTitle: "Trajektori Eksekusi Optimal Almgren-Chriss & Kurva Pertumbuhan Kelly",
+          formula: "f* = (μ - r) / σ²   |   xⱼ = X · sinh(κ(T - tⱼ)) / sinh(κT)",
+          codeLang: "Python (Almgren-Chriss & Fractional Kelly)",
+          codeSnippet: `import numpy as np
+
+def almgren_chriss_trajectory(total_shares, steps, risk_aversion, volatility, temp_impact):
+    """Menghitung jadwal pemecahan order optimal untuk meminimalkan slippage + risiko."""
+    tau = 1.0
+    kappa_sq = (risk_aversion * (volatility ** 2)) / (temp_impact + 1e-9)
+    kappa = np.sqrt(kappa_sq)
+    t_grid = np.arange(steps + 1)
+    holdings = total_shares * np.sinh(kappa * (steps - t_grid) * tau) / np.sinh(kappa * steps * tau)
+    trade_schedule = -np.diff(holdings)
+    return np.round(trade_schedule, 2)
+
+def fractional_kelly_size(win_prob, win_loss_ratio, kelly_fraction=0.25):
+    full_kelly = win_prob - ((1.0 - win_prob) / win_loss_ratio)
+    return max(0.0, round(full_kelly * kelly_fraction, 4))`,
+          topics: [
+            "Persamaan Hamilton-Jacobi-Bellman", "Model Eksekusi Almgren-Chriss", "Kriteria Kelly & Fractional Kelly",
+            "Dampak Pasar Permanen vs Temporer", "Optimal Stopping Theory", "Risk Parity & Volatility Targeting",
+            "Batas Drawdown Maksimum", "Alokasi Modal Dinamis"
+          ],
+          essay: "Sinyal prediksi paling akurat sekalipun akan hancur jika dieksekusi dengan ukuran posisi yang sembrono atau memicu dampak harga yang merugikan diri sendiri. Persamaan Hamilton-Jacobi-Bellman (HJB) dan kerangka Almgren-Chriss menyatukan dua tujuan yang bertentangan: mengeksekusi cepat untuk menghindari risiko pergerakan pasar, versus mengeksekusi lambat untuk meminimalkan biaya dampak likuiditas. Dipadukan dengan Fractional Kelly (0.25x–0.50x), pertumbuhan kekayaan dimaksimalkan tanpa risiko kebangkrutan.",
+          caseStudy: {
+            title: "Eksekusi Blok Saham Likuiditas Menengah vs Pemecahan Order TWAP/AC",
+            summary: "Memasukkan order beli senilai 15% dari rata-rata volume harian (ADV) dalam satu kali eksekusi menggerakkan harga rata-rata hingga 2.8%, sedangkan jadwal hiperbolik Almgren-Chriss memangkas biaya dampak menjadi 0.45%.",
+            lesson: "Keunggulan sejati seorang Quantum Alchemist terletak pada disiplin ukuran posisi dan presisi jejak eksekusi."
+          },
+          practical: [
+            "Batasi ukuran posisi maksimal menggunakan Quarter-Kelly (0.25x) untuk meredam ketidakpastian estimasi parameter.",
+            "Terapkan Volatility Targeting: kecilkan ukuran posisi saat volatilitas aset melonjak dan perbesar saat tenang.",
+            "Pecah pesanan besar menggunakan kurva Almgren-Chriss saat rasio order terhadap volume 15 menit melebihi 5%.",
+            "Tetapkan aturan Optimal Stopping berbasis degradasi kinerja out-of-sample (CUSUM test)."
+          ]
+        },
+        {
+          num: 13,
+          deptId: "PILLAR-04",
+          stage: "PILAR IV // ARSITEKTUR ALGORITMA & AI",
+          title: "ARSITEKTUR PIPELINE ALGORITMIK & EVENT-DRIVEN ENGINE",
+          vizType: "algorithm_ml",
+          vizTitle: "Arsitektur Event-Driven: MarketEvent → SignalEvent → OrderEvent → FillEvent",
+          formula: "PSR = Φ[ (SR̂ - SR₀)√(T - 1) / √(1 - γ₃SR̂ + ((γ₄ - 1)/4)SR̂²) ]",
+          codeLang: "Python (Event-Driven Queue Engine)",
+          codeSnippet: `from collections import deque
+from dataclasses import dataclass
+
+@dataclass
+class Event:
+    type: str
+    symbol: str
+    price: float
+    qty: float = 0.0
+
+class QuantumEventEngine:
+    def __init__(self):
+        self.queue = deque()
+        self.position = 0.0
+
+    def push(self, event: Event):
+        self.queue.append(event)
+
+    def run(self):
+        while self.queue:
+            ev = self.queue.popleft()
+            if ev.type == "MARKET" and ev.price > 0:
+                self.push(Event("SIGNAL", ev.symbol, ev.price, qty=1.0))
+            elif ev.type == "SIGNAL":
+                self.push(Event("ORDER", ev.symbol, ev.price, qty=ev.qty))
+            elif ev.type == "ORDER":
+                self.position += ev.qty`,
+          topics: [
+            "Arsitektur Event-Driven", "Eliminasi Look-Ahead Bias", "Purged K-Fold Cross Validation",
+            "Combinatorial Purged CV (CPCV)", "Probabilistic Sharpe Ratio (PSR)", "Deflated Sharpe Ratio (DSR)",
+            "Simulasi Slippage & Antrean Limit", "Telemetry & Circuit Breaker"
+          ],
+          essay: "Sebagian besar strategi algoritmik yang tampak cemerlang di atas kertas gagal total saat menyentuh pasar nyata akibat tiga racun metodologis: Look-Ahead Bias (mengintip data masa depan), Overfitting pemilihan parameter, dan pengabaian biaya gesekan mikrostruktur. Membangun mesin Event-Driven yang memproses setiap tick secara kronologis melalui antrean peristiwa—serta mengujinya dengan Combinatorial Purged Cross-Validation dan Deflated Sharpe Ratio—memastikan hanya strategi berdaya tahan sejati yang lolos ke produksi.",
+          caseStudy: {
+            title: "Mendeteksi Strategi Overfit dengan Deflated Sharpe Ratio (Bailey & López de Prado)",
+            summary: "Jika sebuah tim menguji 1.000 kombinasi indikator pada data historis saham dan memilih yang memiliki Sharpe Ratio 2.5, secara statistik nilai tersebut kemungkinan besar adalah keberuntungan acak kecuali lulus koreksi jumlah percobaan dalam Deflated Sharpe Ratio.",
+            lesson: "Tugas utama backtesting bukan membuktikan strategi Anda hebat, melainkan berusaha sekeras mungkin mematahkannya sebelum uang nyata dipertaruhkan."
+          },
+          practical: [
+            "Gunakan arsitektur Event-Driven yang sama persis antara lingkungan simulasi historis dan eksekusi live API.",
+            "Terapkan Purging & Embargo saat membagi data latih dan uji agar label yang tumpang tindih tidak bocor.",
+            "Hitung Deflated Sharpe Ratio (DSR) dengan mencatat seluruh jumlah eksperimen parameter yang pernah dicoba.",
+            "Pasang Circuit Breaker otomatis yang menghentikan algoritma jika drawdown harian melampaui batas toleransi."
+          ]
+        },
+        {
+          num: 14,
+          deptId: "PILLAR-04",
+          stage: "PILAR IV // ARSITEKTUR ALGORITMA & AI",
+          title: "KALMAN FILTER, KOINTEGRASI & STATISTICAL ARBITRAGE",
+          vizType: "algorithm_ml",
+          vizTitle: "Pelacakan Hedge Ratio Dinamis (βₜ) & Z-Score Spread dengan Kalman Filter",
+          formula: "x̂ₜ|ₜ = x̂ₜ|ₜ₋₁ + Kₜ(yₜ - Hₜ x̂ₜ|ₜ₋₁)   |   Kₜ = Pₜ|ₜ₋₁ Hₜᵀ (Hₜ Pₜ|ₜ₋₁ Hₜᵀ + R)⁻¹",
+          codeLang: "Python (Online Kalman Pairs Hedge)",
+          codeSnippet: `import numpy as np
+
+class KalmanPairsFilter:
+    def __init__(self, delta=1e-4, R=1e-3):
+        self.theta = np.zeros(2)  # [intercept, beta_hedge]
+        self.P = np.eye(2)
+        self.Q = delta / (1.0 - delta) * np.eye(2)
+        self.R = R
+
+    def update(self, price_x, price_y):
+        H = np.array([1.0, price_x])
+        self.P = self.P + self.Q
+        err = price_y - H @ self.theta
+        S = H @ self.P @ H.T + self.R
+        K = (self.P @ H.T) / S
+        self.theta = self.theta + K * err
+        self.P = self.P - np.outer(K, H) @ self.P
+        z_score = err / np.sqrt(S)
+        return round(float(self.theta[1]), 4), round(float(z_score), 3)`,
+          topics: [
+            "State-Space Kalman Filter", "Uji Kointegrasi Engle-Granger & Johansen", "Dynamic Hedge Ratio (βₜ)",
+            "Statistical Arbitrage (Pairs/Basket)", "Lead-Lag Cross-Asset", "Mean-Reversion Half-Life",
+            "Degradasi Kointegrasi (Structural Break)", "Pasangan Saham, FX & Komoditas"
+          ],
+          essay: "Korelasi hanyalah pergerakan searah sementara; Kointegrasi adalah ikatan gravitasi jangka panjang di mana kombinasi linear dua atau lebih aset selalu kembali ke titik keseimbangan stasioner. Namun hubungan antar saham pertambangan dan harga komoditasnya, atau antara pasangan mata uang komoditas (AUDUSD vs Emas), terus berevolusi perlahan. Kalman Filter memperbarui rasio lindung nilai βₜ dan varians spread secara rekursif setiap detik tanpa memerlukan jendela gulir tetap yang kaku.",
+          caseStudy: {
+            title: "Arbitrase Statistik Emas vs Perak (XAU/XAG) & Pasangan Saham Perbankan",
+            summary: "Dengan melacak rasio lindung nilai dinamis menggunakan Kalman Filter dan menghitung waktu paruh (Half-Life) proses Ornstein-Uhlenbeck, algoritma membuka posisi saat Z-Score menembus ±2.0 dan menutup saat kembali ke 0.0.",
+            lesson: "Pasangan kointegrasi bukan garis mati yang statis; biarkan Kalman Filter menyesuaikan kemiringan keseimbangan seiring aliran data baru."
+          },
+          practical: [
+            "Uji stasioneritas residual spread dengan Augmented Dickey-Fuller (ADF p < 0.05) sebelum mengaktifkan pasangan.",
+            "Hitung Half-Life of Mean Reversion: hindari pasangan dengan Half-Life terlalu panjang (> 30 hari) atau terlalu singkat (< 2 bar).",
+            "Gunakan Kalman Filter online untuk memperbarui beta lindung nilai setiap bar baru.",
+            "Sertakan Stop-Loss struktural jika Z-Score melebar melampaui ±4.0 (tanda rusaknya ikatan kointegrasi)."
+          ]
+        },
+        {
+          num: 15,
+          deptId: "PILLAR-04",
+          stage: "PILAR IV // ARSITEKTUR ALGORITMA & AI",
+          title: "HIDDEN MARKOV MODEL (HMM) & DETEKSI REZIM PASAR",
+          vizType: "algorithm_ml",
+          vizTitle: "Inferensi Keadaan Tersembunyi Viterbi/Baum-Welch: Bull Tenang vs Krisis Volatil",
+          formula: "P(Sₜ = j | O₁:ₜ) ∝ bⱼ(Oₜ) ∑ᵢ aᵢⱼ P(Sₜ₋₁ = i | O₁:ₜ₋₁)",
+          codeLang: "Python (Gaussian HMM Regime Detector)",
+          codeSnippet: `import numpy as np
+
+def forward_regime_filter(obs_return, trans_matrix, means, stds, prior_probs):
+    """Satu langkah filter Bayes untuk probabilitas rezim pasar (Bull/Sideways/Crash)."""
+    # Likelihood Gaussian tiap rezim
+    likelihoods = (1.0 / (np.sqrt(2 * np.pi) * stds)) * np.exp(-0.5 * ((obs_return - means) / stds) ** 2)
+    predicted_prior = prior_probs @ trans_matrix
+    unnorm_posterior = predicted_prior * likelihoods
+    posterior = unnorm_posterior / (np.sum(unnorm_posterior) + 1e-12)
+    return np.round(posterior, 4)`,
+          topics: [
+            "Hidden Markov Model (HMM)", "Algoritma Baum-Welch & Viterbi", "Matriks Transisi Rezim (Aᵢⱼ)",
+            "Gaussian Mixture Emissions", "Meta-Labeling (López de Prado)", "Deteksi Pergeseran Struktural",
+            "Rezim Makro Inflasi vs Deflasi", "Adaptasi Bobot Strategi"
+          ],
+          essay: "Pasar tidak pernah mengungkapkan secara gamblang 'hari ini saya memasuki rezim krisis'. Yang terlihat di layar hanyalah observasi return dan volatilitas, sementara keadaan struktural sejati tersembunyi di balik layar. Hidden Markov Model (HMM) memperlakukan rezim pasar (Ekspansi Rendah-Volatilitas, Konsolidasi, dan Kontraksi Panik) sebagai variabel laten yang bertransisi sesuai matriks probabilitas Markov—memungkinkan algoritma mengalihkan alokasi modal secara mulus sebelum kerugian membesar.",
+          caseStudy: {
+            title: "Meta-Labeling dengan Random Forest & HMM pada Indeks Saham dan Komoditas",
+            summary: "Alih-alih meminta model AI menebak arah harga dari nol, pendekatan Meta-Labeling menggunakan sinyal kuantitatif dasar lalu melatih model klasifikasi berbasis probabilitas rezim HMM untuk menentukan apakah sinyal tersebut layak diambil dan berapa besar ukurannya.",
+            lesson: "Memisahkan keputusan 'arah perdagangan' dari keputusan 'kelayakan & ukuran posisi' meningkatkan presisi sistem secara dramatis."
+          },
+          practical: [
+            "Latih Gaussian HMM 3-keadaan menggunakan fitur return logaritmik, volatilitas terealisasi, dan perubahan volume.",
+            "Gunakan probabilitas posterior rezim sebagai filter gerbang (gatekeeper) untuk strategi utama Anda.",
+            "Terapkan teknik Meta-Labeling untuk menyaring sinyal palsu selama masa transisi rezim yang tidak stabil.",
+            "Pantau diagonal utama matriks transisi (Aᵢᵢ) untuk mengukur ketahanan rata-rata setiap rezim pasar."
+          ]
+        },
+        {
+          num: 16,
+          deptId: "PILLAR-04",
+          stage: "PILAR IV // ARSITEKTUR ALGORITMA & AI",
+          title: "DEEP REINFORCEMENT LEARNING & EKSEKUSI ADAPTIF",
+          vizType: "algorithm_ml",
+          vizTitle: "Kurva Konvergensi Agen PPO / DQN dengan Fungsi Reward Differential Sharpe",
+          formula: "J(θ) = 𝔼_τ [ ∑ₜ γᵗ (Rₜ - λ · CVaRₜ) ]   |   Lᶜˡⁱᵖ(θ) = 𝔼 [ min(rₜ(θ)Âₜ, clip(rₜ(θ), 1-ε, 1+ε)Âₜ) ]",
+          codeLang: "Python (Differential Sharpe Reward RL)",
+          codeSnippet: `class DifferentialSharpeReward:
+    """Fungsi reward online Moody & Saffell untuk agen Reinforcement Learning."""
+    def __init__(self, eta=0.01):
+        self.eta = eta
+        self.A = 0.0  # Ekspektasi return orde-1
+        self.B = 0.0  # Ekspektasi kuadrat return orde-2
+
+    def step(self, net_return):
+        delta_A = net_return - self.A
+        delta_B = (net_return ** 2) - self.B
+        denom = (self.B - self.A ** 2) ** 1.5 + 1e-12
+        diff_sharpe = (self.B * delta_A - 0.5 * self.A * delta_B) / denom
+        self.A += self.eta * delta_A
+        self.B += self.eta * delta_B
+        return round(float(diff_sharpe), 5)`,
+          topics: [
+            "Markov Decision Process (MDP) Pasar", "Proximal Policy Optimization (PPO)", "Differential Sharpe Ratio Reward",
+            "Transformer Temporal Fusion", "Adversarial Market Environment", "Reward Shaping Anti-Churning",
+            "Multi-Agent Market Simulation", "Explainable AI (SHAP Values)"
+          ],
+          essay: "Dalam pembelajaran terawasi biasa, model hanya meniru label masa lalu tanpa menyadari dampak biaya transaksi dan perubahan posisi terhadap masa depan. Deep Reinforcement Learning (DRL) menempatkan agen cerdas di dalam simulator pasar yang memperhitungkan spread, komisi, dan slippage secara langsung. Dengan merancang fungsi reward berbasis Differential Sharpe Ratio, agen belajar menyeimbangkan antara menangkap momentum lintas aset dan menahan diri saat rasio imbal hasil terhadap risiko tidak memadai.",
+          caseStudy: {
+            title: "Agen Eksekusi Adaptif Multi-Aset (Saham + Forex + Emas) Berbasis PPO",
+            summary: "Dengan memasukkan vektor fitur mikrostruktur, eksponen Hurst, dan probabilitas rezim HMM ke dalam jaringan kebijakan PPO, agen belajar secara mandiri mengurangi eksposur ekuitas dan meningkatkan alokasi emas saat terjadi tekanan likuiditas.",
+            lesson: "Keberhasilan Reinforcement Learning dalam keuangan 80% ditentukan oleh rekayasa lingkungan dan fungsi reward yang jujur terhadap biaya transaksi."
+          },
+          practical: [
+            "Sertakan biaya transaksi dan penalti perputaran posisi (turnover penalty) langsung di dalam fungsi reward agen RL.",
+            "Gunakan Differential Sharpe Ratio agar agen mengoptimalkan imbal hasil terkoreksi risiko setiap langkah waktu.",
+            "Audit keputusan jaringan saraf menggunakan SHAP values untuk memastikan fitur yang dominan masuk akal secara ekonomi.",
+            "Latih agen pada lingkungan dengan injeksi derau sintetis (domain randomization) untuk mencegah penghafalan data historis."
+          ]
+        },
+        {
+          num: 17,
+          deptId: "PILLAR-05",
+          stage: "PILAR V // KOMPUTASI KUANTUM & ALKIMIA PORTOFOLIO",
+          title: "SUPERPOSISI QUBIT, ENTANGLEMENT & PROBABILITAS HARGA",
+          vizType: "quantum_state",
+          vizTitle: "Evolusi Fungsi Gelombang Kuantum |ψ(x,t)|² & Interferensi Skenario Pasar",
+          formula: "|ψ⟩ = α|0⟩ + β|1⟩,  |α|² + |β|² = 1   |   iℏ ∂|ψ⟩/∂t = Ĥ|ψ⟩",
+          codeLang: "Python (Qiskit Quantum Amplitude Encoding)",
+          codeSnippet: `import numpy as np
+
+def quantum_price_superposition(returns_bins):
+    """Mengkodekan distribusi skenario harga ke dalam vektor keadaan kuantum |ψ⟩."""
+    probs = np.maximum(returns_bins, 0)
+    probs = probs / (np.sum(probs) + 1e-12)
+    amplitudes = np.sqrt(probs)  # |αᵢ|² = Pᵢ (Aturan Born)
+    
+    # Operator fase kuantum untuk interferensi konstruktif/destruktif
+    phases = np.exp(1j * np.linspace(0, np.pi, len(amplitudes)))
+    state_vector = amplitudes * phases
+    norm_check = round(float(np.sum(np.abs(state_vector) ** 2)), 6)
+    return state_vector, norm_check`,
+          topics: [
+            "Qubit & Bola Bloch", "Superposisi Skenario Pasar", "Aturan Born (|α|² = Probabilitas)",
+            "Quantum Entanglement Korelasi", "Persamaan Schrödinger Pasar", "Quantum Walk vs Random Walk",
+            "Gerbang Hadamard & Rotasi Ry", "Dekohorensi & Keruntuhan Pengukuran"
+          ],
+          essay: "Bit klasik memaksa realitas menjadi biner kaku: 0 atau 1, naik atau turun. Sebaliknya, sebuah Qubit berada dalam superposisi koheren |ψ⟩ = α|0⟩ + β|1⟩—menyimpan seluruh spektrum skenario pasar secara simultan hingga pengukuran dilakukan. Melalui Quantum Walk, amplitudo probabilitas dapat berinterferensi secara konstruktif maupun destruktif, menghasilkan penyebaran kuadratik yang jauh lebih cepat dalam menjelajahi ruang keadaan pasar yang kompleks dibanding jalan acak klasik.",
+          caseStudy: {
+            title: "Pemodelan Keterikatan Kuantum (Entanglement) pada Krisis Mata Uang & Komoditas",
+            summary: "Dalam rezim tekanan makro ekstrem, dua aset yang terpisah secara geografis berperilaku layaknya partikel terbelit (entangled)—pengukuran guncangan pada satu aset seketika meruntuhkan distribusi probabilitas aset pasangannya tanpa jeda transmisi lambat.",
+            lesson: "Paradigma kuantum mengajarkan kita berpikir dalam superposisi probabilitas hingga pasar sendiri meruntuhkan fungsi gelombang saat eksekusi."
+          },
+          practical: [
+            "Gunakan Amplitude Encoding untuk memetakan distribusi skenario return historis ke dalam register n-qubit (2ⁿ keadaan).",
+            "Terapkan Quantum Walk diskret untuk memodelkan distribusi berekor tebal tanpa asumsi normalitas.",
+            "Ukur entropi keterikatan (Von Neumann Entropy) antar sub-portofolio Saham, Forex, dan Komoditas.",
+            "Rancang strategi opsi yang diuntungkan oleh keruntuhan fungsi gelombang volatilitas pasca-pengumuman makro."
+          ]
+        },
+        {
+          num: 18,
+          deptId: "PILLAR-05",
+          stage: "PILAR V // KOMPUTASI KUANTUM & ALKIMIA PORTOFOLIO",
+          title: "QUANTUM MONTE CARLO (QAE) UNTUK DERIVATIF & RISIKO",
+          vizType: "quantum_state",
+          vizTitle: "Perbandingan Konvergensi Error: Klasik O(1/√M) vs Quantum QAE O(1/M)",
+          formula: "ε_klasik ∼ O(M⁻¹/²)   vs   ε_quantum ∼ O(M⁻¹)   |   𝒜|0⟩ = √(1-a)|ψ₀⟩ + √a|ψ₁⟩",
+          codeLang: "Python (Quantum Amplitude Estimation Concept)",
+          codeSnippet: `import numpy as np
+
+def compare_mc_convergence(samples_M):
+    """Membandingkan batas galat estimasi VaR/CVaR Klasik vs Quantum Amplitude Estimation."""
+    M = np.array(samples_M, dtype=float)
+    classical_error = 1.0 / np.sqrt(M)
+    quantum_qae_error = np.pi / M  # Percepatan kuadratik QAE
+    speedup_factor = classical_error / quantum_qae_error
+    return {
+        "M": samples_M,
+        "classical_err": np.round(classical_error, 5).tolist(),
+        "quantum_err": np.round(quantum_qae_error, 5).tolist(),
+        "speedup": np.round(speedup_factor, 1).tolist()
+    }`,
+          topics: [
+            "Quantum Amplitude Estimation (QAE)", "Percepatan Kuadratik O(1/M)", "Grover Diffusion Operator",
+            "Quantum Value-at-Risk (qVaR)", "Conditional VaR Kuantum (qCVaR)", "Penentuan Harga Opsi Eksotik",
+            "Iterative QAE (Tanpa QFT Dalam)", "Simulasi Risiko Ekor Portofolio"
+          ],
+          essay: "Simulasi Monte Carlo klasik adalah standar emas untuk menilai derivatif bergantung jalur (path-dependent options) dan menghitung Value-at-Risk portofolio multi-aset, namun memiliki kelemahan mendasar: untuk memangkas galat estimasi menjadi sepersepuluh, dibutuhkan 100 kali lipat sampel (konvergensi O(1/√M)). Quantum Amplitude Estimation (QAE) memadukan rotasi keadaan kuantum dengan operator amplifikasi Grover untuk mencapai percepatan kuadratik O(1/M)—mengubah kalkulasi risiko yang memakan waktu berjam-jam menjadi hitungan detik.",
+          caseStudy: {
+            title: "Perhitungan qVaR dan qCVaR Real-Time pada Portofolio Opsi Komoditas & FX",
+            summary: "Institusi keuangan global menguji Iterative QAE untuk menghitung eksposur risiko ekor gabungan pada ratusan kontrak opsi eksotik lintas mata uang dan komoditas dengan kedalaman sirkuit yang kompatibel pada perangkat keras kuantum era NISQ.",
+            lesson: "Keunggulan komputasi kuantum dalam keuangan bukan pada mengganti seluruh sistem, melainkan pada akselerasi kuadratik integrasi probabilistik berdimensi tinggi."
+          },
+          practical: [
+            "Gunakan algoritme Iterative QAE (IQAE) untuk menghindari kebutuhan Quantum Fourier Transform yang dalam.",
+            "Terapkan pencacahan ambang kuantum (Quantum Comparator) untuk mengekstrak ekor distribusi CVaR 99%.",
+            "Lakukan benchmark antara simulasi Quasi-Monte Carlo Sobol klasik dengan sirkuit QAE simulator.",
+            "Prioritaskan akselerasi kuantum pada instrumen non-linear berdimensi tinggi seperti Basket Options."
+          ]
+        },
+        {
+          num: 19,
+          deptId: "PILLAR-05",
+          stage: "PILAR V // KOMPUTASI KUANTUM & ALKIMIA PORTOFOLIO",
+          title: "QUANTUM ANNEALING & OPTIMASI PORTOFOLIO QUBO",
+          vizType: "quantum_state",
+          vizTitle: "Quantum Tunneling Menembus Bukit Lokal Menuju Minimum Global QUBO",
+          formula: "min_{x ∈ {0,1}ⁿ} xᵀ Q x = -∑ᵢ μᵢ xᵢ + γ ∑ᵢ∑ⱼ Σᵢⱼ xᵢ xⱼ + P(∑ᵢ xᵢ - K)²",
+          codeLang: "Python (QUBO Portfolio Hamiltonian Builder)",
+          codeSnippet: `import numpy as np
+
+def build_portfolio_qubo(expected_returns, cov_matrix, risk_gamma=0.5, target_k=3, penalty_P=2.0):
+    """Membangun matriks QUBO untuk optimasi pemilihan aset diskret (Quantum Annealing/QAOA)."""
+    n = len(expected_returns)
+    Q = np.zeros((n, n))
+    for i in range(n):
+        Q[i, i] = -expected_returns[i] + risk_gamma * cov_matrix[i, i] + penalty_P * (1 - 2 * target_k)
+        for j in range(i + 1, n):
+            val = 2 * risk_gamma * cov_matrix[i, j] + 2 * penalty_P
+            Q[i, j] = val * 0.5
+            Q[j, i] = val * 0.5
+    return np.round(Q, 4)`,
+          topics: [
+            "Formulasi QUBO (Quadratic Unconstrained Binary Optimization)", "Quantum Annealing & Tunneling", "QAOA (Quantum Approximate Optimization)",
+            "Pemetaan Hamiltonian Ising", "Batasan Kardinalitas Diskret", "Lot-Size & Biaya Transaksi Biner",
+            "Menembus Minimum Lokal", "Optimasi Lintas Saham, FX & Komoditas"
+          ],
+          essay: "Optimasi portofolio Markowitz klasik mengasumsikan bobot aset dapat dibagi terus-menerus tanpa batas ukuran lot minimum maupun batasan jumlah aset maksimal. Begitu batasan nyata dunia dimasukkan—seperti memilih tepat K aset dari N kandidat dalam satuan lot biner—masalah tersebut berubah menjadi optimasi kombinatorial NP-Hard yang penuh jebakan minimum lokal. Quantum Annealing dan QAOA memanfaatkan efek terowongan kuantum (quantum tunneling) untuk menembus penghalang energi dan menemukan konfigurasi portofolio global optimal.",
+          caseStudy: {
+            title: "Optimasi Kombinatorial 60 Aset (Saham IDX/Global + FX + Komoditas) dengan QUBO",
+            summary: "Dengan menyandikan imbal hasil yang diharapkan, matriks kovarians bersih Marchenko-Pastur, dan penalti kardinalitas ke dalam matriks QUBO, pemecah QAOA/Annealing menemukan kombinasi aset dengan rasio Sharpe bersih tertinggi jauh lebih cepat daripada pencarian kombinatorial brute-force.",
+            lesson: "Terowongan kuantum memungkinkan pengoptimal melompati jebakan solusi medioker yang menjebak algoritma gradient descent klasik."
+          },
+          practical: [
+            "Rumuskan kendala jumlah aset maksimal dan ukuran lot minimum ke dalam suku penalti kuadratik QUBO.",
+            "Gunakan matriks kovarians yang telah dibersihkan dari derau RMT sebelum membangun Hamiltonian.",
+            "Bandingkan hasil solusi QAOA/Simulated Quantum Annealing dengan pemecah MILP klasik.",
+            "Tambahkan suku penalti turnover untuk mencegah penyeimbangan ulang berlebihan yang menggerus alfa."
+          ]
+        },
+        {
+          num: 20,
+          deptId: "PILLAR-05",
+          stage: "PILAR V // KOMPUTASI KUANTUM & ALKIMIA PORTOFOLIO",
+          title: "SINTESIS AGUNG: THE QUANTUM ALCHEMIST CROSS-ASSET",
+          vizType: "quantum_state",
+          vizTitle: "Arsitektur Terpadu: Bedah Data → Fisika → Matematika → Algoritma → Quantum",
+          formula: "Ω_Alchemist = 𝒬_QUBO ∘ 𝒜_RL/HMM ∘ ℳ_Itô/HJB ∘ 𝒫_Fokker/Ising ∘ 𝒟_Entropy/Hurst",
+          codeLang: "Python (Master Quantum Alchemist Pipeline)",
+          codeSnippet: `def quantum_alchemist_master_pipeline(tick_stream, returns_mat, cov_mat):
+    """Pipeline sintesis 5 lapisan untuk alokasi Saham, Forex, dan Komoditas."""
+    # 1. Alkimia Data: Filter entropi & eksponen Hurst
+    hurst_score = 0.58  # Contoh: rezim persisten
+    # 2. Fisika Pasar: Cek suhu volatilitas & bilangan Reynolds
+    reynolds_flow = 1420.0  # Aliran laminar teratur
+    # 3. Matematika & AI: Filter Kalman & probabilitas rezim HMM
+    regime_bull_prob = 0.82
+    # 4. Quantum Optimizer: Bobot QUBO lintas Saham, FX, Komoditas
+    allocation = {"Saham_Momentum": 0.45, "Forex_Carry_FX": 0.25, "Komoditas_Gold_XAU": 0.30}
+    return {"regime_prob": regime_bull_prob, "flow": reynolds_flow, "allocation": allocation}`,
+          topics: [
+            "Rubedo: Kesatuan Lintas Disiplin", "Arsitektur 5-Lapisan Terpadu", "Rotasi Dinamis Saham-FX-Komoditas",
+            "Ketahanan Anti-Fragile Taleb", "Tata Kelola Risiko Algoritmik", "Filsafat Pengamat Kuantum",
+            "Kedaulatan Modal & Disiplin", "Peta Jalan Riset Berkelanjutan"
+          ],
+          essay: "Dalam tradisi alkimia, tahap terakhir adalah Rubedo—penyatuan seluruh unsur yang telah dimurnikan menjadi Batu Bertuah yang abadi. Bagi seorang Quantum Alchemist pasar finansial, Batu Bertuah itu bukanlah rumus ajaib tanpa kerugian, melainkan arsitektur ilmiah berlapis yang hidup: Bedah Data membersihkan ilusi permukaan, Fisika membaca tekanan energi dan fase kerumunan, Matematika mengkuantifikasi probabilitas dan ukuran optimal, Algoritma mengeksekusi tanpa emosi, dan Komputasi Kuantum mengoptimalkan simfoni lintas Saham, Forex, serta Komoditas.",
+          caseStudy: {
+            title: "Simfoni Portofolio Anti-Fragile Lintas Siklus Makro Global",
+            summary: "Ketika suku bunga melonjak dan likuiditas mengetat (terdeteksi oleh suhu termodinamika pasar dan HMM), sistem secara otomatis merotasi bobot QUBO dari ekuitas pertumbuhan menuju komoditas lindung nilai dan strategi arbitrase statistik FX—menjaga kurva ekuitas tetap bertumbuh di segala musim.",
+            lesson: "Alkimia sejati bukan mengubah timah menjadi emas secara gaib, melainkan mengubah ketidakpastian dan entropi pasar menjadi ketangguhan terukur."
+          },
+          practical: [
+            "Integrasikan kelima lapisan (Data → Fisika → Matematika → Algoritma → Quantum) dalam satu dashboard telemetri terpadu.",
+            "Lakukan audit bulanan terhadap asumsi model, pergeseran korelasi lintas aset, dan efisiensi biaya eksekusi.",
+            "Pertahankan cadangan likuiditas (dry powder) untuk memanfaatkan peluang asimetris saat terjadi transisi fase pasar.",
+            "Terus kembangkan riset mandiri dengan kerendahan hati ilmiah dan disiplin manajemen risiko tanpa kompromi."
+          ]
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+         ---------------------------------------------------------------------- */
+      const STORAGE_KEY = "orixtron_quantum_alchemist_v1";
+
+      const defaultState = {
+        isOpen: false,
+        currentPage: "atlas-1",
+        activeTab: "theory",
+        completedChapters: [],
+        bookmarkedPage: null,
+        researchChecks: {},
+        researchNotes: {},
+        theme: "ivory",
+        architectFilter: "ALL",
+        vizSeed: 1,
+        animPlaying: true
+      };
+
+      let appState = loadState();
+      let animFrameId = null;
+      let animPhase = 0;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultState };
+          return { ...defaultState, ...JSON.parse(raw) };
+        } catch (e) {
+          return { ...defaultState };
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (e) {}
+      }
+
+      const PAGE_SEQUENCE = ["atlas-1", "atlas-2", ...CHAPTERS.map(c => c.num)];
+
+      /* ----------------------------------------------------------------------
+         3. SPECIFIC CONCEPT LEXICON FOR TOPIC CARDS
+         ---------------------------------------------------------------------- */
+      const SPECIFIC_TOPIC_LEXICON = {
+        "Entropi Shannon Order Book": {
+          def: "H(X) = -∑ P(xᵢ) log₂ P(xᵢ), mengukur derajat penyebaran dan ketidakpastian volume pada seluruh level harga Bid dan Ask.",
+          mech: "Algoritma memantau penurunan tajam entropi sebagai sinyal konsolidasi likuiditas (penumpukan dinding order) sebelum pergerakan impulsif.",
+          ind: "Efektif pada saham likuid (IDX/US), pasangan FX utama saat pembukaan sesi, dan kontrak emas berjangka."
+        },
+        "Eksponen Hurst (H)": {
+          def: "Parameter penskalaan fraktal E[R(n)/S(n)] = C·nᴴ dengan rentang 0 < H < 1 yang mengukur memori jangka panjang deret waktu.",
+          mech: "H > 0.55 mengarahkan router algoritma ke strategi Trend-Following; H < 0.45 mengaktifkannya ke strategi Mean-Reversion.",
+          ind: "Memisahkan secara presisi fase trending komoditas (Minyak/Emas) dari fase ranging pasangan mata uang."
+        },
+        "Lema Itô (Itô's Lemma)": {
+          def: "Aturan rantai kalkulus stokastik: df = (∂f/∂t + μS∂f/∂S + ½σ²S²∂²f/∂S²)dt + σS(∂f/∂S)dWₜ akibat variasi kuadratik (dWₜ)² = dt.",
+          mech: "Digunakan untuk menurunkan persamaan harga derivatif dan menghitung efek penggerusan volatilitas (volatility drag) pada posisi leverage.",
+          ind: "Wajib dalam penetapan ukuran leverage pada Forex, CFD Komoditas, dan penyusunan portofolio opsi saham."
+        },
+        "Model Ising 2D Kerumunan": {
+          def: "Hamiltonian fisika H = -J ∑ sᵢsⱼ - h ∑ sᵢ yang memodelkan interaksi peniruan (J) antar pelaku pasar di bawah pengaruh berita eksternal (h).",
+          mech: "Simulasi Monte Carlo Metropolis mendeteksi saat sistem mendekati suhu kritis Curie di mana korelasi massal melonjak tiba-tiba.",
+          ind: "Berfungsi sebagai sistem peringatan dini (early-warning) sebelum terjadi kepanikan jual serentak lintas sektor saham dan komoditas."
+        },
+        "State-Space Kalman Filter": {
+          def: "Estimator Bayes rekursif x̂ₜ|ₜ = x̂ₜ|ₜ₋₁ + Kₜ(yₜ - Hₜx̂ₜ|ₜ₋₁) yang memperbarui variabel keadaan tersembunyi di tengah derau observasi.",
+          mech: "Menghitung hedge ratio dinamis (βₜ) secara real-time tanpa kelambatan jendela gulir tetap (moving window).",
+          ind: "Tulang punggung Statistical Arbitrage antara saham tambang vs komoditas dasarnya atau antar pasangan FX berkorelasi."
+        },
+        "Formulasi QUBO (Quadratic Unconstrained Binary Optimization)": {
+          def: "Fungsi objektif biner min xᵀQx yang menyandikan imbal hasil, kovarians risiko, dan batasan kardinalitas portofolio.",
+          mech: "Dipetakan langsung ke Hamiltonian Ising untuk dipecahkan oleh Quantum Annealing atau algoritma hibrida QAOA.",
+          ind: "Menyelesaikan alokasi lot diskret optimal di antara puluhan kandidat Saham, Forex, dan Komoditas secara simultan."
+        }
+      };
+
+      function getTopicDetail(chapter, topic) {
+        if (SPECIFIC_TOPIC_LEXICON[topic]) {
+          return SPECIFIC_TOPIC_LEXICON[topic];
+        }
+        const pillar = PILLARS.find(p => p.id === chapter.deptId);
+        return {
+          def: `Dalam kerangka ${pillar.name}, "${topic}" dirumuskan melalui persamaan inti ${chapter.formula} untuk mengukur struktur tersembunyi di balik fluktuasi harga.`,
+          mech: `Pada mesin ${chapter.title.toLowerCase()}, "${topic}" diimplementasikan secara algoritmik untuk menyaring derau mikrostruktur dan mengekstrak probabilitas keadaan pasar yang presisi.`,
+          ind: `Aplikasi Lintas Aset Bab ${String(chapter.num).padStart(2, "0")}: diterapkan pada Saham (rotasi sektor & order book), Forex (sesi likuiditas & carry), serta Komoditas (siklus inventori & volatilitas makro).`
+        };
+      }
+
+      /* ----------------------------------------------------------------------
+         4. DOM REFERENCES & THEME ENGINE
+         ---------------------------------------------------------------------- */
+      const coverStage = document.getElementById("cover-stage");
+      const bookCoverCard = document.getElementById("book-cover-card");
+      const bookWorkspace = document.getElementById("book-workspace");
+      const leftPageContent = document.getElementById("left-page-content");
+      const rightPageContent = document.getElementById("right-page-content");
+      const pageFlipLeaf = document.getElementById("page-flip-leaf");
+
+      function stopCanvasAnimation() {
+        if (animFrameId) {
+          cancelAnimationFrame(animFrameId);
+          animFrameId = null;
+        }
+      }
+
+      function applyTheme(themeName) {
+        appState.theme = themeName;
+        document.body.classList.remove("theme-ivory", "theme-sepia", "theme-night");
+        document.body.classList.add(`theme-${themeName}`);
+
+        document.querySelectorAll(".theme-btn").forEach(btn => {
+          const isMatch = btn.getAttribute("data-theme-btn") === themeName;
+          btn.className = isMatch
+            ? "theme-btn px-2 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer bg-amber-500 text-slate-950"
+            : "theme-btn px-2 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer text-slate-300 hover:text-white";
+        });
+        saveState();
+        if (typeof appState.currentPage === "number" && appState.activeTab === "data") {
+          const ch = CHAPTERS.find(c => c.num === appState.currentPage);
+          if (ch) setTimeout(() => startChapterVisualization(ch), 30);
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         5. 3D BOOK COVER OPEN / CLOSE TRANSITIONS
+         ---------------------------------------------------------------------- */
+      function openBook(targetPage) {
+        if (targetPage) appState.currentPage = targetPage;
+        appState.isOpen = true;
+        saveState();
+
+        bookCoverCard.classList.add("is-opening");
+        setTimeout(() => {
+          coverStage.classList.add("hidden");
+          bookWorkspace.classList.remove("hidden");
+          renderCurrentPage();
+          updateProgressUI();
+        }, 620);
+      }
+
+      function closeBookToCover() {
+        stopCanvasAnimation();
+        appState.isOpen = false;
+        saveState();
+        bookWorkspace.classList.add("hidden");
+        coverStage.classList.remove("hidden");
+        bookCoverCard.classList.remove("is-opening");
+        updateResumeButton();
+      }
+
+      function updateResumeButton() {
+        const resumeBtn = document.getElementById("btn-resume-book");
+        if (appState.bookmarkedPage || appState.completedChapters.length > 0 || appState.currentPage !== "atlas-1") {
+          resumeBtn.classList.remove("hidden");
+          const label = typeof appState.currentPage === "number"
+            ? `Lanjutkan Bab ${String(appState.currentPage).padStart(2, "0")}`
+            : (appState.currentPage === "atlas-2" ? "Lanjutkan Atlas II" : "Lanjutkan Kitab");
+          resumeBtn.textContent = label;
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         6. 3D PAGE TURN ANIMATION & NAVIGATION
+         ---------------------------------------------------------------------- */
+      let isFlipping = false;
+
+      function navigateToPage(targetPage, direction = "next") {
+        if (isFlipping || targetPage === appState.currentPage) return;
+        isFlipping = true;
+        stopCanvasAnimation();
+
+        pageFlipLeaf.classList.remove("flip-next", "flip-prev");
+        void pageFlipLeaf.offsetWidth;
+        pageFlipLeaf.classList.add(direction === "prev" ? "flip-prev" : "flip-next");
+
+        setTimeout(() => {
+          appState.currentPage = targetPage;
+          saveState();
+          renderCurrentPage();
+          document.getElementById("left-page").scrollTop = 0;
+          document.getElementById("right-page").scrollTop = 0;
+        }, 230);
+
+        setTimeout(() => {
+          pageFlipLeaf.classList.remove("flip-next", "flip-prev");
+          isFlipping = false;
+        }, 590);
+      }
+
+      function stepPage(delta) {
+        const idx = PAGE_SEQUENCE.indexOf(appState.currentPage);
+        const nextIdx = idx + delta;
+        if (nextIdx >= 0 && nextIdx < PAGE_SEQUENCE.length) {
+          navigateToPage(PAGE_SEQUENCE[nextIdx], delta > 0 ? "next" : "prev");
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         7. RENDERERS: ATLAS I, ATLAS II, AND CHAPTERS 01-20
+         ---------------------------------------------------------------------- */
+      function renderCurrentPage() {
+        stopCanvasAnimation();
+        updateNavigationChrome();
+        const page = appState.currentPage;
+
+        if (page === "atlas-1") {
+          renderAtlasOne();
+        } else if (page === "atlas-2") {
+          renderAtlasTwo();
+        } else {
+          const chapter = CHAPTERS.find(c => c.num === Number(page)) || CHAPTERS[0];
+          renderChapterSpread(chapter);
+        }
+      }
+
+      function updateNavigationChrome() {
+        const idx = PAGE_SEQUENCE.indexOf(appState.currentPage);
+        document.getElementById("btn-prev-page").disabled = idx <= 0;
+        document.getElementById("btn-next-page").disabled = idx >= PAGE_SEQUENCE.length - 1;
+
+        const footerIndicator = document.getElementById("footer-page-indicator");
+        const leftFolio = document.getElementById("left-folio-label");
+        const leftNum = document.getElementById("left-page-number");
+        const rightFolio = document.getElementById("right-folio-label");
+        const rightNum = document.getElementById("right-page-number");
+
+        if (appState.currentPage === "atlas-1") {
+          footerIndicator.textContent = "ATLAS I — MANIFESTO & PETA LIMA PILAR QUANTUM ALCHEMIST";
+          leftFolio.textContent = "ORIXTRON // PROLOG QUANTUM ALCHEMY";
+          leftNum.textContent = "ATLAS I-A";
+          rightFolio.textContent = "ARSITEKTUR 5 PILAR DISIPLIN";
+          rightNum.textContent = "ATLAS I-B";
+        } else if (appState.currentPage === "atlas-2") {
+          footerIndicator.textContent = "ATLAS II — DELAPAN ARSITEK & ENAM MESIN LINTAS ASET";
+          leftFolio.textContent = "KHAZANAH ILMUWAN & ALCHEMIST";
+          leftNum.textContent = "ATLAS II-A";
+          rightFolio.textContent = "SAHAM • FOREX • KOMODITAS • QUANTUM";
+          rightNum.textContent = "ATLAS II-B";
+        } else {
+          const ch = CHAPTERS.find(c => c.num === appState.currentPage);
+          const pillar = PILLARS.find(p => p.id === ch.deptId);
+          footerIndicator.textContent = `BAB ${String(ch.num).padStart(2, "0")} / 20 — ${ch.title}`;
+          leftFolio.textContent = `${pillar.code} // ${pillar.level}`;
+          leftNum.textContent = `HAL. ${ch.num * 2 - 1}`;
+          rightFolio.textContent = `KODE, FISIKA, MATEMATIKA & LAB`;
+          rightNum.textContent = `HAL. ${ch.num * 2}`;
+        }
+
+        const isBookmarked = appState.bookmarkedPage === appState.currentPage;
+        const ribbon = document.getElementById("btn-toggle-bookmark");
+        const star = document.getElementById("bookmark-star-icon");
+        if (isBookmarked) {
+          ribbon.classList.remove("bg-red-700");
+          ribbon.classList.add("bg-amber-500", "text-slate-950");
+          star.classList.remove("opacity-60");
+          star.classList.add("opacity-100");
+        } else {
+          ribbon.classList.add("bg-red-700");
+          ribbon.classList.remove("bg-amber-500", "text-slate-950");
+          star.classList.add("opacity-60");
+          star.classList.remove("opacity-100");
+        }
+      }
+
+      /* --- ATLAS I: PROLOG QUANTUM ALCHEMY + PETA 5 PILAR --- */
+      function renderAtlasOne() {
+        leftPageContent.innerHTML = `
+          <div class="content-reveal space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-gold-soft)] border border-[var(--border-strong)]">
+              <span class="font-mono-code text-[11px] font-bold text-[var(--accent-gold)] tracking-widest">PROLOG // SOLVE ET COAGULA</span>
+            </div>
+
+            <div>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-wide text-[var(--ink-primary)]">
+                STRATEGI ALCHEMIST × ALGORITMA × QUANTUM
+              </h2>
+              <p class="font-mono-code text-xs text-[var(--accent-gold)] font-semibold mt-1">
+                20 BAB • 5 PILAR • SAHAM • FOREX • KOMODITAS
+              </p>
+              <p class="font-serif-editorial italic text-base sm:text-lg text-[var(--ink-secondary)] mt-3 pl-3.5 border-l-2 border-[var(--accent-gold)]">
+                “Pasar finansial bukanlah mesin tebak-tebakan garis; ia adalah medan probabilitas termodinamika di mana informasi, likuiditas, dan psikologi massa berinteraksi dalam superposisi.”
+              </p>
+            </div>
+
+            <div class="text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed space-y-2.5">
+              <p>
+                Kitab ini menyatukan tiga kekuatan intelektual tertinggi dalam menganalisis <strong>Saham (IDX &amp; Global)</strong>, <strong>Forex (G10 &amp; Emerging)</strong>, dan <strong>Komoditas (Emas, Minyak, Logam)</strong>: filosofi transmutasi <strong>Alchemist</strong> (<em>Solve et Coagula</em>—menguraikan entropi data mentah lalu menyatukannya menjadi keunggulan terukur), presisi rekayasa <strong>Algoritma</strong>, serta kerangka probabilistik <strong>Komputasi Kuantum</strong>.
+              </p>
+              <p>
+                Setiap bab dilengkapi dengan <strong>persamaan fisika &amp; matematika stokastik</strong>, <strong>kode pemrograman siap pakai (Python / Qiskit / NumPy)</strong>, <strong>laboratorium simulasi visual interaktif</strong>, dan <strong>audit praktis lintas kelas aset</strong>.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="font-mono-code text-xs uppercase tracking-wider text-[var(--ink-muted)] font-semibold mb-2">
+                6 Pilar Integrasi Kurikulum
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${CORE_PILLARS.map((f, i) => `
+                  <div class="p-2.5 rounded-xl bg-[var(--paper-card)] border border-[var(--border-subtle)] flex items-center gap-2.5">
+                    <span class="font-mono-code text-[11px] font-bold text-[var(--accent-gold)]">0${i + 1}</span>
+                    <span class="text-xs sm:text-sm font-semibold text-[var(--ink-primary)]">${f}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+
+        rightPageContent.innerHTML = `
+          <div class="content-reveal space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="font-mono-code text-[11px] text-[var(--accent-gold)] font-bold uppercase tracking-wider">ARSITEKTUR KITAB</span>
+                <h2 class="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--ink-primary)]">
+                  Peta Lima Pilar Riset (Bab 01–20)
+                </h2>
+              </div>
+              <button type="button" onclick="window.__orixJump('atlas-2')"
+                class="px-3 py-1.5 rounded-xl bg-[var(--accent-gold-soft)] border border-[var(--border-strong)] text-xs font-semibold text-[var(--accent-gold)] hover:opacity-80 cursor-pointer">
+                Ke Atlas II →
+              </button>
+            </div>
+
+            <p class="text-xs text-[var(--ink-secondary)]">
+              Klik salah satu pilar disiplin di bawah ini untuk langsung melompat ke bab pembuka dan laboratorium kodenya:
+            </p>
+
+            <div class="space-y-2.5">
+              ${PILLAR_STAGES.map(st => `
+                <button type="button" onclick="window.__orixJump(${st.startChapter})"
+                  class="w-full text-left p-3.5 rounded-xl bg-[var(--paper-card)] hover:bg-[var(--paper-card-hover)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition group cursor-pointer">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="font-mono-code text-xs font-bold text-[var(--accent-gold)]">${st.stage}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-[var(--accent-gold-soft)] font-mono-code text-[11px] font-semibold text-[var(--ink-primary)] group-hover:bg-amber-500 group-hover:text-slate-950 transition">
+                      ${st.range} →
+                    </span>
+                  </div>
+                  <p class="text-xs text-[var(--ink-secondary)] leading-relaxed">${st.desc}</p>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      /* --- ATLAS II: 8 ARSITEK & 6 MESIN LINTAS ASET --- */
+      function renderAtlasTwo() {
+        const categories = ["ALL", "Bedah Data & Informasi", "Fisika & Termodinamika", "Matematika & Stokastik", "Algoritma & AI", "Komputasi Kuantum"];
+        const filteredArchitects = appState.architectFilter === "ALL"
+          ? ARCHITECTS_ARCHIVE
+          : ARCHITECTS_ARCHIVE.filter(i => i.category === appState.architectFilter);
+
+        leftPageContent.innerHTML = `
+          <div class="content-reveal space-y-4">
+            <div>
+              <span class="font-mono-code text-[11px] font-bold text-[var(--accent-gold)] uppercase tracking-wider">KHAZANAH ILMUWAN // ATLAS II-A</span>
+              <h2 class="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--ink-primary)]">
+                Delapan Arsitek Fisika, Matematika &amp; Quantum
+              </h2>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              ${categories.map(cat => {
+                const active = appState.architectFilter === cat;
+                return `
+                  <button type="button" onclick="window.__setArchitectFilter('${cat}')"
+                    class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold transition cursor-pointer ${
+                      active
+                        ? "bg-amber-500 text-slate-950 shadow-sm"
+                        : "bg-[var(--paper-card)] border border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:border-[var(--accent-gold)]"
+                    }">
+                    ${cat === "ALL" ? "Semua (8)" : cat}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="space-y-2">
+              ${filteredArchitects.map(t => `
+                <div class="p-3 rounded-xl bg-[var(--paper-card)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <span class="font-mono-code text-xs font-bold text-[var(--accent-gold)]">${t.name}</span>
+                      <span class="text-[11px] text-[var(--ink-muted)] ml-1.5">• ${t.era}</span>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-md bg-[var(--accent-gold-soft)] font-mono-code text-[10px] font-semibold text-[var(--ink-primary)]">
+                      ${t.focus}
+                    </span>
+                  </div>
+                  <p class="text-[11px] sm:text-xs text-[var(--ink-secondary)] mt-1.5 leading-relaxed">${t.detail}</p>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+
+        rightPageContent.innerHTML = `
+          <div class="content-reveal space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="font-mono-code text-[11px] font-bold text-[var(--accent-gold)] uppercase tracking-wider">MATRIKS EKSEKUSI // ATLAS II-B</span>
+                <h2 class="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--ink-primary)]">
+                  Enam Mesin Lintas Saham, Forex &amp; Komoditas
+                </h2>
+              </div>
+              <button type="button" onclick="window.__orixJump(1)"
+                class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold hover:bg-amber-400 cursor-pointer shadow">
+                Mulai Bab 01 →
+              </button>
+            </div>
+
+            <p class="text-xs text-[var(--ink-secondary)]">
+              Bagaimana arsitektur Alchemist × Algoritma × Quantum membedah permukaan dan struktur mendalam pada setiap kelas aset:
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${ASSET_ENGINES.map(item => `
+                <div class="p-3.5 rounded-xl bg-[var(--paper-card)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition flex flex-col justify-between space-y-2">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-slate-900 border border-amber-400/50 flex items-center justify-center shrink-0 shadow">
+                      <span class="font-display text-[11px] font-bold text-amber-300 tracking-wider">${item.monogram}</span>
+                    </div>
+                    <h3 class="font-bold text-xs sm:text-sm text-[var(--ink-primary)] leading-tight">${item.name}</h3>
+                  </div>
+                  <div class="text-[11px] space-y-1.5">
+                    <div class="p-2 rounded-lg bg-slate-500/10 text-[var(--ink-secondary)]">
+                      <strong class="font-mono-code text-[10px] uppercase text-[var(--ink-muted)] block">Permukaan Data:</strong>
+                      ${item.surface}
+                    </div>
+                    <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)] text-[var(--ink-primary)]">
+                      <strong class="font-mono-code text-[10px] uppercase text-[var(--accent-gold)] block">Mesin Quantum Alchemist:</strong>
+                      ${item.behind}
+                    </div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      /* --- CHAPTER SPREAD (BAB 01 - BAB 20) --- */
+      function renderChapterSpread(chapter) {
+        const pillar = PILLARS.find(p => p.id === chapter.deptId);
+        const isCompleted = appState.completedChapters.includes(chapter.num);
+        const babCode = `BAB ${String(chapter.num).padStart(2, "0")}`;
+
+        leftPageContent.innerHTML = `
+          <div class="content-reveal space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-[var(--accent-gold-soft)] border border-[var(--border-strong)] font-mono-code text-[10px] sm:text-[11px] font-bold text-[var(--accent-gold)]">
+                ${pillar.code} — ${pillar.name}
+              </span>
+              <span class="font-mono-code text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+                ${pillar.level}
+              </span>
+            </div>
+
+            <div class="pb-3.5 border-b border-[var(--border-subtle)]">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="font-mono-code text-xs sm:text-sm font-bold text-[var(--accent-gold)] tracking-widest">
+                    ${babCode} // ANATOMI KUANTITATIF
+                  </div>
+                  <h1 class="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--ink-primary)] mt-1 leading-tight">
+                    ${chapter.title}
+                  </h1>
+                </div>
+
+                <button type="button" onclick="window.__toggleChapterComplete(${chapter.num})"
+                  class="shrink-0 px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
+                    isCompleted
+                      ? "bg-emerald-600/20 border-emerald-500 text-emerald-700 dark:text-emerald-300"
+                      : "bg-[var(--paper-card)] border-[var(--border-strong)] text-[var(--ink-secondary)] hover:border-[var(--accent-gold)]"
+                  }">
+                  <span>${isCompleted ? "✓ Dikuasai" : "○ Tandai Selesai"}</span>
+                </button>
+              </div>
+
+              <!-- Master Equation Banner -->
+              <div class="formula-box mt-3 px-3.5 py-2.5 rounded-xl shadow-md">
+                <div class="font-mono-code text-[9px] uppercase tracking-widest text-amber-400 mb-0.5">Persamaan Utama Fisika &amp; Matematika</div>
+                <div class="font-mono-code text-xs sm:text-[13px] font-semibold text-sky-200 overflow-x-auto whitespace-nowrap">
+                  ${chapter.formula}
+                </div>
+              </div>
+
+              <p class="text-xs text-[var(--ink-muted)] mt-2.5">
+                Klik salah satu dari <strong>${chapter.topics.length} modul riset</strong> di bawah untuk membedah rumus, implementasi kode, dan penerapannya pada Saham, Forex &amp; Komoditas:
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${chapter.topics.map((topic, idx) => `
+                <button type="button" onclick="window.__openTopicModal(${chapter.num}, ${idx})"
+                  class="group text-left p-2.5 rounded-xl bg-[var(--paper-card)] hover:bg-[var(--paper-card-hover)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] transition flex items-center justify-between gap-2 cursor-pointer shadow-xs">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] shrink-0">
+                      ${String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span class="text-xs font-medium text-[var(--ink-primary)] truncate group-hover:text-[var(--accent-gold)] transition">
+                      ${topic}
+                    </span>
+                  </div>
+                  <span class="text-[11px] text-[var(--ink-muted)] group-hover:translate-x-0.5 transition shrink-0">↗</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+
+        const tabs = [
+          { id: "theory", label: "01 // Teori & Aset" },
+          { id: "code", label: "02 // Kode & Rumus" },
+          { id: "data", label: "03 // Lab Simulasi" },
+          { id: "research", label: "04 // Bedah & Audit" }
+        ];
+
+        rightPageContent.innerHTML = `
+          <div class="content-reveal space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-xl bg-[var(--paper-card)] border border-[var(--border-subtle)]">
+              ${tabs.map(t => {
+                const active = appState.activeTab === t.id;
+                return `
+                  <button type="button" onclick="window.__switchResearchTab('${t.id}')"
+                    class="py-2 px-2 rounded-lg font-mono-code text-[10px] sm:text-[11px] font-semibold transition cursor-pointer ${
+                      active
+                        ? "bg-amber-500 text-slate-950 shadow-sm"
+                        : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                    }">
+                    ${t.label}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <div id="workbench-tab-body" class="space-y-4">
+              ${renderWorkbenchTabHTML(chapter)}
+            </div>
+          </div>
+        `;
+
+        if (appState.activeTab === "data") {
+          setTimeout(() => startChapterVisualization(chapter), 25);
+        }
+      }
+
+      function renderWorkbenchTabHTML(chapter) {
+        if (appState.activeTab === "theory") {
+          return `
+            <div class="p-4 sm:p-5 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-3.5">
+              <div class="font-mono-code text-xs font-bold text-[var(--accent-gold)] uppercase tracking-wider">
+                Sintesis Alchemist × Algoritma × Quantum
+              </div>
+              <p class="text-xs sm:text-sm text-[var(--ink-primary)] leading-relaxed">
+                ${chapter.essay}
+              </p>
+
+              <div class="p-3.5 rounded-xl bg-[var(--accent-gold-soft)] border-l-4 border-[var(--accent-gold)] space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase">Studi Kasus Lintas Aset</span>
+                  <span class="font-mono-code text-[9px] px-2 py-0.5 rounded bg-slate-900 text-amber-300">SAHAM • FX • KOMODITAS</span>
+                </div>
+                <h4 class="font-serif-editorial text-sm sm:text-base font-bold text-[var(--ink-primary)]">
+                  ${chapter.caseStudy.title}
+                </h4>
+                <p class="text-xs text-[var(--ink-secondary)] leading-relaxed">
+                  ${chapter.caseStudy.summary}
+                </p>
+                <p class="text-xs text-[var(--ink-primary)] font-semibold pt-1">
+                  Intisari Eksekusi: ${chapter.caseStudy.lesson}
+                </p>
+              </div>
+            </div>
+          `;
+        }
+
+        if (appState.activeTab === "code") {
+          return `
+            <div class="p-4 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase">IMPLEMENTASI ALGORITMIK &amp; QUANTUM</span>
+                  <h3 class="font-bold text-xs sm:text-sm text-[var(--ink-primary)]">${chapter.codeLang} — Bab ${String(chapter.num).padStart(2, "0")}</h3>
+                </div>
+                <button id="btn-copy-code" type="button" onclick="window.__copyChapterCode(${chapter.num})"
+                  class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-mono-code text-[11px] font-bold transition cursor-pointer shadow-xs">
+                  Salin Kode
+                </button>
+              </div>
+
+              <div class="rounded-xl overflow-hidden border border-slate-700 bg-[#080d1a] text-slate-100 shadow-inner">
+                <div class="px-3.5 py-1.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-[10px] font-mono-code text-slate-400">
+                  <span>orixtron_quant_bab_${String(chapter.num).padStart(2, "0")}.py</span>
+                  <span class="text-emerald-400">● Siap Eksekusi</span>
+                </div>
+                <pre class="p-3.5 text-[11px] sm:text-xs font-mono-code leading-relaxed overflow-x-auto text-sky-100"><code>${escapeHTML(chapter.codeSnippet)}</code></pre>
+              </div>
+
+              <div class="p-3 rounded-xl bg-[var(--accent-gold-soft)] border border-[var(--border-subtle)] text-xs text-[var(--ink-secondary)]">
+                <strong class="font-mono-code text-[10px] text-[var(--accent-gold)] uppercase block mb-0.5">Arsitektur Persamaan:</strong>
+                <span class="font-mono-code text-[11px] text-[var(--ink-primary)]">${chapter.formula}</span>
+              </div>
+            </div>
+          `;
+        }
+
+        if (appState.activeTab === "data") {
+          return `
+            <div class="p-4 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="font-mono-code text-[10px] font-bold text-[var(--accent-gold)] uppercase">LABORATORIUM VISUAL FISIKA &amp; QUANTUM</span>
+                  <h3 class="font-bold text-xs sm:text-sm text-[var(--ink-primary)]">${chapter.vizTitle}</h3>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="window.__toggleAnimPlay()"
+                    class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-mono-code text-[11px] font-semibold transition cursor-pointer">
+                    ${appState.animPlaying ? "⏸ Jeda" : "▶ Jalankan"}
+                  </button>
+                  <button type="button" onclick="window.__regenerateViz()"
+                    class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-mono-code text-[11px] font-bold transition cursor-pointer shadow-xs">
+                    ↻ Variasi Parameter
+                  </button>
+                </div>
+              </div>
+
+              <div class="w-full h-56 sm:h-64 rounded-xl border border-[var(--border-subtle)] bg-slate-950/90 relative overflow-hidden shadow-inner">
+                <canvas id="lab-data-canvas" class="w-full h-full block"></canvas>
+              </div>
+
+              <div id="viz-caption-metrics" class="grid grid-cols-3 gap-2 text-center font-mono-code text-[11px]"></div>
+            </div>
+          `;
+        }
+
+        if (appState.activeTab === "research") {
+          const noteVal = appState.researchNotes[chapter.num] || "";
+          return `
+            <div class="space-y-3.5">
+              <div class="p-4 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-2.5">
+                <div class="font-mono-code text-xs font-bold text-[var(--accent-gold)] uppercase tracking-wider">
+                  Protokol Bedah Data &amp; Audit Eksekusi (Saham • FX • Komoditas)
+                </div>
+                <div class="space-y-2">
+                  ${chapter.practical.map((step, i) => {
+                    const key = `${chapter.num}-${i}`;
+                    const checked = !!appState.researchChecks[key];
+                    return `
+                      <label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] cursor-pointer transition bg-[var(--paper-card-hover)]/40">
+                        <input type="checkbox" ${checked ? "checked" : ""}
+                          onchange="window.__toggleResearchCheck('${key}')"
+                          class="mt-0.5 accent-amber-500 w-4 h-4 rounded cursor-pointer" />
+                        <span class="text-xs text-[var(--ink-primary)] leading-relaxed ${checked ? "line-through opacity-60" : ""}">
+                          ${step}
+                        </span>
+                      </label>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-[var(--paper-card)] border border-[var(--border-subtle)] space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono-code text-[11px] font-bold text-[var(--accent-gold)] uppercase">
+                    Catatan Log Riset &amp; Kalibrasi Parameter
+                  </span>
+                  <span class="font-mono-code text-[10px] text-emerald-600 dark:text-emerald-400">✓ Tersimpan Otomatis</span>
+                </div>
+                <textarea rows="3"
+                  oninput="window.__saveResearchNote(${chapter.num}, this.value)"
+                  placeholder="Catat hasil uji backtest, nilai Hurst/Entropi, atau catatan kalibrasi QUBO untuk Bab ${String(chapter.num).padStart(2, "0")}..."
+                  class="w-full p-2.5 rounded-xl bg-transparent border border-[var(--border-strong)] focus:border-[var(--accent-gold)] focus:outline-none text-xs text-[var(--ink-primary)] placeholder-[var(--ink-muted)]">${noteVal}</textarea>
+              </div>
+            </div>
+          `;
+        }
+        return "";
+      }
+
+      function escapeHTML(str) {
+        return str
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      /* ----------------------------------------------------------------------
+         8. LIVE ANIMATED PHYSICS, STOCHASTIC & QUANTUM CANVAS ENGINE
+         ---------------------------------------------------------------------- */
+      function seededRandom(seed) {
+        let s = seed % 2147483647;
+        if (s <= 0) s += 2147483646;
+        return function () {
+          s = (s * 16807) % 2147483647;
+          return (s - 1) / 2147483646;
+        };
+      }
+
+      function startChapterVisualization(chapter) {
+        stopCanvasAnimation();
+        const canvas = document.getElementById("lab-data-canvas");
+        const metricsEl = document.getElementById("viz-caption-metrics");
+        if (!canvas || !metricsEl) return;
+
+        function drawFrame() {
+          const dpr = window.devicePixelRatio || 1;
+          const rect = canvas.parentElement.getBoundingClientRect();
+          if (rect.width === 0) return;
+          canvas.width = Math.max(300, rect.width * dpr);
+          canvas.height = Math.max(200, rect.height * dpr);
+
+          const ctx = canvas.getContext("2d");
+          ctx.scale(dpr, dpr);
+          const W = rect.width;
+          const H = rect.height;
+
+          const goldColor = "#e5b94c";
+          const cyanColor = "#38bdf8";
+          const emeraldColor = "#10b981";
+          const roseColor = "#f43f5e";
+
+          ctx.clearRect(0, 0, W, H);
+
+          // Subtle Quantum Grid
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
+          ctx.lineWidth = 1;
+          for (let x = 32; x < W; x += 48) {
+            ctx.beginPath(); ctx.moveTo(x, 12); ctx.lineTo(x, H - 20); ctx.stroke();
+          }
+          for (let y = 24; y < H - 18; y += 34) {
+            ctx.beginPath(); ctx.moveTo(14, y); ctx.lineTo(W - 14, y); ctx.stroke();
+          }
+
+          const rand = seededRandom(chapter.num * 97 + appState.vizSeed * 37);
+          const type = chapter.vizType;
+
+          if (type === "orderbook") {
+            // Live Bid/Ask Liquidity Walls + Shannon Entropy Pulse
+            const levels = 12;
+            const midX = W * 0.5;
+            const barH = (H - 52) / levels;
+            let bidSum = 0, askSum = 0;
+
+            for (let i = 0; i < levels; i++) {
+              const pulseB = Math.sin(animPhase * 0.05 + i * 0.6 + appState.vizSeed) * 14;
+              const pulseA = Math.cos(animPhase * 0.045 + i * 0.7 + appState.vizSeed) * 14;
+              const bVol = Math.max(18, (25 + rand() * 85) + pulseB);
+              const aVol = Math.max(18, (25 + rand() * 85) + pulseA);
+              bidSum += bVol;
+              askSum += aVol;
+
+              const y = 26 + i * barH;
+              ctx.fillStyle = "rgba(16, 185, 129, 0.55)";
+              ctx.fillRect(midX - 6 - bVol, y + 2, bVol, barH - 4);
+
+              ctx.fillStyle = "rgba(244, 63, 94, 0.55)";
+              ctx.fillRect(midX + 6, y + 2, aVol, barH - 4);
+            }
+
+            ctx.strokeStyle = goldColor;
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath(); ctx.moveTo(midX, 20); ctx.lineTo(midX, H - 22); ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = "#cbd5e1";
+            ctx.font = "700 10px 'JetBrains Mono'";
+            ctx.fillText("LIKUIDITAS BID (BELI)", 24, 16);
+            ctx.fillText("LIKUIDITAS ASK (JUAL)", midX + 16, 16);
+
+            const ofi = (((bidSum - askSum) / (bidSum + askSum)) * 100).toFixed(1);
+            const entropy = (3.42 - Math.abs(Number(ofi)) * 0.015).toFixed(3);
+            metricsEl.innerHTML = `
+              <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">ENTROPI SHANNON</span><strong class="text-[var(--accent-gold)]">${entropy} bits</strong></div>
+              <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">IMBALANCE (OFI)</span><strong class="${Number(ofi) >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${ofi}%</strong></div>
+              <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">KEDALAMAN TOTAL</span><strong class="text-[var(--ink-primary)]">${Math.round(bidSum + askSum)} Lot</strong></div>
+            `;
+          } else if (type === "fractal") {
+            // Multi-Harmonic Fourier Wave + Fractal Price Trajectory
+            ctx.beginPath();
+            ctx.strokeStyle = "rgba(148, 163, 184, 0.45)";
+            ctx.lineWidth = 1.3;
+            let py = H * 0.5;
+            const pts = [];
+            for (let x = 24; x < W - 24; x += 4) {
+              const wave = Math.sin(x * 0.025 + animPhase * 0.03) * 26 + Math.cos(x * 0.07 - animPhase * 0.02) * 14;
+              const noise = (rand() - 0.5) * 18;
+              py = H * 0.5 + wave + noise;
+              pts.push({ x, y: py, wave: H * 0.5 + wave });
+              if (x === 24) ctx.moveTo(x, py);
+              else ctx.lineTo(x, py);
+            }
+            ctx.stroke();
+
+            // Reconstructed Dominant Harmonic
+            ctx.beginPath();
+            ctx.strokeStyle = goldColor;
+            ctx.lineWidth = 2.6;
+            pts.forEach((p, idx) => {
+              if (idx === 0) ctx.moveTo(p.x, p.wave);
+              else ctx.lineTo(p.x, p.wave);
+            });
+            ctx.stroke();
+
+            ctx.fillStyle = "#cbd5e1";
+            ctx.font = "700 10px 'JetBrains Mono'";
+            ctx.fillText("HARMONIK FOURIER DOMINAN (EMAS) VS HARGA MENTAH (ABU)", 24, 16);
+
+            const hurst = (0.44 + ((appState.vizSeed % 5) * 0.05)).toFixed(2);
+            const regime = Number(hurst) > 0.5 ? "Trending Persisten" : "Mean-Reverting";
+            metricsEl.innerHTML = `
+              <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">EKSPONEN HURST (H)</span><strong class="text-[var(--accent-gold)]">${hurst}</strong></div>
+              <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">DIMENSI FRAKTAL</span><strong class="text-[var(--ink-primary)]">${(2 - Number(hurst)).toFixed(2)}</strong></div>
+              <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">REZIM PASAR</span><strong class="text-sky-500">${regime}</strong></div>
+            `;
+          } else if (type === "physics_diffusion") {
+            // Fokker-Planck Probability Bell Evolution + Boltzmann Particle Field
+            const peakX = W * (0.48 + Math.sin(animPhase * 0.03 + appState.vizSeed) * 0.14);
+            const spread = 34 + (appState.vizSeed % 4) * 12 + Math.cos(animPhase * 0.025) * 6;
+
+            const grad = ctx.createLinearGradient(0, 24, 0, H - 22);
+            grad.addColorStop(0, "rgba(229, 185, 76, 0.42)");
+            grad.addColorStop(1, "rgba(56, 189, 248, 0.04)");
+
+            ctx.beginPath();
+            ctx.moveTo(24, H - 24);
+            for (let x = 24; x <= W - 24; x += 3) {
+              const z = (x - peakX) / spread;
+              const y = (H - 24) - (H - 58) * Math.exp(-0.5 * z * z);
+              ctx.lineTo(x, y);
+            }
+            ctx.lineTo(W - 24, H - 24);
+            ctx.closePath();
+            ctx.fillStyle = grad;
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.strokeStyle = goldColor;
+            ctx.lineWidth = 2.4;
+            for (let x = 24; x <= W - 24; x += 3) {
+              const z = (x - peakX) / spread;
+              const y = (H - 24) - (H - 58) * Math.exp(-0.5 * z * z);
+              if (x === 24) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            // Thermal particles inside distribution
+            for (let p = 0; p < 18; p++) {
+              const px = peakX + Math.sin(animPhase * 0.04 + p * 1.7) * spread * 1.3;
+              const py = H - 34 - ((p * 19 + animPhase) % (H - 70));
+              ctx.fillStyle = p % 2 === 0 ? cyanColor : goldColor;
+              ctx.beginPath(); ctx.arc(px, py, 2.5, 0, Math.PI * 2); ctx.fill();
+            }
+
+            ctx.fillStyle = "#cbd5e1";
+            ctx.font = "700 10px 'JetBrains Mono'";
+            ctx.fillText("KEPADATAN PROBABILITAS FOKKER-PLANCK P(x,t) & PARTIKEL TERMAL", 24, 16);
+
+            const reynolds = Math.round(1450 + ((appState.vizSeed * 310) % 1400));
+            metricsEl.innerHTML = `
+              <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">DIFUSI FOKKER (D)</span><strong class="text-[var(--accent-gold)]">${(spread / 100).toFixed(2)} σ²</strong></div>
+              <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">BILANGAN REYNOLDS</span><strong class="${reynolds > 2300 ? 'text-rose-500' : 'text-emerald-500'}">Re ${reynolds}</strong></div>
+              <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">ALIRAN LIKUIDITAS</span><strong class="text-[var(--ink-primary)]">${reynolds > 2300 ? "Turbulen" : "Laminar"}</strong></div>
+            `;
+          } else if (type === "stochastic_math") {
+            // Monte Carlo Itô Fan Paths + Mean Drift Trajectory
+            const startX = 28;
+            const startY = H * 0.54;
+            const steps = 42;
+            const stepW = (W - 56) / steps;
+
+            for (let path = 0; path < 14; path++) {
+              let y = startY;
+              ctx.beginPath();
+              ctx.strokeStyle = path % 3 === 0 ? "rgba(56, 189, 248, 0.45)" : "rgba(229, 185, 76, 0.28)";
+              ctx.lineWidth = 1.2;
+              ctx.moveTo(startX, y);
+              for (let s = 1; s <= steps; s++) {
+                const shock = (rand() - 0.48) * 14 + Math.sin(animPhase * 0.04 + path + s * 0.2) * 2.2;
+                y = Math.max(24, Math.min(H - 24, y - shock));
+                ctx.lineTo(startX + s * stepW, y);
+              }
+              ctx.stroke();
+            }
+
+            // Almgren-Chriss / Expected Drift Curve
+            ctx.beginPath();
+            ctx.strokeStyle = emeraldColor;
+            ctx.lineWidth = 2.6;
+            for (let s = 0; s <= steps; s++) {
+              const x = startX + s * stepW;
+              const y = startY - (s / steps) * 34;
+              if (s === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            ctx.fillStyle = "#cbd5e1";
+            ctx.font = "700 10px 'JetBrains Mono'";
+            ctx.fillText("JALUR DIFUSI STOKASTIK ITÔ (14 SKENARIO) & DRIFT OPTIMAL (HIJAU)", 24, 16);
+
+            const kelly = (0.18 + (appState.vizSeed % 4) * 0.04).toFixed(2);
+            metricsEl.innerHTML = `
+              <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">QUARTER-KELLY</span><strong class="text-[var(--accent-gold)]">${(Number(kelly) * 100).toFixed(0)}% Modal</strong></div>
+              <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">DRAG ITÔ (-½σ²)</span><strong class="text-rose-500">-1.84% / thn</strong></div>
+              <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">CVaR 99%</span><strong class="text-sky-500">-2.41%</strong></div>
+            `;
+          } else if (type === "algorithm_ml") {
+            // Kalman Filter Hidden State Tracking vs Noisy Observations
+            const steps = 48;
+            const stepW = (W - 52) / steps;
+            let trueState = H * 0.5;
+            const noisyPts = [];
+            const kalmanPts = [];
+            let est = trueState;
+
+            for (let i = 0; i <= steps; i++) {
+              trueState = H * 0.5 + Math.sin(i * 0.16 + animPhase * 0.03 + appState.vizSeed) * 42;
+              const obs = trueState + (rand() - 0.5) * 36;
+              est = est + 0.32 * (obs - est); // Kalman Gain update
+              noisyPts.push({ x: 26 + i * stepW, y: obs });
+              kalmanPts.push({ x: 26 + i * stepW, y: est });
+            }
+
+            // Noisy Market Observations
+            ctx.beginPath();
+            ctx.strokeStyle = "rgba(244, 63, 94, 0.55)";
+            ctx.lineWidth = 1.4;
+            noisyPts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+            ctx.stroke();
+
+            // Kalman Filtered State
+            ctx.beginPath();
+            ctx.strokeStyle = cyanColor;
+            ctx.lineWidth = 2.8;
+            kalmanPts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+            ctx.stroke();
+
+            ctx.fillStyle = "#cbd5e1";
+            ctx.font = "700 10px 'JetBrains Mono'";
+            ctx.fillText("ESTIMASI STATE KALMAN FILTER (BIRU) VS DERAU OBSERVASI (MERAH)", 24, 16);
+
+            const hmmProb = (76 + (appState.vizSeed * 5) % 19).toFixed(0);
+            metricsEl.innerHTML = `
+              <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">KALMAN GAIN (Kₜ)</span><strong class="text-sky-500">0.320</strong></div>
+              <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">REZIM HMM BULL</span><strong class="text-emerald-500">${hmmProb}% Prob</strong></div>
+              <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">DEFLATED SHARPE</span><strong class="text-[var(--accent-gold)]">2.18 SR</strong></div>
+            `;
+          } else {
+            // Quantum Wavefunction Interference |ψ(x)|² & Annealing Global Minimum
+            const grad = ctx.createLinearGradient(24, 0, W - 24, 0);
+            grad.addColorStop(0, "rgba(56, 189, 248, 0.25)");
+            grad.addColorStop(0.5, "rgba(229, 185, 76, 0.45)");
+            grad.addColorStop(1, "rgba(16, 185, 129, 0.25)");
+
+            ctx.beginPath();
+            ctx.moveTo(24, H - 24);
+            for (let x = 24; x <= W - 24; x += 3) {
+              const normX = (x - 24) / (W - 48);
+              const env = Math.sin(normX * Math.PI);
+              const carrier = Math.cos(normX * 18 - animPhase * 0.06 + appState.vizSeed);
+              const probDensity = (env * carrier) ** 2;
+              const y = (H - 24) - probDensity * (H - 56);
+              ctx.lineTo(x, y);
+            }
+            ctx.lineTo(W - 24, H - 24);
+            ctx.closePath();
+            ctx.fillStyle = grad;
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.strokeStyle = cyanColor;
+            ctx.lineWidth = 2.4;
+            for (let x = 24; x <= W - 24; x += 3) {
+              const normX = (x - 24) / (W - 48);
+              const env = Math.sin(normX * Math.PI);
+              const carrier = Math.cos(normX * 18 - animPhase * 0.06 + appState.vizSeed);
+              const probDensity = (env * carrier) ** 2;
+              const y = (H - 24) - probDensity * (H - 56);
+              if (x === 24) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            ctx.fillStyle = "#cbd5e1";
+            ctx.font = "700 10px 'JetBrains Mono'";
+            ctx.fillText("KEPADATAN AMPLITUDO KUANTUM |ψ(x)|² & INTERFERENSI SKENARIO ASET", 24, 16);
+
+            metricsEl.innerHTML = `
+              <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">SPEEDUP QAE</span><strong class="text-sky-500">O(1/M) Kuadratik</strong></div>
+              <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">ENERGI QUBO</span><strong class="text-[var(--accent-gold)]">-4.82 H_min</strong></div>
+              <div class="p-2 rounded-lg bg-[var(--accent-gold-soft)]"><span class="text-[var(--ink-muted)] block text-[9px]">ALOKASI OPTIMAL</span><strong class="text-emerald-500">45/25/30%</strong></div>
+            `;
+          }
+
+          if (appState.animPlaying) {
+            animPhase += 1;
+            animFrameId = requestAnimationFrame(drawFrame);
+          }
+        }
+
+        drawFrame();
+      }
+
+      /* ----------------------------------------------------------------------
+         9. TABLE OF CONTENTS DRAWER & INSTANT SEARCH
+         ---------------------------------------------------------------------- */
+      function renderTOCDrawer() {
+        const container = document.getElementById("toc-list-container");
+        container.innerHTML = PILLARS.map(pillar => {
+          const pillarChapters = CHAPTERS.filter(c => c.deptId === pillar.id);
+          return `
+            <div class="space-y-2">
+              <div class="px-2">
+                <div class="font-mono-code text-[10px] text-amber-400 font-bold tracking-wider">${pillar.code} • ${pillar.level}</div>
+                <div class="text-xs font-bold text-slate-200">${pillar.name}</div>
+              </div>
+              <div class="space-y-1">
+                ${pillarChapters.map(ch => {
+                  const active = appState.currentPage === ch.num;
+                  const done = appState.completedChapters.includes(ch.num);
+                  return `
+                    <button type="button" onclick="window.__orixJump(${ch.num}); window.__closeTOC();"
+                      class="w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between gap-2 transition cursor-pointer ${
+                        active
+                          ? "bg-amber-500 text-slate-950 font-bold"
+                          : "bg-slate-900/80 hover:bg-slate-800 text-slate-300"
+                      }">
+                      <span class="truncate">
+                        <span class="font-mono-code mr-1.5 ${active ? "text-slate-950" : "text-amber-400"}">
+                          ${String(ch.num).padStart(2, "0")}
+                        </span>
+                        ${ch.title}
+                      </span>
+                      <span class="shrink-0 text-[11px]">${done ? "✓" : ""}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const bmBanner = document.getElementById("drawer-bookmark-banner");
+        if (appState.bookmarkedPage) {
+          bmBanner.classList.remove("hidden");
+          const label = typeof appState.bookmarkedPage === "number"
+            ? `Pita Pembatas: Bab ${String(appState.bookmarkedPage).padStart(2, "0")}`
+            : `Pita Pembatas: ${appState.bookmarkedPage.toUpperCase()}`;
+          document.getElementById("drawer-bookmark-label").textContent = label;
+        } else {
+          bmBanner.classList.add("hidden");
+        }
+      }
+
+      function handleInstantSearch(query) {
+        const dropdown = document.getElementById("search-results-dropdown");
+        const clearBtn = document.getElementById("btn-clear-search");
+        const q = query.trim().toLowerCase();
+
+        if (!q) {
+          dropdown.classList.add("hidden");
+          clearBtn.classList.add("hidden");
+          return;
+        }
+        clearBtn.classList.remove("hidden");
+
+        const matches = [];
+        CHAPTERS.forEach(ch => {
+          const babStr = `bab ${String(ch.num).padStart(2, "0")}`;
+          if (ch.title.toLowerCase().includes(q) || babStr.includes(q) || ch.formula.toLowerCase().includes(q)) {
+            matches.push({ chapter: ch.num, label: `BAB ${String(ch.num).padStart(2, "0")} // ${ch.title}`, sub: ch.formula });
+          }
+          ch.topics.forEach((topic, tIdx) => {
+            if (topic.toLowerCase().includes(q)) {
+              matches.push({
+                chapter: ch.num,
+                topicIdx: tIdx,
+                label: topic,
+                sub: `BAB ${String(ch.num).padStart(2, "0")} — ${ch.title}`
+              });
+            }
+          });
+        });
+
+        if (matches.length === 0) {
+          dropdown.innerHTML = `<div class="p-3.5 text-xs text-slate-400">Tidak ditemukan konsep, rumus, atau bab yang cocok dengan "${escapeHTML(query)}".</div>`;
+        } else {
+          dropdown.innerHTML = matches.slice(0, 14).map(m => `
+            <button type="button"
+              onclick="window.__selectSearchResult(${m.chapter}, ${m.topicIdx !== undefined ? m.topicIdx : -1})"
+              class="w-full text-left px-3.5 py-2.5 hover:bg-slate-800 transition flex flex-col cursor-pointer">
+              <span class="text-xs font-semibold text-amber-300">${m.label}</span>
+              <span class="font-mono-code text-[10px] text-slate-400 truncate">${m.sub}</span>
+            </button>
+          `).join("");
+        }
+        dropdown.classList.remove("hidden");
+      }
+
+      function updateProgressUI() {
+        const count = appState.completedChapters.length;
+        const pct = Math.round((count / 20) * 100);
+        document.getElementById("progress-bar-fill").style.width = `${pct}%`;
+        document.getElementById("progress-text").textContent = `${count}/20 Bab`;
+      }
+
+      /* ----------------------------------------------------------------------
+         10. GLOBAL WINDOW INTERACTION HANDLERS
+         ---------------------------------------------------------------------- */
+      window.__orixJump = function (page) {
+        const curIdx = PAGE_SEQUENCE.indexOf(appState.currentPage);
+        const nxtIdx = PAGE_SEQUENCE.indexOf(page);
+        navigateToPage(page, nxtIdx >= curIdx ? "next" : "prev");
+      };
+
+      window.__setArchitectFilter = function (cat) {
+        appState.architectFilter = cat;
+        renderAtlasTwo();
+      };
+
+      window.__toggleChapterComplete = function (chNum) {
+        const idx = appState.completedChapters.indexOf(chNum);
+        if (idx >= 0) appState.completedChapters.splice(idx, 1);
+        else appState.completedChapters.push(chNum);
+        saveState();
+        updateProgressUI();
+        const ch = CHAPTERS.find(c => c.num === chNum);
+        if (ch) renderChapterSpread(ch);
+      };
+
+      window.__switchResearchTab = function (tabId) {
+        stopCanvasAnimation();
+        appState.activeTab = tabId;
+        saveState();
+        const ch = CHAPTERS.find(c => c.num === appState.currentPage);
+        if (ch) renderChapterSpread(ch);
+      };
+
+      window.__regenerateViz = function () {
+        appState.vizSeed += 1;
+        const ch = CHAPTERS.find(c => c.num === appState.currentPage);
+        if (ch) startChapterVisualization(ch);
+      };
+
+      window.__toggleAnimPlay = function () {
+        appState.animPlaying = !appState.animPlaying;
+        saveState();
+        const ch = CHAPTERS.find(c => c.num === appState.currentPage);
+        if (ch) renderChapterSpread(ch);
+      };
+
+      window.__copyChapterCode = function (chNum) {
+        const ch = CHAPTERS.find(c => c.num === chNum);
+        if (!ch) return;
+        navigator.clipboard.writeText(ch.codeSnippet).then(() => {
+          const btn = document.getElementById("btn-copy-code");
+          if (btn) {
+            btn.textContent = "✓ Tersalin!";
+            setTimeout(() => { btn.textContent = "Salin Kode"; }, 1800);
+          }
+        });
+      };
+
+      window.__toggleResearchCheck = function (key) {
+        appState.researchChecks[key] = !appState.researchChecks[key];
+        saveState();
+        const ch = CHAPTERS.find(c => c.num === appState.currentPage);
+        if (ch) renderChapterSpread(ch);
+      };
+
+      window.__saveResearchNote = function (chNum, val) {
+        appState.researchNotes[chNum] = val;
+        saveState();
+      };
+
+      window.__openTopicModal = function (chNum, topicIdx) {
+        const ch = CHAPTERS.find(c => c.num === chNum);
+        if (!ch) return;
+        const topic = ch.topics[topicIdx];
+        const info = getTopicDetail(ch, topic);
+
+        document.getElementById("topic-modal-badge").textContent = `BAB ${String(ch.num).padStart(2, "0")} // ${ch.title}`;
+        document.getElementById("topic-modal-title").textContent = topic;
+        document.getElementById("topic-modal-def").textContent = info.def;
+        document.getElementById("topic-modal-mech").textContent = info.mech;
+        document.getElementById("topic-modal-ind").textContent = info.ind;
+
+        const modal = document.getElementById("topic-modal-backdrop");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      };
+
+      window.__closeTOC = function () {
+        document.getElementById("toc-drawer-backdrop").classList.add("hidden");
+      };
+
+      window.__selectSearchResult = function (chNum, topicIdx) {
+        document.getElementById("search-results-dropdown").classList.add("hidden");
+        window.__orixJump(chNum);
+        if (topicIdx >= 0) {
+          setTimeout(() => window.__openTopicModal(chNum, topicIdx), 320);
+        }
+      };
+
+      /* ----------------------------------------------------------------------
+         11. EVENT LISTENERS
+         ---------------------------------------------------------------------- */
+      document.getElementById("btn-open-book").addEventListener("click", () => openBook("atlas-1"));
+      document.getElementById("btn-resume-book").addEventListener("click", () => openBook(appState.currentPage));
+      document.getElementById("btn-close-book").addEventListener("click", closeBookToCover);
+
+      document.getElementById("btn-prev-page").addEventListener("click", () => stepPage(-1));
+      document.getElementById("btn-next-page").addEventListener("click", () => stepPage(1));
+
+      document.getElementById("btn-goto-atlas1").addEventListener("click", () => window.__orixJump("atlas-1"));
+      document.getElementById("btn-goto-atlas2").addEventListener("click", () => window.__orixJump("atlas-2"));
+
+      document.getElementById("btn-toggle-bookmark").addEventListener("click", () => {
+        appState.bookmarkedPage = appState.bookmarkedPage === appState.currentPage ? null : appState.currentPage;
+        saveState();
+        updateNavigationChrome();
+      });
+
+      document.getElementById("btn-open-toc").addEventListener("click", () => {
+        renderTOCDrawer();
+        document.getElementById("toc-drawer-backdrop").classList.remove("hidden");
+      });
+      document.getElementById("btn-close-toc").addEventListener("click", window.__closeTOC);
+      document.getElementById("toc-backdrop-clickarea").addEventListener("click", window.__closeTOC);
+
+      document.querySelectorAll(".toc-jump-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-jump-page");
+          window.__orixJump(target);
+          window.__closeTOC();
+        });
+      });
+
+      document.getElementById("btn-jump-bookmark").addEventListener("click", () => {
+        if (appState.bookmarkedPage) {
+          window.__orixJump(appState.bookmarkedPage);
+          window.__closeTOC();
+        }
+      });
+
+      const searchInput = document.getElementById("global-search-input");
+      searchInput.addEventListener("input", e => handleInstantSearch(e.target.value));
+      document.getElementById("btn-clear-search").addEventListener("click", () => {
+        searchInput.value = "";
+        handleInstantSearch("");
+      });
+
+      function closeTopicModal() {
+        const modal = document.getElementById("topic-modal-backdrop");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+      document.getElementById("btn-close-topic-modal").addEventListener("click", closeTopicModal);
+      document.getElementById("btn-done-topic-modal").addEventListener("click", closeTopicModal);
+      document.getElementById("topic-modal-backdrop").addEventListener("click", e => {
+        if (e.target.id === "topic-modal-backdrop") closeTopicModal();
+      });
+
+      document.querySelectorAll(".theme-btn").forEach(btn => {
+        btn.addEventListener("click", () => applyTheme(btn.getAttribute("data-theme-btn")));
+      });
+
+      document.addEventListener("keydown", e => {
+        if (!appState.isOpen) return;
+        const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea") return;
+
+        if (e.key === "ArrowRight") stepPage(1);
+        else if (e.key === "ArrowLeft") stepPage(-1);
+        else if (e.key === "Escape") {
+          closeTopicModal();
+          window.__closeTOC();
+        }
+      });
+
+      let touchStartX = 0;
+      let touchStartY = 0;
+      const spreadContainer = document.getElementById("book-spread-container");
+      spreadContainer.addEventListener("touchstart", e => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+      }, { passive: true });
+
+      spreadContainer.addEventListener("touchend", e => {
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        const dy = e.changedTouches[0].screenY - touchStartY;
+        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          if (dx < 0) stepPage(1);
+          else stepPage(-1);
+        }
+      }, { passive: true });
+
+      window.addEventListener("resize", () => {
+        if (appState.isOpen && typeof appState.currentPage === "number" && appState.activeTab === "data") {
+          const ch = CHAPTERS.find(c => c.num === appState.currentPage);
+          if (ch) startChapterVisualization(ch);
+        }
+      });
+
+      window.onload = function () {
+        applyTheme(appState.theme || "ivory");
+        updateResumeButton();
+        updateProgressUI();
+      };
+    })();
+  </script>
+</body>
+</html>
