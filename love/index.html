@@ -1,0 +1,2734 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sebuah Cerita Kecil — Kinetic Typography</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rubik:wght@800;900&display=swap" rel="stylesheet" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-white: #fdfeff;
+      --bg-cyan: #08d3ff;
+      --bg-aqua: #2fc6de;
+      --cyan-ink: #07b2e8;
+      --cyan-deep: #008fc2;
+      --pink-pop: #ff2e93;
+      --ink-dark: #101824;
+      --ink-muted: #4b5d70;
+      --ivory: #f9f6f1;
+      --rose: #d96b86;
+      --gold: #d4b072;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-cond: 'Anton', Impact, sans-serif;
+      --font-pop: 'Rubik', 'Plus Jakarta Sans', sans-serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --bar-h: clamp(54px, 14vh, 132px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-white);
+      color: var(--ink-dark);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+    }
+
+    /* Freeze all kinetic CSS animations when paused */
+    body.is-paused #typo-stage *,
+    body.is-paused #backdrop-layer * {
+      animation-play-state: paused !important;
+    }
+
+    /* =========================================================================
+       BASE BACKDROP LAYER (White / Electric Cyan / Blinds / Aqua Wave)
+    ========================================================================= */
+    #backdrop-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      background-color: var(--bg-white);
+      transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body[data-theme="cyan"] #backdrop-layer {
+      background-color: var(--bg-cyan);
+    }
+
+    body[data-theme="aqua"] #backdrop-layer {
+      background: linear-gradient(115deg, #27bed6 0%, #27bed6 56%, #f8fdff 56.2%, #f8fdff 100%);
+    }
+
+    body[data-theme="scrapbook"] #backdrop-layer {
+      background: linear-gradient(160deg, #eff2f4 0%, #e4e8ec 55%, #f5f7f8 100%);
+    }
+
+    body[data-theme="letterbox"] #backdrop-layer {
+      background-color: #ffffff;
+    }
+
+    body[data-theme="finale"] #backdrop-layer {
+      background: radial-gradient(circle at 50% 38%, #fffaf5 0%, #f5edf0 58%, #e4ecf2 100%);
+    }
+
+    body.outcome-yes[data-theme="finale"] #backdrop-layer {
+      background: radial-gradient(circle at 50% 38%, #fff9ee 0%, #f9e6ea 55%, #efd6bd 100%);
+    }
+
+    body.outcome-time[data-theme="finale"] #backdrop-layer {
+      background: radial-gradient(circle at 50% 38%, #f2f7fc 0%, #dfe8f2 62%, #d2dfec 100%);
+    }
+
+    /* Window Pane Muntin Shadow Gobo (matches 00:00.667 - 00:02.667) */
+    #window-shadow {
+      position: absolute;
+      inset: -18%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      transform: rotate(-16deg);
+      filter: blur(11px);
+      background:
+        linear-gradient(to right,
+          transparent 0%, transparent 18%, rgba(25, 34, 48, 0.14) 18.5%, rgba(25, 34, 48, 0.14) 23%, transparent 23.5%,
+          transparent 48%, rgba(25, 34, 48, 0.16) 48.5%, rgba(25, 34, 48, 0.16) 53.5%, transparent 54%,
+          transparent 79%, rgba(25, 34, 48, 0.12) 79.5%, rgba(25, 34, 48, 0.12) 84%, transparent 84.5%),
+        linear-gradient(to bottom,
+          transparent 0%, transparent 24%, rgba(25, 34, 48, 0.15) 24.5%, rgba(25, 34, 48, 0.15) 30%, transparent 30.5%,
+          transparent 62%, rgba(25, 34, 48, 0.17) 62.5%, rgba(25, 34, 48, 0.17) 68.5%, transparent 69%);
+      animation: goboDrift 14s ease-in-out infinite alternate;
+    }
+
+    body[data-theme="light"] #window-shadow,
+    body[data-theme="title"] #window-shadow {
+      opacity: 1;
+    }
+
+    @keyframes goboDrift {
+      0%   { transform: rotate(-16deg) translate3d(-1.5%, -1%, 0) scale(1); }
+      100% { transform: rotate(-14deg) translate3d(2%, 1.5%, 0) scale(1.04); }
+    }
+
+    /* Venetian Blind Stripes Shadow (matches 00:06.000 - 00:07.333) */
+    #blinds-shadow {
+      position: absolute;
+      inset: -12%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      transform: rotate(-10deg) skewX(-8deg);
+      filter: blur(7px);
+      background:
+        linear-gradient(to right, rgba(35, 40, 48, 0.19) 0%, rgba(35, 40, 48, 0.19) 24%, transparent 24%, transparent 56%, rgba(35, 40, 48, 0.12) 56%, rgba(35, 40, 48, 0.12) 60%, transparent 60%),
+        repeating-linear-gradient(
+          to bottom,
+          rgba(32, 36, 44, 0.17) 0px,
+          rgba(32, 36, 44, 0.17) 26px,
+          transparent 26px,
+          transparent 66px
+        );
+    }
+
+    body[data-theme="scrapbook"] #blinds-shadow {
+      opacity: 0.9;
+    }
+
+    /* Vertical shimmer stripes on Aqua Wave (matches 00:09.333) */
+    #aqua-shimmer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: repeating-linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0.08) 0px,
+        rgba(255, 255, 255, 0.08) 38px,
+        transparent 38px,
+        transparent 88px
+      );
+      transition: opacity 0.35s ease;
+      animation: shimmerSlide 6s linear infinite;
+    }
+
+    body[data-theme="aqua"] #aqua-shimmer {
+      opacity: 1;
+    }
+
+    @keyframes shimmerSlide {
+      from { transform: translateX(-88px); }
+      to   { transform: translateX(0); }
+    }
+
+    /* Light-flare / cyan flash overlay */
+    #flash-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 18;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at 72% 42%, rgba(255, 255, 255, 0.95) 0%, rgba(110, 232, 255, 0.55) 42%, transparent 78%);
+    }
+
+    #flash-veil.pop {
+      animation: flashPop 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes flashPop {
+      0%   { opacity: 0.92; transform: scale(1.04); }
+      100% { opacity: 0; transform: scale(1); }
+    }
+
+    /* =========================================================================
+       LIVE THREE.JS 3D CANVAS (Alpha Transparent Studio Render)
+    ========================================================================= */
+    #webgl-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 6;
+      display: block;
+      outline: none;
+      pointer-events: none;
+      transition: opacity 0.38s ease, filter 0.45s ease;
+    }
+
+    #webgl-canvas.hidden-stage {
+      opacity: 0;
+    }
+
+    #webgl-canvas.soft-depth {
+      opacity: 0.92;
+      filter: drop-shadow(0 20px 30px rgba(0, 38, 66, 0.14));
+    }
+
+    #webgl-canvas.blurred-bg {
+      opacity: 0.45;
+      filter: blur(5px);
+    }
+
+    /* =========================================================================
+       KINETIC TYPOGRAPHY STAGE (z-index: 12)
+    ========================================================================= */
+    #typo-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 12;
+      overflow: hidden;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shot-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* --- STYLE A: WINDOW RIBBON (00:00.667 - 00:02.667) --- */
+    .style-window-ribbon .ribbon-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .ribbon-stroke-bg {
+      fill: none;
+      stroke: #10202e;
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: drawRibbon 1.9s cubic-bezier(0.22, 0.85, 0.3, 1) forwards;
+    }
+
+    .ribbon-stroke-fg {
+      fill: none;
+      stroke: #12ccf5;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: drawRibbon 1.9s cubic-bezier(0.22, 0.85, 0.3, 1) forwards;
+    }
+
+    @keyframes drawRibbon {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .ripple-ring {
+      fill: none;
+      stroke: #0faee0;
+      stroke-width: 2;
+      transform-origin: center;
+      transform-box: fill-box;
+      opacity: 0;
+      animation: ripplePulse 1.5s cubic-bezier(0.16, 0.88, 0.32, 1) forwards;
+    }
+
+    .ripple-ring.dark {
+      stroke: #10202e;
+      stroke-width: 1;
+    }
+
+    .ripple-ring.r2 { animation-delay: 0.45s; }
+    .ripple-ring.r3 { animation-delay: 0.62s; }
+    .ripple-ring.r4 { animation-delay: 0.78s; }
+
+    @keyframes ripplePulse {
+      0%   { opacity: 0; transform: scale(0.15); }
+      25%  { opacity: 0.9; }
+      100% { opacity: 0.72; transform: scale(1.18); }
+    }
+
+    .wr-text-wrap {
+      position: relative;
+      z-index: 4;
+      text-align: center;
+      padding: 0 28px;
+      margin-top: min(22vh, 170px);
+      animation: blurSnapIn 0.62s cubic-bezier(0.18, 0.92, 0.28, 1) forwards;
+    }
+
+    .wr-text-wrap.pos-center {
+      margin-top: 0;
+    }
+
+    .wr-main {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: clamp(2.15rem, 6.8vw, 5.2rem);
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      color: var(--cyan-ink);
+      text-shadow:
+        0 3px 0 rgba(10, 44, 68, 0.16),
+        0 10px 24px rgba(0, 128, 178, 0.22);
+    }
+
+    .wr-sub {
+      margin-top: 10px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: clamp(0.84rem, 1.9vw, 1.12rem);
+      color: var(--ink-muted);
+      letter-spacing: 0.01em;
+    }
+
+    @keyframes blurSnapIn {
+      0% {
+        opacity: 0;
+        filter: blur(12px);
+        transform: rotate(-16deg) scale(1.22) translateY(18px);
+      }
+      55% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: rotate(-3deg) scale(0.98) translateY(0);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: rotate(-2deg) scale(1) translateY(0);
+      }
+    }
+
+    /* --- STYLE B: CYAN STICKER (00:03.333 - 00:04.000) --- */
+    .style-cyan-sticker .ribbon-white-bg {
+      fill: none;
+      stroke: #112432;
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: drawRibbon 1.2s cubic-bezier(0.22, 0.9, 0.3, 1) forwards;
+    }
+
+    .style-cyan-sticker .ribbon-white-fg {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 3.4;
+      stroke-linecap: round;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: drawRibbon 1.2s cubic-bezier(0.22, 0.9, 0.3, 1) forwards;
+    }
+
+    .cs-text-wrap {
+      position: relative;
+      z-index: 4;
+      margin-top: min(30vh, 210px);
+      text-align: center;
+      padding: 0 24px;
+      animation: slidePopUp 0.5s cubic-bezier(0.18, 0.92, 0.28, 1) forwards;
+    }
+
+    .cs-main-row {
+      position: relative;
+      display: inline-block;
+    }
+
+    .cs-heart-sticker {
+      position: absolute;
+      right: -14px;
+      top: -16px;
+      width: clamp(54px, 9vw, 88px);
+      height: clamp(54px, 9vw, 88px);
+      z-index: 0;
+      filter: drop-shadow(0 6px 14px rgba(255, 46, 147, 0.45));
+      transform: rotate(16deg) scale(0);
+      animation: heartStickerPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s forwards;
+    }
+
+    @keyframes heartStickerPop {
+      0%   { transform: rotate(28deg) scale(0); opacity: 0; }
+      70%  { transform: rotate(12deg) scale(1.12); opacity: 1; }
+      100% { transform: rotate(16deg) scale(1); opacity: 1; }
+    }
+
+    .cs-main {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: clamp(2.0rem, 6.2vw, 4.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      text-shadow:
+        0 3px 0 rgba(0, 74, 108, 0.26),
+        0 10px 26px rgba(0, 68, 102, 0.25);
+    }
+
+    .cs-sub {
+      margin-top: 8px;
+      font-size: clamp(0.84rem, 1.9vw, 1.08rem);
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 2px 10px rgba(0, 72, 104, 0.28);
+    }
+
+    @keyframes slidePopUp {
+      0%   { opacity: 0; transform: translateY(34px) scale(0.94); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* --- STYLE C: POLAROID WIRE (00:04.667 - 00:05.333) --- */
+    .style-polaroid-wire {
+      justify-content: flex-start;
+      padding-top: clamp(70px, 13vh, 118px);
+    }
+
+    .pw-title {
+      font-family: var(--font-pop);
+      font-weight: 900;
+      font-size: clamp(2.6rem, 7.6vw, 5.8rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow:
+        3px 3px 0 #091d2d,
+        0 12px 28px rgba(0, 78, 112, 0.3);
+      margin-bottom: clamp(18px, 4vh, 38px);
+      animation: titleStamp 0.45s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+    }
+
+    @keyframes titleStamp {
+      0%   { opacity: 0; transform: scale(1.25) translateY(-14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .pw-wire-stage {
+      position: relative;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: clamp(24px, 7vw, 110px);
+      padding: 0 20px;
+    }
+
+    .pw-wire {
+      position: absolute;
+      left: -4%;
+      right: -4%;
+      top: 10px;
+      height: 5px;
+      background: #ffffff;
+      box-shadow: 0 3px 0 #102433;
+      z-index: 1;
+    }
+
+    .polaroid-card {
+      position: relative;
+      z-index: 3;
+      width: clamp(148px, 34vw, 290px);
+      padding: 12px 12px 34px 12px;
+      background: #ffffff;
+      box-shadow: 0 18px 36px rgba(0, 48, 72, 0.28);
+      clip-path: polygon(1% 1%, 24% 0%, 49% 1.5%, 76% 0%, 99% 1%, 100% 28%, 98.5% 58%, 100% 98%, 74% 99.5%, 48% 98.5%, 22% 100%, 0% 98.5%, 1.2% 62%, 0% 30%);
+      transform-origin: top center;
+    }
+
+    .polaroid-card.left {
+      transform: rotate(-8deg);
+      animation: swingInLeft 0.72s cubic-bezier(0.22, 1.18, 0.36, 1) forwards;
+    }
+
+    .polaroid-card.right {
+      transform: rotate(9deg) translateY(14px);
+      animation: swingInRight 0.78s cubic-bezier(0.22, 1.18, 0.36, 1) 0.08s forwards;
+    }
+
+    @keyframes swingInLeft {
+      0%   { opacity: 0; transform: rotate(-28deg) translateY(50px); }
+      100% { opacity: 1; transform: rotate(-8deg) translateY(0); }
+    }
+
+    @keyframes swingInRight {
+      0%   { opacity: 0; transform: rotate(28deg) translateY(60px); }
+      100% { opacity: 1; transform: rotate(9deg) translateY(14px); }
+    }
+
+    .polaroid-clip {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      width: 24px;
+      height: 44px;
+      transform: translateX(-50%);
+      z-index: 6;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.32));
+    }
+
+    .polaroid-img-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #e9f5fb;
+      border: 1px solid rgba(16, 36, 51, 0.08);
+    }
+
+    .polaroid-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pw-caption {
+      margin-top: clamp(22px, 5vh, 42px);
+      font-size: clamp(0.86rem, 2vw, 1.1rem);
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 62, 92, 0.35);
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    /* --- STYLE D: SCRAPBOOK COLLAGE (00:06.000 - 00:07.333) --- */
+    .style-scrapbook-collage .ivy-svg {
+      position: absolute;
+      top: 0;
+      left: 4%;
+      width: clamp(90px, 16vw, 180px);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .sc-frame-wrap {
+      position: relative;
+      z-index: 4;
+      width: clamp(220px, 42vw, 390px);
+      aspect-ratio: 1 / 1;
+      animation: scrapbookPop 0.65s cubic-bezier(0.22, 1.08, 0.36, 1) forwards;
+    }
+
+    @keyframes scrapbookPop {
+      0%   { opacity: 0; transform: scale(0.86) rotate(-2deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    .sc-torn-photo {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #f8f2ee;
+      box-shadow: 0 18px 40px rgba(20, 26, 36, 0.16);
+      clip-path: polygon(2% 4%, 14% 1%, 38% 3%, 66% 0%, 91% 2%, 98% 12%, 99% 46%, 97% 84%, 93% 98%, 62% 96%, 32% 99%, 6% 96%, 1% 72%, 2% 38%);
+    }
+
+    .sc-torn-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      animation: kenBurns 4s ease-out forwards;
+    }
+
+    @keyframes kenBurns {
+      from { transform: scale(1); }
+      to   { transform: scale(1.08); }
+    }
+
+    .washi-tape {
+      position: absolute;
+      width: 82px;
+      height: 22px;
+      background: rgba(242, 236, 224, 0.72);
+      border: 1px solid rgba(110, 96, 78, 0.18);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      z-index: 7;
+    }
+
+    .washi-tape.tl { top: -8px; left: -14px; transform: rotate(-34deg); }
+    .washi-tape.tr { top: 14px; right: -26px; transform: rotate(38deg); width: 92px; }
+    .washi-tape.bl { bottom: -6px; left: -16px; transform: rotate(28deg); }
+
+    .sc-butterfly {
+      position: absolute;
+      right: clamp(-110px, -18vw, -48px);
+      top: 18%;
+      width: clamp(82px, 15vw, 156px);
+      z-index: 6;
+      filter: drop-shadow(0 8px 16px rgba(24, 28, 36, 0.16));
+      animation: floatSoft 3.6s ease-in-out infinite alternate;
+    }
+
+    .sc-butterfly-tape {
+      position: absolute;
+      top: -6px;
+      left: 34%;
+      width: 44px;
+      height: 14px;
+      background: rgba(176, 158, 138, 0.56);
+      transform: rotate(-16deg);
+    }
+
+    @keyframes floatSoft {
+      from { transform: translateY(0) rotate(2deg); }
+      to   { transform: translateY(-9px) rotate(-3deg); }
+    }
+
+    .sc-sparkle {
+      position: absolute;
+      color: #464e58;
+      opacity: 0.72;
+      animation: twinkle 1.6s ease-in-out infinite alternate;
+    }
+
+    .sc-sparkle.s1 { top: -24px; left: 26%; width: 32px; height: 32px; }
+    .sc-sparkle.s2 { top: 12px; left: 10%; width: 20px; height: 20px; animation-delay: 0.4s; }
+
+    @keyframes twinkle {
+      from { opacity: 0.35; transform: scale(0.88); }
+      to   { opacity: 0.92; transform: scale(1.08); }
+    }
+
+    .sc-quote-strips {
+      position: absolute;
+      right: clamp(-86px, -12vw, -10px);
+      bottom: clamp(-36px, -5vh, -10px);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      z-index: 8;
+      max-width: min(310px, 84vw);
+    }
+
+    .quote-strip {
+      font-family: var(--font-serif);
+      font-size: clamp(0.95rem, 2.2vw, 1.3rem);
+      font-weight: 500;
+      line-height: 1.25;
+      padding: 3px 10px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .quote-strip.light { background: #fbf8f4; color: #2b2622; }
+    .quote-strip.taupe { background: #a8927c; color: #fdfaf7; }
+
+    /* --- STYLE E: SPLIT CONDENSED (00:08.000 - 00:09.333) --- */
+    .style-split-condensed {
+      align-items: flex-start;
+      padding-left: clamp(22px, 7.5vw, 96px);
+      padding-right: clamp(20px, 5vw, 40px);
+    }
+
+    .sp-stack {
+      position: relative;
+      z-index: 5;
+      max-width: min(56vw, 560px);
+    }
+
+    .sp-line {
+      font-family: var(--font-cond);
+      font-size: clamp(3.4rem, 11.4vw, 8.2rem);
+      line-height: 0.92;
+      letter-spacing: 0.01em;
+      text-transform: lowercase;
+      color: #ffffff;
+      text-shadow: 0 8px 24px rgba(0, 74, 96, 0.22);
+      transform: translateX(-46px);
+      opacity: 0;
+      animation: splitSlideIn 0.56s cubic-bezier(0.18, 0.94, 0.3, 1) forwards;
+    }
+
+    .sp-line.l2 {
+      animation-delay: 0.14s;
+      color: #f4feff;
+    }
+
+    .sp-sub {
+      margin-top: 14px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: clamp(0.84rem, 1.8vw, 1.05rem);
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 68, 92, 0.32);
+      opacity: 0;
+      animation: fadeUpSimple 0.45s ease 0.24s forwards;
+    }
+
+    @keyframes splitSlideIn {
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes fadeUpSimple {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --- STYLE F: LETTERBOX SPEED + PAPER PLANE (00:10.000 - 00:10.667) --- */
+    .speed-lines-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .speed-slash {
+      stroke-linecap: round;
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      animation: slashSweep 0.65s cubic-bezier(0.22, 0.88, 0.32, 1) forwards;
+    }
+
+    .speed-slash.d2 { animation-delay: 0.1s; }
+    .speed-slash.d3 { animation-delay: 0.18s; }
+
+    @keyframes slashSweep {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .ls-text-wrap {
+      position: relative;
+      z-index: 4;
+      text-align: center;
+      padding: 0 24px;
+      animation: punchZoom 0.48s cubic-bezier(0.18, 0.94, 0.3, 1) forwards;
+    }
+
+    @keyframes punchZoom {
+      0%   { opacity: 0; transform: scale(1.22); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .ls-main {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: clamp(2.5rem, 8.2vw, 6.2rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      color: var(--cyan-ink);
+      text-shadow: 2px 3px 0 rgba(12, 34, 52, 0.18);
+    }
+
+    .ls-sub {
+      margin-top: 10px;
+      font-size: clamp(0.84rem, 1.8vw, 1.05rem);
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .paper-plane-svg {
+      position: absolute;
+      left: -12%;
+      bottom: 18%;
+      width: clamp(92px, 18vw, 220px);
+      z-index: 6;
+      filter: drop-shadow(0 12px 16px rgba(10, 32, 48, 0.22));
+      animation: planeSoar 1.65s cubic-bezier(0.24, 0.86, 0.36, 1) 0.12s forwards;
+    }
+
+    @keyframes planeSoar {
+      0%   { transform: translate3d(-10vw, 18vh, 0) rotate(-14deg) scale(0.82); opacity: 0; }
+      14%  { opacity: 1; }
+      100% { transform: translate3d(118vw, -26vh, 0) rotate(-20deg) scale(1.06); opacity: 1; }
+    }
+
+    /* --- STYLE G: TILTED 35MM KODAK FILMSTRIP (00:11.333 - 00:13.333) --- */
+    .filmstrip-viewport {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      z-index: 3;
+    }
+
+    .filmstrip-ribbon {
+      display: flex;
+      flex-direction: row;
+      gap: 20px;
+      padding: 28px 24px;
+      background: #0a0a0c;
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45);
+      transform: rotate(-19deg) scale(1.08);
+      will-change: transform;
+      position: relative;
+      animation: filmRoll 3.2s cubic-bezier(0.22, 0.72, 0.35, 1) forwards;
+    }
+
+    @keyframes filmRoll {
+      0%   { transform: rotate(-19deg) scale(1.08) translateX(26%); }
+      100% { transform: rotate(-19deg) scale(1.08) translateX(-28%); }
+    }
+
+    .filmstrip-ribbon::before,
+    .filmstrip-ribbon::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 16px;
+      background-image: repeating-linear-gradient(
+        to right,
+        transparent 0px,
+        transparent 10px,
+        #f8f9fa 10px,
+        #f8f9fa 26px,
+        transparent 26px,
+        transparent 40px
+      );
+      opacity: 0.96;
+    }
+
+    .filmstrip-ribbon::before { top: 6px; }
+    .filmstrip-ribbon::after  { bottom: 6px; }
+
+    .film-frame {
+      position: relative;
+      flex: 0 0 clamp(175px, 28vw, 290px);
+      aspect-ratio: 4 / 3;
+      background: #f2f4f7;
+      border-radius: 3px;
+      overflow: hidden;
+      border: 2px solid #161618;
+    }
+
+    .film-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .film-code {
+      position: absolute;
+      top: -21px;
+      left: 6px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .film-caption-float {
+      position: absolute;
+      z-index: 8;
+      bottom: calc(var(--bar-h) + 18px);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(10, 12, 16, 0.86);
+      color: #ffffff;
+      font-size: clamp(0.8rem, 1.8vw, 0.98rem);
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    /* =========================================================================
+       CINEMA BLACK LETTERBOX BARS & SHUTTER PINCH (00:10.000 & 00:14.000)
+    ========================================================================= */
+    .letterbox-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: var(--bar-h);
+      background: #020305;
+      z-index: 16;
+      pointer-events: none;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), height 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #bar-top {
+      top: 0;
+      transform: translateY(-102%);
+    }
+
+    #bar-bottom {
+      bottom: 0;
+      transform: translateY(102%);
+    }
+
+    body[data-theme="letterbox"] #bar-top,
+    body[data-theme="letterbox"] #bar-bottom {
+      transform: translateY(0);
+    }
+
+    /* Dramatic Horizontal Shutter Pinch at 62.3s transition into Finale */
+    body.shutter-close #bar-top,
+    body.shutter-close #bar-bottom {
+      height: 50.5vh;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       TOP MINIMAL HUD (Adapts ink contrast automatically to current theme!)
+    ========================================================================= */
+    #cinema-hud-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 28;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 22px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    body.film-active #cinema-hud-top {
+      opacity: 1;
+    }
+
+    .chapter-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      transition: color 0.3s ease;
+    }
+
+    .chapter-indicator .roman {
+      color: var(--cyan-deep);
+    }
+
+    .chapter-indicator .sep {
+      opacity: 0.4;
+    }
+
+    body[data-theme="cyan"] .chapter-indicator,
+    body[data-theme="aqua"] .chapter-indicator,
+    body[data-theme="letterbox"] .chapter-indicator {
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    body[data-theme="cyan"] .chapter-indicator .roman,
+    body[data-theme="aqua"] .chapter-indicator .roman {
+      color: #ffffff;
+    }
+
+    body[data-theme="letterbox"] .chapter-indicator .roman {
+      color: #36d7ff;
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .hud-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 24, 36, 0.16);
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--ink-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .hud-btn:hover {
+      background: rgba(255, 255, 255, 0.95);
+      transform: translateY(-1px);
+    }
+
+    body[data-theme="cyan"] .hud-btn,
+    body[data-theme="aqua"] .hud-btn,
+    body[data-theme="letterbox"] .hud-btn {
+      background: rgba(8, 16, 24, 0.38);
+      border-color: rgba(255, 255, 255, 0.26);
+      color: #ffffff;
+    }
+
+    .hud-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* =========================================================================
+       OPENING TITLE SCREEN (Clean White Window-Shadow Aesthetic)
+    ========================================================================= */
+    #title-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    #title-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .title-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--cyan-deep);
+      margin-bottom: 12px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(8, 211, 255, 0.12);
+    }
+
+    .title-main {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: clamp(2.3rem, 7vw, 4.8rem);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      color: var(--cyan-ink);
+      text-shadow: 0 4px 0 rgba(12, 48, 72, 0.14);
+      margin-bottom: 12px;
+      transform: rotate(-1.5deg);
+    }
+
+    .title-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.12rem, 2.5vw, 1.42rem);
+      color: var(--ink-muted);
+      margin-bottom: 34px;
+      max-width: 440px;
+    }
+
+    .btn-play-film {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 38px;
+      border-radius: 999px;
+      border: 2px solid var(--ink-dark);
+      background: var(--bg-cyan);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      box-shadow: 4px 4px 0 var(--ink-dark);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-play-film:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink-dark);
+    }
+
+    .btn-play-film:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--ink-dark);
+    }
+
+    .btn-play-film svg {
+      width: 13px;
+      height: 13px;
+      fill: currentColor;
+    }
+
+    /* =========================================================================
+       FINALE CONFESSION OVERLAY (Act VI after 62.3s shutter)
+    ========================================================================= */
+    #finale-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 22;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 24px 24px 92px;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    body[data-theme="finale"] #finale-stage {
+      display: flex;
+      animation: fadeUpSimple 0.7s ease forwards;
+    }
+
+    .finale-card {
+      pointer-events: auto;
+      max-width: 560px;
+      padding: 20px 26px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(16, 24, 36, 0.08);
+      box-shadow: 0 20px 44px rgba(18, 30, 44, 0.12);
+    }
+
+    .finale-eyebrow {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 6px;
+    }
+
+    .finale-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.16rem, 2.7vw, 1.48rem);
+      line-height: 1.46;
+      color: var(--ink-dark);
+      margin-bottom: 18px;
+    }
+
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-choice {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.24s ease;
+    }
+
+    .btn-choice-yes {
+      background: linear-gradient(135deg, #08c3f2, #f05b8b);
+      border: 2px solid var(--ink-dark);
+      color: #ffffff;
+      box-shadow: 3px 3px 0 var(--ink-dark);
+    }
+
+    .btn-choice-yes:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--ink-dark);
+    }
+
+    .btn-choice-time {
+      background: #ffffff;
+      border: 1.5px solid rgba(16, 24, 36, 0.22);
+      color: var(--ink-dark);
+    }
+
+    .btn-choice-time:hover {
+      border-color: var(--ink-dark);
+      background: #f4f7fa;
+    }
+
+    .btn-replay-subtle {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 8px 12px;
+      transition: color 0.25s ease;
+    }
+
+    .btn-replay-subtle:hover {
+      color: var(--cyan-deep);
+    }
+
+    /* =========================================================================
+       BOTTOM TIMELINE SCRUBBER
+    ========================================================================= */
+    #timeline-stage {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 16px;
+      z-index: 28;
+      display: flex;
+      justify-content: center;
+      padding: 0 22px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    body.film-active #timeline-stage {
+      opacity: 1;
+    }
+
+    .timeline-wrap {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .timeline-track {
+      position: relative;
+      width: 100%;
+      height: 4px;
+      background: rgba(16, 24, 36, 0.16);
+      border-radius: 4px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    body[data-theme="cyan"] .timeline-track,
+    body[data-theme="aqua"] .timeline-track,
+    body[data-theme="letterbox"] .timeline-track {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .timeline-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: linear-gradient(90deg, #00b8ec, #ff2e93);
+      border-radius: 4px;
+    }
+
+    .chapter-dots {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chapter-dot {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 2px 8px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: rgba(16, 24, 36, 0.45);
+      transition: color 0.25s ease;
+    }
+
+    .chapter-dot .pip {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      transition: transform 0.25s ease;
+    }
+
+    .chapter-dot.active {
+      color: var(--cyan-deep);
+    }
+
+    .chapter-dot.active .pip {
+      transform: scale(1.35);
+      background: var(--pink-pop);
+    }
+
+    body[data-theme="cyan"] .chapter-dot,
+    body[data-theme="aqua"] .chapter-dot,
+    body[data-theme="letterbox"] .chapter-dot {
+      color: rgba(255, 255, 255, 0.58);
+    }
+
+    body[data-theme="cyan"] .chapter-dot.active,
+    body[data-theme="aqua"] .chapter-dot.active,
+    body[data-theme="letterbox"] .chapter-dot.active {
+      color: #ffffff;
+    }
+
+    /* WebGL Error Fallback */
+    #webgl-error {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px;
+      background: var(--bg-white);
+      color: var(--ink-dark);
+    }
+
+    @media (max-width: 640px) {
+      :root { --bar-h: 12vh; }
+
+      #cinema-hud-top { padding: 12px 16px; }
+      #timeline-stage { bottom: 10px; padding: 0 16px; }
+
+      .style-split-condensed {
+        justify-content: flex-end;
+        padding-bottom: 18vh;
+        padding-left: 22px;
+      }
+      .sp-stack { max-width: 92vw; }
+
+      .sc-butterfly {
+        right: -20px;
+        top: -34px;
+        width: 82px;
+      }
+      .sc-quote-strips {
+        right: -12px;
+        bottom: -46px;
+        max-width: 240px;
+      }
+      .polaroid-card {
+        padding: 8px 8px 24px 8px;
+      }
+      .wr-text-wrap { margin-top: 24vh; }
+      .cs-text-wrap { margin-top: 26vh; }
+      .finale-stage, #finale-stage { padding-bottom: 78px; }
+      .finale-card { padding: 16px 18px; }
+    }
+  </style>
+</head>
+<body data-theme="title">
+
+  <!-- Animated Video Backdrop Layer -->
+  <div id="backdrop-layer">
+    <div id="window-shadow"></div>
+    <div id="blinds-shadow"></div>
+    <div id="aqua-shimmer"></div>
+  </div>
+
+  <!-- Live Transparent Three.js 3D Stage -->
+  <canvas id="webgl-canvas" aria-label="Animasi 3D interaktif"></canvas>
+
+  <!-- Kinetic Typography Render Stage -->
+  <main id="typo-stage" aria-live="polite"></main>
+
+  <!-- Light Flare Flash Layer -->
+  <div id="flash-veil"></div>
+
+  <!-- Cinema Black Letterbox & Shutter Bars -->
+  <div class="letterbox-bar" id="bar-top"></div>
+  <div class="letterbox-bar" id="bar-bottom"></div>
+
+  <!-- Minimal Adaptive HUD -->
+  <header id="cinema-hud-top">
+    <div class="chapter-indicator">
+      <span class="roman" id="hud-roman">I / VI</span>
+      <span class="sep">&bull;</span>
+      <span id="hud-title">Ruang Paling Tenang</span>
+    </div>
+    <div class="hud-actions">
+      <button type="button" class="hud-btn" id="btn-pause" title="Jeda / Putar (Spasi)" aria-label="Jeda atau Putar">
+        <svg id="icon-pause" viewBox="0 0 24 24">
+          <line x1="8" y1="5" x2="8" y2="19"></line>
+          <line x1="16" y1="5" x2="16" y2="19"></line>
+        </svg>
+      </button>
+      <button type="button" class="hud-btn" id="btn-audio" title="Aktifkan / Matikan Suara" aria-label="Audio">
+        <svg id="icon-audio" viewBox="0 0 24 24">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+      <button type="button" class="hud-btn" id="btn-replay-top" title="Putar Ulang dari Awal" aria-label="Putar Ulang">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+          <polyline points="3 3 3 8 8 8"></polyline>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Opening Title Screen -->
+  <section id="title-screen">
+    <div class="title-eyebrow" id="title-eyebrow">Untuk Kamu</div>
+    <h1 class="title-main" id="title-main">Sebuah Cerita Kecil</h1>
+    <p class="title-sub" id="title-sub">Nggak panjang, nggak berlebihan. Cuma satu hal jujur yang ingin kusampaikan.</p>
+    <button type="button" class="btn-play-film" id="btn-start-film">
+      <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+      <span>Putar Video</span>
+    </button>
+  </section>
+
+  <!-- Act VI Confession Finale Card -->
+  <section id="finale-stage">
+    <div class="finale-card">
+      <div class="finale-eyebrow">VI / VI &bull; Satu Cerita Baru</div>
+      <p class="finale-text" id="finale-text"></p>
+      <div class="choice-row" id="choice-row"></div>
+    </div>
+  </section>
+
+  <!-- Minimal Timeline Scrubber -->
+  <footer id="timeline-stage">
+    <div class="timeline-wrap">
+      <div class="timeline-track" id="timeline-track" title="Klik untuk loncat ke waktu tertentu">
+        <div class="timeline-fill" id="timeline-fill"></div>
+      </div>
+      <div class="chapter-dots" id="chapter-dots"></div>
+    </div>
+  </footer>
+
+  <div id="webgl-error">
+    <div>
+      <h2 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 10px;">WebGL tidak tersedia</h2>
+      <p style="font-size: 0.92rem; line-height: 1.6; color: var(--ink-muted);">
+        Silakan buka halaman ini dengan peramban modern seperti Chrome atau Safari terbaru.
+      </p>
+    </div>
+  </div>
+
+  <audio id="bg-music" preload="auto" playsinline></audio>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    /* =========================================================================
+       CONFIG — Ubah nama, pesan, nomor WhatsApp, audio, lirik, dan path .glb
+    ========================================================================= */
+    const CONFIG = {
+      title: "Sebuah Cerita Kecil",
+      eyebrow: "Untuk Kamu",
+      subtitle: "Nggak panjang, nggak berlebihan. Cuma satu hal jujur yang ingin kusampaikan.",
+      yourName: "",          // Opsional: misal "Raka"
+      herName: "Kamu",       // Opsional: misal "Nadia"
+      whatsappNumber: "",    // Format internasional tanpa +, misal "6281234567890"
+
+      audioSrc: "love/8-latters.mp3",
+      audioOffset: 0.0,      // Geser timing lirik & shot (detik), misal -0.2 lebih cepat / +0.2 lebih lambat
+      loopMusic: true,       // Ulang lagu pelan-pelan di babak akhir sambil menunggu jawaban
+
+      // Lirik & timestamp presisi (detik) disinkronkan dari 8-latters.mp3 (0.0s - 62.3s)
+      lyrics: [
+        { start: 6.45,  end: 10.25, en: "When I close my eyes", id: "Saat aku menutup mata" },
+        { start: 10.25, end: 13.25, en: "It's you there in my mind", id: "Kaulah yang ada di pikiranku" },
+        { start: 13.25, end: 16.25, en: "When I close my eyes", id: "Saat aku menutup mata" },
+        { start: 16.25, end: 18.75, en: "If all it is is eight letters", id: "Jika hanya delapan huruf" },
+        { start: 18.75, end: 21.25, en: "Why is it so hard to say?", id: "Mengapa begitu sulit untuk mengatakannya?" },
+        { start: 21.25, end: 23.75, en: "If all it is is eight letters", id: "Jika hanya delapan huruf" },
+        { start: 23.75, end: 27.25, en: "Why am I in my own way?", id: "Mengapa aku menghalangi diriku sendiri?" },
+        { start: 27.25, end: 29.75, en: "Why do I pull you close?", id: "Mengapa aku menarikmu mendekat?" },
+        { start: 29.75, end: 31.80, en: "And then ask you for space", id: "Lalu meminta ruang darimu" },
+        { start: 32.90, end: 34.75, en: "If all it is is eight letters", id: "Jika hanya delapan huruf" },
+        { start: 34.75, end: 37.25, en: "Why is it so hard to say?", id: "Mengapa begitu sulit untuk mengatakannya?" },
+        { start: 37.25, end: 39.75, en: "If all it is is eight letters", id: "Jika hanya delapan huruf" },
+        { start: 39.75, end: 42.75, en: "When I close my eyes", id: "Saat aku menutup mata" },
+        { start: 42.75, end: 44.75, en: "It's you there in my mind (it's only you)", id: 'Kaulah yang ada di pikiranku "hanya kamu"' },
+        { start: 44.75, end: 48.25, en: "When I close my eyes", id: "Saat aku menutup mata" },
+        { start: 48.25, end: 49.75, en: "If all it is is eight letters", id: "Jika hanya delapan huruf" },
+        { start: 49.75, end: 54.25, en: "When I close my eyes", id: "Saat aku menutup mata" },
+        { start: 54.25, end: 55.75, en: "It's you there in my mind (you)", id: 'Kaulah yang ada di pikiranku "kamu"' },
+        { start: 55.75, end: 58.90, en: "When I close my eyes", id: "Saat aku menutup mata" },
+        { start: 58.90, end: 62.30, en: "If all it is is eight letters", id: "Jika hanya delapan huruf" }
+      ],
+
+      models: {
+        orb: 'love/heart_in_love.glb',
+        dice: 'love/dice_with_heart.glb',
+        potion: 'love/heart_potion.glb',
+        chocolate: 'love/valentines_chocolate_box.glb',
+        crystal: 'love/crystal_heart.glb',
+        couple: 'love/valentines_day_gift_-_love_hearts_v2.glb'
+      },
+
+      finaleQuestion: "Nggak harus jadi dongeng yang sempurna. Cuma aku, yang ingin mulai satu cerita baru... sama kamu. Maukah?",
+      yesReply: "Terima kasih sudah percaya. Kita mulai pelan-pelan, dengan tenang dan tulus. Kapan kita bisa ketemu sebentar?",
+      yesWaText: "Aku sudah nonton sampai selesai. Ya, ayo mulai pelan-pelan.",
+      timeReply: "Nggak apa-apa sama sekali. Ambil waktumu, nggak perlu buru-buru. Perasaanku nggak akan ke mana-mana.",
+      timeWaText: "Aku sudah nonton semuanya. Kasih aku waktu sebentar ya."
+    };
+
+    /* =========================================================================
+       6 CHAPTER MARKERS (Timeline Dots)
+    ========================================================================= */
+    const ACTS = [
+      { roman: "I",   title: "Ruang Paling Tenang", key: "orb",       start: 0.0  },
+      { roman: "II",  title: "Bukan Kebetulan",     key: "dice",      start: 10.25 },
+      { roman: "III", title: "Pelan-Pelan",         key: "potion",    start: 21.25 },
+      { roman: "IV",  title: "Hal-Hal Kecil",       key: "chocolate", start: 32.90 },
+      { roman: "V",   title: "Kejujuran",           key: "crystal",   start: 42.75 },
+      { roman: "VI",  title: "Satu Cerita Baru",    key: "couple",    start: 54.25 }
+    ];
+
+    const TOTAL_DURATION = 62.3;
+
+    /* =========================================================================
+       KINETIC TYPOGRAPHY STORYBOARD (Exact Visual Grammar from video_1.mp4)
+       Styles: window-ribbon | cyan-sticker | polaroid-wire | scrapbook-collage
+               split-condensed | letterbox-speed | filmstrip-roll
+    ========================================================================= */
+    const SHOTS = [
+      { start: 0.00,  end: 3.40,  style: 'window-ribbon',     theme: 'light',     model: 'orb',       modelMode: 'float-top',   text: 'Sebuah Cerita Kecil', sub: 'sebelum musik dimulai...' },
+      { start: 3.40,  end: 6.45,  style: 'letterbox-speed',   theme: 'letterbox', model: 'orb',       modelMode: 'hide',        text: 'delapan huruf', sub: 'satu hal jujur untuk kamu', plane: true },
+
+      { start: 6.45,  end: 10.25, style: 'window-ribbon',     theme: 'light',     model: 'orb',       modelMode: 'float-top',   text: 'When I close my eyes', sub: 'Saat aku menutup mata' },
+      { start: 10.25, end: 13.25, style: 'polaroid-wire',     theme: 'cyan',      model: 'dice',      modelMode: 'hide',        text: "IT'S YOU", sub: 'Kaulah yang ada di pikiranku', pair: ['orb', 'dice'] },
+      { start: 13.25, end: 16.25, style: 'cyan-sticker',      theme: 'cyan',      model: 'dice',      modelMode: 'float-top',   text: 'when I close my eyes', sub: 'Saat aku menutup mata', flash: true },
+      { start: 16.25, end: 18.75, style: 'split-condensed',   theme: 'aqua',      model: 'dice',      modelMode: 'right-hero',  line1: 'if all it is', line2: 'eight letters', sub: 'Jika hanya delapan huruf' },
+      { start: 18.75, end: 21.25, style: 'letterbox-speed',   theme: 'letterbox', model: 'potion',    modelMode: 'hide',        text: 'why is it so hard to say?', sub: 'Mengapa begitu sulit mengatakannya?', plane: true },
+
+      { start: 21.25, end: 23.75, style: 'window-ribbon',     theme: 'light',     model: 'potion',    modelMode: 'float-top',   text: 'eight letters', sub: 'Jika hanya delapan huruf' },
+      { start: 23.75, end: 27.25, style: 'cyan-sticker',      theme: 'cyan',      model: 'potion',    modelMode: 'float-top',   text: 'why am I in my own way?', sub: 'Mengapa aku menghalangi diriku sendiri?', flash: true },
+      { start: 27.25, end: 29.75, style: 'scrapbook-collage', theme: 'scrapbook', model: 'potion',    modelMode: 'hide',        thumb: 'potion', quotes: ['Why do I pull', 'you close?', 'aku selalu nunggu ceritamu.'] },
+      { start: 29.75, end: 32.90, style: 'filmstrip-roll',    theme: 'letterbox', model: 'potion',    modelMode: 'hide',        sub: 'And then ask you for space — Lalu meminta ruang darimu' },
+
+      { start: 32.90, end: 34.75, style: 'split-condensed',   theme: 'aqua',      model: 'chocolate', modelMode: 'right-hero',  line1: 'eight', line2: 'letters', sub: 'Jika hanya delapan huruf' },
+      { start: 34.75, end: 37.25, style: 'cyan-sticker',      theme: 'cyan',      model: 'chocolate', modelMode: 'float-top',   text: 'so hard to say?', sub: 'Mengapa begitu sulit untuk mengatakannya?', flash: true },
+      { start: 37.25, end: 39.75, style: 'letterbox-speed',   theme: 'letterbox', model: 'chocolate', modelMode: 'hide',        text: 'if all it is is eight letters', sub: 'Cuma delapan huruf sederhana', plane: true },
+
+      { start: 39.75, end: 42.75, style: 'window-ribbon',     theme: 'light',     model: 'crystal',   modelMode: 'float-top',   text: 'When I close my eyes', sub: 'Saat aku menutup mata' },
+      { start: 42.75, end: 44.75, style: 'polaroid-wire',     theme: 'cyan',      model: 'crystal',   modelMode: 'hide',        text: 'ONLY YOU', sub: 'Kaulah yang ada di pikiranku', pair: ['chocolate', 'crystal'] },
+      { start: 44.75, end: 48.25, style: 'scrapbook-collage', theme: 'scrapbook', model: 'crystal',   modelMode: 'hide',        thumb: 'crystal', quotes: ['When I close my eyes,', 'all I see', 'is simply only you.'] },
+      { start: 48.25, end: 49.75, style: 'letterbox-speed',   theme: 'letterbox', model: 'crystal',   modelMode: 'hide',        text: 'eight letters', sub: 'Jika hanya delapan huruf', plane: false },
+
+      { start: 49.75, end: 54.25, style: 'window-ribbon',     theme: 'light',     model: 'couple',    modelMode: 'float-top',   text: 'When I close my eyes', sub: 'Saat aku menutup mata' },
+      { start: 54.25, end: 55.75, style: 'split-condensed',   theme: 'aqua',      model: 'couple',    modelMode: 'right-hero',  line1: 'only', line2: 'you', sub: 'Kaulah yang ada di pikiranku "kamu"' },
+      { start: 55.75, end: 58.90, style: 'cyan-sticker',      theme: 'cyan',      model: 'couple',    modelMode: 'float-top',   text: 'when I close my eyes', sub: 'Saat aku menutup mata', flash: true },
+      { start: 58.90, end: 62.30, style: 'filmstrip-roll',    theme: 'letterbox', model: 'couple',    modelMode: 'hide',        sub: 'If all it is is eight letters — Satu cerita baru' }
+    ];
+
+    /* =========================================================================
+       DOM REFERENCES & STATE
+    ========================================================================= */
+    const canvas = document.getElementById('webgl-canvas');
+    const typoStage = document.getElementById('typo-stage');
+    const flashVeil = document.getElementById('flash-veil');
+    const hudRomanEl = document.getElementById('hud-roman');
+    const hudTitleEl = document.getElementById('hud-title');
+    const timelineFillEl = document.getElementById('timeline-fill');
+    const chapterDotsEl = document.getElementById('chapter-dots');
+    const titleScreen = document.getElementById('title-screen');
+    const finaleTextEl = document.getElementById('finale-text');
+    const choiceRowEl = document.getElementById('choice-row');
+    const bgMusic = document.getElementById('bg-music');
+
+    document.getElementById('title-eyebrow').textContent = CONFIG.herName !== "Kamu" ? `Untuk ${CONFIG.herName}` : CONFIG.eyebrow;
+    document.getElementById('title-main').textContent = CONFIG.title;
+    document.getElementById('title-sub').textContent = CONFIG.subtitle;
+    finaleTextEl.textContent = CONFIG.finaleQuestion;
+    bgMusic.src = CONFIG.audioSrc;
+
+    chapterDotsEl.innerHTML = ACTS.map((a, i) => `
+      <button type="button" class="chapter-dot ${i === 0 ? 'active' : ''}" data-act="${i}" aria-label="Babak ${a.roman}: ${a.title}">
+        <span class="pip"></span>
+        <span>${a.roman}</span>
+      </button>
+    `).join('');
+
+    let filmStarted = false;
+    let isPlaying = false;
+    let isPaused = false;
+    let isMuted = false;
+    let currentTime = 0;
+    let activeShotIdx = -1;
+    let activeActIdx = 0;
+    let inFinale = false;
+    let shutterTriggered = false;
+    let outcomeMode = null;
+    let usingMp3 = false;
+    let mp3Failed = false;
+    let audioLoopingPostFilm = false;
+    let finaleOrbitAngle = 0;
+    let pointer = { x: 0, y: 0 };
+    let smoothPointer = { x: 0, y: 0 };
+    const mixers = [];
+
+    // Thumbnail dataURLs captured directly from live 3D models (real .glb or fallback!)
+    const modelThumbnails = {
+      orb: '', dice: '', potion: '', chocolate: '', crystal: '', couple: ''
+    };
+    const thumbGradients = {
+      orb:       ['#f2f9ff', '#c2e2f7'],
+      dice:      ['#fff4ef', '#f3d4c9'],
+      potion:    ['#fdf0f4', '#ecc0cd'],
+      chocolate: ['#eff7f1', '#cce2d2'],
+      crystal:   ['#f3f0ff', '#d5d0f4'],
+      couple:    ['#fff9ed', '#f2dcb8']
+    };
+
+    /* =========================================================================
+       PROCEDURAL WEB AUDIO FALLBACK (aktif jika love/8-latters.mp3 gagal)
+    ========================================================================= */
+    const Score = (() => {
+      let ctx = null, masterGain = null, muted = false, chordTimer = null, chordIdx = 0;
+      const CHORDS = [
+        [130.81, 196.00, 246.94, 293.66],
+        [110.00, 164.81, 196.00, 246.94],
+        [87.31, 130.81, 164.81, 220.00],
+        [98.00, 146.83, 196.00, 246.94]
+      ];
+      function init() {
+        if (ctx) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        ctx = new AudioCtx();
+        masterGain = ctx.createGain();
+        masterGain.gain.value = 0.001;
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass'; lp.frequency.value = 620;
+        lp.connect(masterGain); masterGain.connect(ctx.destination);
+        const playPad = () => {
+          if (!ctx || muted || usingMp3) return;
+          const now = ctx.currentTime;
+          const freqs = CHORDS[chordIdx++ % CHORDS.length];
+          freqs.forEach((f, idx) => {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = idx === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(f, now);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.exponentialRampToValueAtTime(idx === 0 ? 0.09 : 0.036, now + 1.2);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 5.2);
+            osc.connect(g); g.connect(lp); osc.start(now); osc.stop(now + 5.4);
+          });
+        };
+        playPad();
+        chordTimer = setInterval(playPad, 4800);
+      }
+      function start() {
+        init();
+        if (!ctx) return;
+        if (ctx.state === 'suspended') ctx.resume();
+        muted = false;
+        masterGain.gain.setTargetAtTime(0.28, ctx.currentTime, 0.7);
+      }
+      function toggleMute() {
+        if (!ctx) { start(); return false; }
+        muted = !muted;
+        masterGain.gain.setTargetAtTime(muted ? 0.0001 : 0.28, ctx.currentTime, 0.3);
+        return muted;
+      }
+      function playShimmer(freq = 523.25) {
+        if (!ctx || muted || usingMp3) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(0.04, now + 0.06);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+        osc.connect(g); g.connect(masterGain); osc.start(now); osc.stop(now + 2.4);
+      }
+      return { start, toggleMute, playShimmer };
+    })();
+
+    bgMusic.addEventListener('error', () => {
+      mp3Failed = true;
+      if (usingMp3) {
+        usingMp3 = false;
+        if (filmStarted && !isMuted) Score.start();
+      } else if (filmStarted && !isMuted) {
+        Score.start();
+      }
+    });
+
+    bgMusic.addEventListener('ended', () => {
+      if (!filmStarted || isPaused) return;
+      enterFinaleWithShutter();
+      if (CONFIG.loopMusic) {
+        audioLoopingPostFilm = true;
+        try {
+          bgMusic.volume = 0.55;
+          bgMusic.currentTime = 0;
+          bgMusic.play().catch(() => {});
+        } catch (_) {}
+      }
+    });
+
+    /* =========================================================================
+       THREE.JS RENDERER (Transparent High-Key Studio Lighting)
+    ========================================================================= */
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance'
+      });
+    } catch (e) {
+      document.getElementById('webgl-error').style.display = 'flex';
+      throw e;
+    }
+
+    renderer.setClearColor(0x000000, 0);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 60);
+    camera.position.set(0, 0.8, 6.2);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    pmrem.compileEquirectangularShader();
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.05).texture;
+
+    // Bright Editorial Studio Lighting
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xbfd8e8, 0.95);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.0);
+    keyLight.position.set(4.5, 6.5, 5.2);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.bias = -0.0005;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0x88e6ff, 0.95);
+    fillLight.position.set(-4.8, 2.8, 3.6);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.PointLight(0xff8fb4, 4.2, 18, 1.6);
+    rimLight.position.set(-2.5, 2.2, -3.2);
+    scene.add(rimLight);
+
+    // Invisible Shadow-Catcher Ground Plane
+    const FLOOR_Y = -0.88;
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(36, 36),
+      new THREE.ShadowMaterial({ color: 0x0b2a42, opacity: 0.15 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = FLOOR_Y;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    /* =========================================================================
+       6 PROCEDURAL 3D FALLBACK MODELS (clean glossy studio materials)
+    ========================================================================= */
+    const heroData = { orbHeart: null, potionBubbles: [], chocLid: null, coupleHearts: [] };
+
+    function makeHeartShape(scale = 1) {
+      const s = new THREE.Shape();
+      s.moveTo(0, -0.82 * scale);
+      s.bezierCurveTo(0.16 * scale, -0.66 * scale, 0.96 * scale, -0.14 * scale, 0.96 * scale, 0.36 * scale);
+      s.bezierCurveTo(0.96 * scale, 0.88 * scale, 0.24 * scale, 1.0 * scale, 0, 0.54 * scale);
+      s.bezierCurveTo(-0.24 * scale, 1.0 * scale, -0.96 * scale, 0.88 * scale, -0.96 * scale, 0.36 * scale);
+      s.bezierCurveTo(-0.96 * scale, -0.14 * scale, -0.16 * scale, -0.66 * scale, 0, -0.82 * scale);
+      return s;
+    }
+
+    function buildOrbFallback() {
+      const g = new THREE.Group();
+      const base = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.58, 0.68, 0.14, 48),
+        new THREE.MeshStandardMaterial({ color: 0xe6eef4, roughness: 0.24, metalness: 0.2 })
+      );
+      base.position.y = 0.07; base.castShadow = true; g.add(base);
+
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(0.52, 0.035, 16, 48),
+        new THREE.MeshStandardMaterial({ color: 0x0cb8ee, metalness: 0.72, roughness: 0.22 })
+      );
+      ring.rotation.x = Math.PI / 2; ring.position.y = 0.15; g.add(ring);
+
+      const orb = new THREE.Mesh(
+        new THREE.SphereGeometry(0.92, 48, 48),
+        new THREE.MeshPhysicalMaterial({
+          color: 0xeaf8ff, transmission: 0.88, transparent: true, opacity: 1,
+          roughness: 0.05, ior: 1.48, thickness: 0.5, clearcoat: 1.0, envMapIntensity: 1.5
+        })
+      );
+      orb.position.y = 1.04; orb.castShadow = true; g.add(orb);
+
+      const heartGeo = new THREE.ExtrudeGeometry(makeHeartShape(0.45), {
+        depth: 0.18, bevelEnabled: true, bevelSegments: 4, bevelSize: 0.08, bevelThickness: 0.08
+      });
+      heartGeo.center();
+      const heart = new THREE.Mesh(
+        heartGeo,
+        new THREE.MeshPhysicalMaterial({ color: 0xff2e7a, emissive: 0xbe1650, emissiveIntensity: 0.35, roughness: 0.14, clearcoat: 1.0 })
+      );
+      heart.position.y = 1.03; heroData.orbHeart = heart; g.add(heart);
+      return g;
+    }
+
+    function buildDiceFallback() {
+      const g = new THREE.Group();
+      const size = 1.32;
+      const cubeGeo = new THREE.BoxGeometry(size, size, size, 6, 6, 6);
+      const posAttr = cubeGeo.attributes.position, v = new THREE.Vector3(), radius = 0.12, inner = size / 2 - radius;
+      for (let i = 0; i < posAttr.count; i++) {
+        v.fromBufferAttribute(posAttr, i);
+        const cx = Math.max(-inner, Math.min(inner, v.x));
+        const cy = Math.max(-inner, Math.min(inner, v.y));
+        const cz = Math.max(-inner, Math.min(inner, v.z));
+        v.sub(new THREE.Vector3(cx, cy, cz));
+        if (v.lengthSq() > 0) v.normalize().multiplyScalar(radius);
+        posAttr.setXYZ(i, cx + v.x, cy + v.y, cz + v.z);
+      }
+      cubeGeo.computeVertexNormals();
+      const cube = new THREE.Mesh(cubeGeo, new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.16, clearcoat: 0.9 }));
+      cube.castShadow = true; g.add(cube);
+
+      const pipGeo = new THREE.ExtrudeGeometry(makeHeartShape(0.115), { depth: 0.03, bevelEnabled: true, bevelSegments: 2, bevelSize: 0.012, bevelThickness: 0.012 });
+      pipGeo.center();
+      const pipMat = new THREE.MeshPhysicalMaterial({ color: 0xf42c6c, roughness: 0.14, clearcoat: 1.0 });
+      const d = 0.32;
+      const patterns = {
+        1: [[0, 0]], 2: [[-d, -d], [d, d]], 3: [[-d, -d], [0, 0], [d, d]],
+        4: [[-d, -d], [-d, d], [d, -d], [d, d]], 5: [[-d, -d], [-d, d], [0, 0], [d, -d], [d, d]],
+        6: [[-d, -d], [-d, 0], [-d, d], [d, -d], [d, 0], [d, d]]
+      };
+      [
+        { num: 1, pos: [0, 0, size / 2 + 0.01], rot: [0, 0, 0] },
+        { num: 6, pos: [0, 0, -size / 2 - 0.01], rot: [0, Math.PI, 0] },
+        { num: 2, pos: [0, size / 2 + 0.01, 0], rot: [-Math.PI / 2, 0, 0] },
+        { num: 5, pos: [0, -size / 2 - 0.01, 0], rot: [Math.PI / 2, 0, 0] },
+        { num: 3, pos: [size / 2 + 0.01, 0, 0], rot: [0, Math.PI / 2, 0] },
+        { num: 4, pos: [-size / 2 - 0.01, 0, 0], rot: [0, -Math.PI / 2, 0] }
+      ].forEach((f) => {
+        const fg = new THREE.Group();
+        fg.position.set(...f.pos); fg.rotation.set(...f.rot);
+        patterns[f.num].forEach(([px, py]) => {
+          const p = new THREE.Mesh(pipGeo, pipMat); p.position.set(px, py, 0); fg.add(p);
+        });
+        g.add(fg);
+      });
+      return g;
+    }
+
+    function buildPotionFallback() {
+      const g = new THREE.Group();
+      const bodyPts = [
+        new THREE.Vector2(0, 0), new THREE.Vector2(0.42, 0.04), new THREE.Vector2(0.72, 0.36),
+        new THREE.Vector2(0.76, 0.78), new THREE.Vector2(0.60, 1.18), new THREE.Vector2(0.24, 1.44),
+        new THREE.Vector2(0.20, 1.72), new THREE.Vector2(0.25, 1.78), new THREE.Vector2(0.22, 1.84), new THREE.Vector2(0.16, 1.84)
+      ];
+      const glass = new THREE.Mesh(
+        new THREE.LatheGeometry(bodyPts, 48),
+        new THREE.MeshPhysicalMaterial({ color: 0xffffff, transmission: 0.85, transparent: true, roughness: 0.06, ior: 1.5, thickness: 0.6, clearcoat: 1.0 })
+      );
+      glass.castShadow = true; g.add(glass);
+
+      const liqPts = [
+        new THREE.Vector2(0, 0.08), new THREE.Vector2(0.38, 0.12), new THREE.Vector2(0.64, 0.40),
+        new THREE.Vector2(0.68, 0.76), new THREE.Vector2(0.60, 0.98), new THREE.Vector2(0, 0.98)
+      ];
+      g.add(new THREE.Mesh(
+        new THREE.LatheGeometry(liqPts, 40),
+        new THREE.MeshPhysicalMaterial({ color: 0xf43a74, emissive: 0xc22056, emissiveIntensity: 0.25, roughness: 0.12, transparent: true, opacity: 0.92 })
+      ));
+
+      const innerHeart = new THREE.Mesh(
+        new THREE.ExtrudeGeometry(makeHeartShape(0.24), { depth: 0.1, bevelEnabled: true, bevelSize: 0.04, bevelThickness: 0.04 }),
+        new THREE.MeshStandardMaterial({ color: 0xffd2de, emissive: 0xff4680, emissiveIntensity: 0.6 })
+      );
+      innerHeart.position.set(0, 0.6, -0.05); g.add(innerHeart);
+
+      heroData.potionBubbles = [];
+      const bGeo = new THREE.SphereGeometry(0.032, 10, 10);
+      const bMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8 });
+      for (let i = 0; i < 12; i++) {
+        const b = new THREE.Mesh(bGeo, bMat);
+        const a = Math.random() * Math.PI * 2, r = Math.random() * 0.38;
+        b.position.set(Math.cos(a) * r, 0.2 + Math.random() * 0.7, Math.sin(a) * r);
+        b.userData = { speed: 0.14 + Math.random() * 0.14 };
+        heroData.potionBubbles.push(b); g.add(b);
+      }
+
+      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.034, 16, 36), new THREE.MeshStandardMaterial({ color: 0xd6b785, metalness: 0.88, roughness: 0.2 }));
+      collar.rotation.x = Math.PI / 2; collar.position.y = 1.48; g.add(collar);
+      const cork = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.14, 0.34, 24), new THREE.MeshStandardMaterial({ color: 0x9b7052, roughness: 0.82 }));
+      cork.position.y = 1.88; g.add(cork);
+      return g;
+    }
+
+    function buildChocolateBoxFallback() {
+      const g = new THREE.Group();
+      const outerMat = new THREE.MeshStandardMaterial({ color: 0x1e5645, roughness: 0.56, metalness: 0.08 });
+      const innerMat = new THREE.MeshStandardMaterial({ color: 0x4b2c1e, roughness: 0.78 });
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xd9b87a, metalness: 0.9, roughness: 0.24 });
+
+      const heartOuter = makeHeartShape(1.0);
+      const heartInner = makeHeartShape(0.86);
+      const baseGeo = new THREE.ExtrudeGeometry(heartOuter, { depth: 0.36, bevelEnabled: true, bevelSize: 0.04, bevelThickness: 0.04 });
+      baseGeo.rotateX(-Math.PI / 2);
+      const baseMesh = new THREE.Mesh(baseGeo, outerMat); baseMesh.castShadow = true; g.add(baseMesh);
+
+      const liningGeo = new THREE.ExtrudeGeometry(heartInner, { depth: 0.34, bevelEnabled: false });
+      liningGeo.rotateX(-Math.PI / 2);
+      const lining = new THREE.Mesh(liningGeo, innerMat); lining.position.y = 0.07; g.add(lining);
+
+      const rimGeo = new THREE.ExtrudeGeometry(heartOuter, { depth: 0.035, bevelEnabled: false });
+      rimGeo.rotateX(-Math.PI / 2);
+      const rim = new THREE.Mesh(rimGeo, goldMat); rim.position.y = 0.37; rim.scale.set(0.99, 1, 0.99); g.add(rim);
+
+      [
+        { pos: [-0.36, 0.44, -0.22], color: 0x3b2116 }, { pos: [0.36, 0.44, -0.22], color: 0x6e3d28 },
+        { pos: [0, 0.44, -0.32], color: 0xf4e8d8 },     { pos: [-0.46, 0.44, 0.14], color: 0x522e20 },
+        { pos: [0.46, 0.44, 0.14], color: 0x3b2116 },   { pos: [-0.18, 0.44, 0.24], color: 0x824c32 },
+        { pos: [0.18, 0.44, 0.24], color: 0x4b2a1c },   { pos: [0, 0.44, 0.56], color: 0xf4e8d8 }
+      ].forEach((c) => {
+        const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.11, 0.11, 14), goldMat);
+        cup.position.set(c.pos[0], c.pos[1] - 0.02, c.pos[2]); g.add(cup);
+        const choc = new THREE.Mesh(new THREE.SphereGeometry(0.115, 20, 16), new THREE.MeshPhysicalMaterial({ color: c.color, roughness: 0.2, clearcoat: 0.85 }));
+        choc.scale.set(1, 0.72, 1); choc.position.set(c.pos[0], c.pos[1] + 0.04, c.pos[2]); choc.castShadow = true; g.add(choc);
+      });
+
+      const lidPivot = new THREE.Group(); lidPivot.position.set(0, 0.4, -0.78);
+      const lidGeo = new THREE.ExtrudeGeometry(heartOuter, { depth: 0.14, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03 });
+      lidGeo.rotateX(-Math.PI / 2);
+      const lidMesh = new THREE.Mesh(lidGeo, outerMat); lidMesh.position.set(0, 0, 0.78); lidMesh.castShadow = true; lidPivot.add(lidMesh);
+      const ribbon = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.024, 12, 32), goldMat);
+      ribbon.position.set(0, 0.16, 0.56); ribbon.rotation.x = Math.PI / 2; lidPivot.add(ribbon);
+      lidPivot.rotation.x = -1.78; heroData.chocLid = lidPivot; g.add(lidPivot);
+      return g;
+    }
+
+    function buildCrystalFallback() {
+      const g = new THREE.Group();
+      const rawGeo = new THREE.ExtrudeGeometry(makeHeartShape(0.88), {
+        depth: 0.34, bevelEnabled: true, bevelSegments: 2, bevelSize: 0.22, bevelThickness: 0.24, curveSegments: 9
+      });
+      rawGeo.center();
+      const faceted = rawGeo.toNonIndexed(); faceted.computeVertexNormals();
+      const crystal = new THREE.Mesh(
+        faceted,
+        new THREE.MeshPhysicalMaterial({
+          color: 0xffd2e2, transmission: 0.82, transparent: true, roughness: 0.05, ior: 1.9,
+          thickness: 1.1, clearcoat: 1.0, flatShading: true, envMapIntensity: 1.8
+        })
+      );
+      crystal.position.y = 1.08; crystal.castShadow = true; g.add(crystal);
+      const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xff3b7d, emissiveIntensity: 0.9 }));
+      core.position.y = 1.08; g.add(core);
+      return g;
+    }
+
+    function buildCoupleFallback() {
+      const g = new THREE.Group();
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xd6b785, metalness: 0.88, roughness: 0.24 });
+      const baseMat = new THREE.MeshStandardMaterial({ color: 0xf7f3ef, roughness: 0.26, metalness: 0.12 });
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xf3d6c2, roughness: 0.54 });
+      const navyMat = new THREE.MeshStandardMaterial({ color: 0x1b3252, roughness: 0.58 });
+      const dressMat = new THREE.MeshPhysicalMaterial({ color: 0x8fd8f6, roughness: 0.3, clearcoat: 0.4 });
+      const hairDark = new THREE.MeshStandardMaterial({ color: 0x2c1f19, roughness: 0.7 });
+      const hairBlonde = new THREE.MeshStandardMaterial({ color: 0xdcb978, roughness: 0.58 });
+
+      const ped = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.2, 0.2, 48), baseMat);
+      ped.position.y = 0.1; ped.castShadow = true; g.add(ped);
+      const trim = new THREE.Mesh(new THREE.TorusGeometry(1.13, 0.028, 12, 64), goldMat);
+      trim.rotation.x = Math.PI / 2; trim.position.y = 0.2; g.add(trim);
+
+      const prince = new THREE.Group(); prince.position.set(-0.4, 0.2, 0); prince.rotation.y = 0.4;
+      const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.12, 0.72, 16), navyMat); legs.position.y = 0.36; prince.add(legs);
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.14, 0.58, 18), navyMat); torso.position.y = 0.98; torso.castShadow = true; prince.add(torso);
+      const pHead = new THREE.Mesh(new THREE.SphereGeometry(0.145, 24, 24), skinMat); pHead.position.y = 1.44; prince.add(pHead);
+      const pHair = new THREE.Mesh(new THREE.SphereGeometry(0.155, 20, 16, 0, Math.PI * 2, 0, Math.PI * 0.62), hairDark); pHair.position.set(-0.02, 1.46, 0); prince.add(pHair);
+      g.add(prince);
+
+      const lady = new THREE.Group(); lady.position.set(0.4, 0.2, 0); lady.rotation.y = -0.4;
+      const gown = new THREE.Mesh(new THREE.LatheGeometry([
+        new THREE.Vector2(0, 0), new THREE.Vector2(0.54, 0.02), new THREE.Vector2(0.44, 0.32),
+        new THREE.Vector2(0.28, 0.64), new THREE.Vector2(0.13, 0.86)
+      ], 32), dressMat); gown.castShadow = true; lady.add(gown);
+      const bodice = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.11, 0.36, 16), dressMat); bodice.position.y = 1.04; lady.add(bodice);
+      const cHead = new THREE.Mesh(new THREE.SphereGeometry(0.135, 24, 24), skinMat); cHead.position.y = 1.36; lady.add(cHead);
+      const cHair = new THREE.Mesh(new THREE.SphereGeometry(0.145, 20, 16, 0, Math.PI * 2, 0, Math.PI * 0.58), hairBlonde); cHair.position.set(0.01, 1.38, 0); lady.add(cHair);
+      g.add(lady);
+
+      heroData.coupleHearts = [];
+      const fhGeo = new THREE.ExtrudeGeometry(makeHeartShape(0.08), { depth: 0.025, bevelEnabled: false }); fhGeo.center();
+      const fhMat = new THREE.MeshStandardMaterial({ color: 0xff4680, emissive: 0xe62064, emissiveIntensity: 0.45 });
+      for (let i = 0; i < 5; i++) {
+        const h = new THREE.Mesh(fhGeo, fhMat);
+        h.position.set((Math.random() - 0.5) * 1.1, 1.85 + Math.random() * 0.55, (Math.random() - 0.5) * 0.4);
+        h.userData = { baseY: h.position.y, phase: Math.random() * Math.PI * 2 };
+        heroData.coupleHearts.push(h); g.add(h);
+      }
+      return g;
+    }
+
+    /* =========================================================================
+       NORMALIZATION, LOADING & AUTO-CAPTURE 3D THUMBNAILS (Zero extra WebGL!)
+    ========================================================================= */
+    const modelSlots = {};
+    const targetSizes = { orb: 2.15, dice: 1.5, potion: 2.1, chocolate: 2.1, crystal: 1.98, couple: 2.25 };
+    const fallbackBuilders = {
+      orb: buildOrbFallback, dice: buildDiceFallback, potion: buildPotionFallback,
+      chocolate: buildChocolateBoxFallback, crystal: buildCrystalFallback, couple: buildCoupleFallback
+    };
+
+    function normalizeObject(obj, targetSize, centerOnFloor = true) {
+      const wrapper = new THREE.Group();
+      const box = new THREE.Box3().setFromObject(obj);
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
+      const maxDim = Math.max(size.x, size.y, size.z) || 1;
+      const scale = targetSize / maxDim;
+
+      obj.scale.setScalar(scale);
+      obj.position.x = -center.x * scale;
+      obj.position.z = -center.z * scale;
+      obj.position.y = centerOnFloor ? (-box.min.y * scale) : (-center.y * scale);
+
+      obj.traverse((child) => {
+        if (child.isMesh) {
+          child.castShadow = true;
+          child.receiveShadow = true;
+          if (child.material) {
+            const mats = Array.isArray(child.material) ? child.material : [child.material];
+            mats.forEach((m) => { if ('envMapIntensity' in m) m.envMapIntensity = Math.max(m.envMapIntensity || 1, 1.3); });
+          }
+        }
+      });
+      wrapper.add(obj);
+      return wrapper;
+    }
+
+    // Synchronous single-renderer snapshot into DataURL for Polaroids, Scrapbook & Filmstrip
+    const snapCam = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
+    const snapCanvas = document.createElement('canvas');
+    snapCanvas.width = 360;
+    snapCanvas.height = 360;
+    const snapCtx = snapCanvas.getContext('2d');
+
+    function captureModelThumbnail(key) {
+      const slot = modelSlots[key];
+      if (!slot) return;
+
+      const prevVis = {};
+      Object.keys(modelSlots).forEach((k) => {
+        prevVis[k] = modelSlots[k].root.visible;
+        modelSlots[k].root.visible = (k === key);
+      });
+      const prevFloorVis = floor.visible;
+      floor.visible = false;
+
+      const prevPos = slot.root.position.clone();
+      const prevRot = slot.root.rotation.clone();
+      const prevScale = slot.root.scale.clone();
+
+      slot.root.position.set(0, 0, 0);
+      slot.root.rotation.set(0, 0.36, 0);
+      slot.root.scale.setScalar(1);
+      slot.root.updateMatrixWorld(true);
+
+      const box = new THREE.Box3().setFromObject(slot.content);
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
+      const maxDim = Math.max(size.x, size.y, size.z) || 1.5;
+
+      const cw = renderer.domElement.width || 640;
+      const ch = renderer.domElement.height || 480;
+      const sSize = Math.min(cw, ch);
+      snapCam.aspect = cw / ch;
+      snapCam.updateProjectionMatrix();
+
+      const dist = (maxDim / (2 * Math.tan(THREE.MathUtils.degToRad(17)))) * 1.55;
+      snapCam.position.set(center.x + dist * 0.24, center.y + dist * 0.22, center.z + dist * 0.96);
+      snapCam.lookAt(center);
+
+      renderer.render(scene, snapCam);
+
+      const [g1, g2] = thumbGradients[key] || ['#f5f8fc', '#dcebf5'];
+      const grad = snapCtx.createLinearGradient(0, 0, 360, 360);
+      grad.addColorStop(0, g1);
+      grad.addColorStop(1, g2);
+      snapCtx.fillStyle = grad;
+      snapCtx.fillRect(0, 0, 360, 360);
+      snapCtx.drawImage(renderer.domElement, (cw - sSize) / 2, (ch - sSize) / 2, sSize, sSize, 0, 0, 360, 360);
+
+      modelThumbnails[key] = snapCanvas.toDataURL('image/png');
+
+      // Update any live visible <img> currently referencing this model
+      typoStage.querySelectorAll(`img[data-thumb-key="${key}"]`).forEach((img) => {
+        img.src = modelThumbnails[key];
+      });
+
+      // Restore scene cleanly
+      slot.root.position.copy(prevPos);
+      slot.root.rotation.copy(prevRot);
+      slot.root.scale.copy(prevScale);
+      Object.keys(modelSlots).forEach((k) => { modelSlots[k].root.visible = prevVis[k]; });
+      floor.visible = prevFloorVis;
+    }
+
+    const gltfLoader = new GLTFLoader();
+    ACTS.forEach((act) => {
+      const root = new THREE.Group();
+      root.visible = act.key === 'orb';
+      root.position.y = FLOOR_Y;
+      const fb = normalizeObject(fallbackBuilders[act.key](), targetSizes[act.key], act.key !== 'dice' && act.key !== 'crystal');
+      root.add(fb);
+      scene.add(root);
+      modelSlots[act.key] = { root, content: fb };
+
+      // Capture immediate thumbnail of procedural fallback
+      captureModelThumbnail(act.key);
+
+      // Load real .glb and upgrade live model + snapshot automatically
+      const url = CONFIG.models[act.key];
+      gltfLoader.load(
+        url,
+        (gltf) => {
+          const normalized = normalizeObject(gltf.scene, targetSizes[act.key], act.key !== 'dice' && act.key !== 'crystal');
+          root.remove(modelSlots[act.key].content);
+          root.add(normalized);
+          modelSlots[act.key].content = normalized;
+          if (gltf.animations && gltf.animations.length > 0) {
+            const mixer = new THREE.AnimationMixer(gltf.scene);
+            gltf.animations.forEach((clip) => mixer.clipAction(clip).play());
+            mixers.push(mixer);
+          }
+          captureModelThumbnail(act.key);
+        },
+        undefined,
+        () => {}
+      );
+    });
+
+    /* =========================================================================
+       KINETIC TYPOGRAPHY TEMPLATE BUILDERS (SVG + CSS Choreography)
+    ========================================================================= */
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function binderClipSVG() {
+      return `
+        <svg class="polaroid-clip" viewBox="0 0 28 48" aria-hidden="true">
+          <path d="M9 18 V7 a5 5 0 0 1 10 0 V18" fill="none" stroke="#182028" stroke-width="2.4"/>
+          <polygon points="4,18 24,18 26,42 2,42" fill="#182028" rx="2"/>
+          <rect x="6" y="37" width="16" height="3.5" rx="1.5" fill="#465462"/>
+        </svg>`;
+    }
+
+    function triggerFlash() {
+      flashVeil.classList.remove('pop');
+      void flashVeil.offsetWidth;
+      flashVeil.classList.add('pop');
+    }
+
+    function buildShotHTML(shot) {
+      if (shot.style === 'window-ribbon') {
+        return `
+          <div class="shot-layer style-window-ribbon">
+            <svg class="ribbon-svg" viewBox="0 0 1200 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path pathLength="1000" class="ribbon-stroke-bg" d="M -40 210 C 260 110, 680 120, 740 295 C 790 430, 310 530, -30 620"/>
+              <path pathLength="1000" class="ribbon-stroke-fg" d="M -40 210 C 260 110, 680 120, 740 295 C 790 430, 310 530, -30 620"/>
+              <path pathLength="1000" class="ribbon-stroke-bg" d="M 1240 610 C 980 510, 780 420, 880 310"/>
+              <path pathLength="1000" class="ribbon-stroke-fg" d="M 1240 610 C 980 510, 780 420, 880 310"/>
+              <circle class="ripple-ring r2" cx="725" cy="360" r="95"/>
+              <circle class="ripple-ring dark r3" cx="725" cy="360" r="118"/>
+              <circle class="ripple-ring r4" cx="725" cy="360" r="142"/>
+            </svg>
+            <div class="wr-text-wrap">
+              <div class="wr-main">${esc(shot.text)}</div>
+              ${shot.sub ? `<div class="wr-sub">${esc(shot.sub)}</div>` : ''}
+            </div>
+          </div>`;
+      }
+
+      if (shot.style === 'cyan-sticker') {
+        return `
+          <div class="shot-layer style-cyan-sticker">
+            <svg class="ribbon-svg" viewBox="0 0 1200 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path pathLength="1000" class="ribbon-white-bg" d="M 1240 70 C 860 180, 420 260, 120 420 C 30 470, 60 560, -40 590"/>
+              <path pathLength="1000" class="ribbon-white-fg" d="M 1240 70 C 860 180, 420 260, 120 420 C 30 470, 60 560, -40 590"/>
+            </svg>
+            <div class="cs-text-wrap">
+              <div class="cs-main-row">
+                <svg class="cs-heart-sticker" viewBox="0 0 64 64" aria-hidden="true">
+                  <path d="M32 54 C32 54 10 38 10 21 C10 12 18 7 25 11 C29 13 32 18 32 18 C32 18 35 13 39 11 C46 7 54 12 54 21 C54 38 32 54 32 54 Z" fill="#ff2e93"/>
+                </svg>
+                <div class="cs-main">${esc(shot.text)}</div>
+              </div>
+              ${shot.sub ? `<div class="cs-sub">${esc(shot.sub)}</div>` : ''}
+            </div>
+          </div>`;
+      }
+
+      if (shot.style === 'polaroid-wire') {
+        const [k1, k2] = shot.pair || ['orb', 'dice'];
+        return `
+          <div class="shot-layer style-polaroid-wire">
+            <div class="pw-title">${esc(shot.text)}</div>
+            <div class="pw-wire-stage">
+              <div class="pw-wire"></div>
+              <div class="polaroid-card left">
+                ${binderClipSVG()}
+                <div class="polaroid-img-box"><img data-thumb-key="${k1}" src="${modelThumbnails[k1]}" alt="${k1}"/></div>
+              </div>
+              <div class="polaroid-card right">
+                ${binderClipSVG()}
+                <div class="polaroid-img-box"><img data-thumb-key="${k2}" src="${modelThumbnails[k2]}" alt="${k2}"/></div>
+              </div>
+            </div>
+            ${shot.sub ? `<div class="pw-caption">${esc(shot.sub)}</div>` : ''}
+          </div>`;
+      }
+
+      if (shot.style === 'scrapbook-collage') {
+        const tk = shot.thumb || 'potion';
+        const q = shot.quotes || ['My darling,', 'all I want', 'is to stay with you.'];
+        return `
+          <div class="shot-layer style-scrapbook-collage">
+            <svg class="ivy-svg" viewBox="0 0 180 300" aria-hidden="true">
+              <path d="M24 0 Q58 95 40 200 Q30 250 56 292" fill="none" stroke="#858f99" stroke-width="2"/>
+              <path d="M40 60 C18 46 10 66 28 74 Z M50 110 C72 96 80 118 60 124 Z M38 160 C14 148 8 172 30 176 Z M46 218 C68 206 76 230 54 234 Z M92 0 Q108 75 96 155" fill="#9aa3ac"/>
+              <path d="M98 44 C118 32 126 52 106 58 Z M94 102 C74 90 66 112 86 118 Z" fill="#9aa3ac"/>
+            </svg>
+            <div class="sc-frame-wrap">
+              <svg class="sc-sparkle s1" viewBox="0 0 32 32"><path d="M16 0 L19 13 L32 16 L19 19 L16 32 L13 19 L0 16 L13 13 Z" fill="currentColor"/></svg>
+              <svg class="sc-sparkle s2" viewBox="0 0 32 32"><path d="M16 0 L19 13 L32 16 L19 19 L16 32 L13 19 L0 16 L13 13 Z" fill="currentColor"/></svg>
+              <div class="washi-tape tl"></div>
+              <div class="washi-tape tr"></div>
+              <div class="washi-tape bl"></div>
+              <div class="sc-torn-photo">
+                <img data-thumb-key="${tk}" src="${modelThumbnails[tk]}" alt="${tk}"/>
+              </div>
+              <div class="sc-butterfly">
+                <div class="sc-butterfly-tape"></div>
+                <svg viewBox="0 0 120 96" aria-hidden="true">
+                  <path d="M60 44 C46 12, 10 8, 8 34 C6 54, 34 62, 56 54 C38 66, 20 84, 38 88 C52 90, 58 68, 60 58 Z" fill="#fff" stroke="#181c22" stroke-width="3.2"/>
+                  <path d="M60 44 C74 12, 110 8, 112 34 C114 54, 86 62, 64 54 C82 66, 100 84, 82 88 C68 90, 62 68, 60 58 Z" fill="#fff" stroke="#181c22" stroke-width="3.2"/>
+                  <ellipse cx="32" cy="34" rx="14" ry="8" fill="#181c22" opacity="0.22"/>
+                  <ellipse cx="88" cy="34" rx="14" ry="8" fill="#181c22" opacity="0.22"/>
+                  <line x1="60" y1="30" x2="60" y2="66" stroke="#181c22" stroke-width="3.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="sc-quote-strips">
+                <div class="quote-strip taupe">${esc(q[0])}</div>
+                <div class="quote-strip light">${esc(q[1])}</div>
+                <div class="quote-strip taupe">${esc(q[2])}</div>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      if (shot.style === 'split-condensed') {
+        return `
+          <div class="shot-layer style-split-condensed">
+            <div class="sp-stack">
+              <div class="sp-line l1">${esc(shot.line1)}</div>
+              <div class="sp-line l2">${esc(shot.line2)}</div>
+              ${shot.sub ? `<div class="sp-sub">${esc(shot.sub)}</div>` : ''}
+            </div>
+          </div>`;
+      }
+
+      if (shot.style === 'letterbox-speed') {
+        return `
+          <div class="shot-layer style-letterbox-speed">
+            <svg class="speed-lines-svg" viewBox="0 0 1200 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <line pathLength="1200" class="speed-slash"    x1="280" y1="680" x2="940" y2="0" stroke="#0d2232" stroke-width="8"/>
+              <line pathLength="1200" class="speed-slash"    x1="280" y1="680" x2="940" y2="0" stroke="#08c4f4" stroke-width="4.5"/>
+              <line pathLength="1200" class="speed-slash d2" x1="580" y1="680" x2="1200" y2="60" stroke="#0d2232" stroke-width="6"/>
+              <line pathLength="1200" class="speed-slash d2" x1="580" y1="680" x2="1200" y2="60" stroke="#08c4f4" stroke-width="3.5"/>
+              <line pathLength="1200" class="speed-slash d3" x1="0" y1="540" x2="520" y2="0" stroke="#08c4f4" stroke-width="3"/>
+            </svg>
+            <div class="ls-text-wrap">
+              <div class="ls-main">${esc(shot.text)}</div>
+              ${shot.sub ? `<div class="ls-sub">${esc(shot.sub)}</div>` : ''}
+            </div>
+            ${shot.plane ? `
+            <svg class="paper-plane-svg" viewBox="0 0 140 86" aria-hidden="true">
+              <polygon points="4,34 134,8 52,58" fill="#ffffff" stroke="#c8d6e2" stroke-width="1.5"/>
+              <polygon points="52,58 134,8 82,78" fill="#e6edf3" stroke="#bcccd9" stroke-width="1.2"/>
+              <polygon points="52,58 70,74 82,78" fill="#c6d4e0"/>
+            </svg>` : ''}
+          </div>`;
+      }
+
+      if (shot.style === 'filmstrip-roll') {
+        const order = ['orb', 'dice', 'potion', 'chocolate', 'crystal', 'couple', 'orb', 'dice'];
+        const codes = ['KODAK 17/', 'E 160', '16A', 'KODAK 18/', 'E 160', '19A', 'KODAK 20/', 'E 160'];
+        return `
+          <div class="shot-layer style-filmstrip-roll">
+            <div class="filmstrip-viewport">
+              <div class="filmstrip-ribbon">
+                ${order.map((k, idx) => `
+                  <div class="film-frame">
+                    <span class="film-code">${codes[idx]}</span>
+                    <img data-thumb-key="${k}" src="${modelThumbnails[k]}" alt="${k}"/>
+                  </div>`).join('')}
+              </div>
+            </div>
+            ${shot.sub ? `<div class="film-caption-float">${esc(shot.sub)}</div>` : ''}
+          </div>`;
+      }
+
+      return '';
+    }
+
+    function applyShot(index) {
+      if (index < 0 || index >= SHOTS.length) return;
+      activeShotIdx = index;
+      const shot = SHOTS[index];
+
+      document.body.setAttribute('data-theme', shot.theme);
+      document.body.classList.remove('shutter-close');
+
+      // Show/Hide/Blur Live WebGL Canvas so typography stays razor-sharp
+      canvas.classList.toggle('hidden-stage', shot.modelMode === 'hide');
+      canvas.classList.toggle('soft-depth', shot.modelMode === 'float-top' || shot.modelMode === 'right-hero');
+      canvas.classList.remove('blurred-bg');
+
+      // Re-inject kinetic shot HTML cleanly to restart CSS keyframes from 0%
+      typoStage.innerHTML = buildShotHTML(shot);
+
+      if (shot.flash) triggerFlash();
+      Score.playShimmer(index % 2 === 0 ? 523.25 : 440);
+    }
+
+    function updateActHUD(time) {
+      let idx = 0;
+      for (let i = 0; i < ACTS.length; i++) {
+        if (time >= ACTS[i].start) idx = i;
+      }
+      if (idx !== activeActIdx) {
+        activeActIdx = idx;
+        hudRomanEl.textContent = `${ACTS[idx].roman} / VI`;
+        hudTitleEl.textContent = ACTS[idx].title;
+        document.querySelectorAll('.chapter-dot').forEach((dot, i) => {
+          dot.classList.toggle('active', i === idx);
+        });
+      }
+    }
+
+    function enterFinaleWithShutter() {
+      if (inFinale || shutterTriggered) return;
+      shutterTriggered = true;
+      document.body.classList.add('shutter-close');
+      setTimeout(() => {
+        inFinale = true;
+        shutterTriggered = false;
+        typoStage.innerHTML = '';
+        document.body.classList.remove('shutter-close');
+        document.body.setAttribute('data-theme', 'finale');
+        canvas.classList.remove('hidden-stage');
+        canvas.classList.add('soft-depth');
+        hudRomanEl.textContent = 'VI / VI';
+        hudTitleEl.textContent = 'Satu Cerita Baru';
+        document.querySelectorAll('.chapter-dot').forEach((dot, i) => dot.classList.toggle('active', i === 5));
+        renderFinaleChoices();
+      }, 540);
+    }
+
+    function waLink(text) {
+      if (!CONFIG.whatsappNumber) return null;
+      const clean = CONFIG.whatsappNumber.replace(/[^\d]/g, '');
+      return `https://wa.me/${clean}?text=${encodeURIComponent(text)}`;
+    }
+
+    function renderFinaleChoices() {
+      if (outcomeMode === null) {
+        choiceRowEl.innerHTML = `
+          <button type="button" class="btn-choice btn-choice-yes" id="btn-yes">Ya, ayo mulai</button>
+          <button type="button" class="btn-choice btn-choice-time" id="btn-time">Kasih aku waktu dulu</button>
+        `;
+        document.getElementById('btn-yes').onclick = () => selectOutcome('yes');
+        document.getElementById('btn-time').onclick = () => selectOutcome('time');
+      } else if (outcomeMode === 'yes') {
+        const url = waLink(CONFIG.yesWaText);
+        choiceRowEl.innerHTML = `
+          ${url ? `<a href="${url}" target="_blank" rel="noopener" class="btn-choice btn-choice-yes">Balas via WhatsApp</a>` : ''}
+          <button type="button" class="btn-replay-subtle" id="btn-replay">Putar Ulang Video</button>
+        `;
+        document.getElementById('btn-replay').onclick = restartFilm;
+      } else {
+        const url = waLink(CONFIG.timeWaText);
+        choiceRowEl.innerHTML = `
+          ${url ? `<a href="${url}" target="_blank" rel="noopener" class="btn-choice btn-choice-time">Kirim Pesan Singkat</a>` : ''}
+          <button type="button" class="btn-replay-subtle" id="btn-replay">Putar Ulang Video</button>
+        `;
+        document.getElementById('btn-replay').onclick = restartFilm;
+      }
+    }
+
+    function selectOutcome(mode) {
+      outcomeMode = mode;
+      document.body.classList.toggle('outcome-yes', mode === 'yes');
+      document.body.classList.toggle('outcome-time', mode === 'time');
+      finaleTextEl.textContent = mode === 'yes' ? CONFIG.yesReply : CONFIG.timeReply;
+
+      if (mode === 'yes') {
+        triggerFlash();
+        Score.playShimmer(587.33);
+        ACTS.forEach((a, idx) => {
+          if (a.key === 'couple') return;
+          const m = modelSlots[a.key].root;
+          m.visible = true;
+          const angle = (idx / 5) * Math.PI * 2 + 0.5;
+          m.position.set(Math.cos(angle) * 4.1, FLOOR_Y + 0.3, Math.sin(angle) * 3.2 - 1.4);
+          m.scale.setScalar(0.5);
+        });
+      }
+      renderFinaleChoices();
+    }
+
+    function syncAudioTime(targetTime) {
+      if (!usingMp3) return;
+      try {
+        const maxT = bgMusic.duration ? Math.max(0, bgMusic.duration - 0.1) : TOTAL_DURATION;
+        bgMusic.currentTime = Math.max(0, Math.min(targetTime, maxT));
+      } catch (_) {}
+    }
+
+    function jumpToTime(targetTime) {
+      inFinale = false;
+      shutterTriggered = false;
+      audioLoopingPostFilm = false;
+      outcomeMode = null;
+      document.body.classList.remove('outcome-yes', 'outcome-time', 'shutter-close');
+      finaleTextEl.textContent = CONFIG.finaleQuestion;
+      ACTS.forEach((a) => {
+        const m = modelSlots[a.key].root;
+        m.scale.setScalar(1);
+        m.position.set(0, FLOOR_Y, 0);
+      });
+
+      currentTime = Math.max(0, Math.min(targetTime, TOTAL_DURATION - 0.05));
+      timelineFillEl.style.width = `${(currentTime / TOTAL_DURATION) * 100}%`;
+      syncAudioTime(currentTime);
+      updateActHUD(currentTime);
+
+      const t = currentTime + (CONFIG.audioOffset || 0);
+      let sIdx = 0;
+      for (let i = 0; i < SHOTS.length; i++) {
+        if (t >= SHOTS[i].start) sIdx = i;
+      }
+      applyShot(sIdx);
+    }
+
+    function restartFilm() {
+      isPaused = false;
+      isPlaying = true;
+      updatePauseIcon();
+      document.body.classList.remove('is-paused');
+      if (usingMp3) {
+        try {
+          bgMusic.volume = 1.0;
+          bgMusic.muted = isMuted;
+          bgMusic.currentTime = 0;
+          bgMusic.play().catch(() => {});
+        } catch (_) {}
+      }
+      jumpToTime(0);
+    }
+
+    /* =========================================================================
+       CONTROLS & INPUT EVENTS
+    ========================================================================= */
+    document.getElementById('btn-start-film').addEventListener('click', () => {
+      titleScreen.classList.add('hidden');
+      document.body.classList.add('film-active');
+      filmStarted = true;
+      isPlaying = true;
+      isPaused = false;
+
+      if (mp3Failed) {
+        Score.start();
+      } else {
+        try {
+          bgMusic.volume = 1.0;
+          bgMusic.muted = isMuted;
+          bgMusic.currentTime = 0;
+          const p = bgMusic.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => { usingMp3 = true; }).catch(() => { mp3Failed = true; usingMp3 = false; Score.start(); });
+          } else {
+            usingMp3 = true;
+          }
+        } catch (_) {
+          mp3Failed = true; usingMp3 = false; Score.start();
+        }
+      }
+
+      applyShot(0);
+    });
+
+    function updatePauseIcon() {
+      document.getElementById('icon-pause').innerHTML = isPaused
+        ? `<polygon points="7 5 19 12 7 19 7 5" fill="currentColor"></polygon>`
+        : `<line x1="8" y1="5" x2="8" y2="19"></line><line x1="16" y1="5" x2="16" y2="19"></line>`;
+    }
+
+    function togglePause() {
+      if (!filmStarted) return;
+      isPaused = !isPaused;
+      document.body.classList.toggle('is-paused', isPaused);
+      if (usingMp3) {
+        isPaused ? bgMusic.pause() : bgMusic.play().catch(() => {});
+      }
+      updatePauseIcon();
+    }
+
+    document.getElementById('btn-pause').addEventListener('click', togglePause);
+    document.getElementById('btn-replay-top').addEventListener('click', restartFilm);
+
+    document.getElementById('btn-audio').addEventListener('click', () => {
+      if (usingMp3) {
+        isMuted = !isMuted;
+        bgMusic.muted = isMuted;
+      } else {
+        isMuted = Score.toggleMute();
+        bgMusic.muted = isMuted;
+      }
+      document.getElementById('icon-audio').innerHTML = isMuted
+        ? `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>`
+        : `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>`;
+    });
+
+    document.getElementById('timeline-track').addEventListener('click', (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      jumpToTime(ratio * TOTAL_DURATION);
+    });
+
+    chapterDotsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      jumpToTime(ACTS[parseInt(btn.dataset.act, 10)].start);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (!filmStarted) return;
+      if (e.code === 'Space') { e.preventDefault(); togglePause(); }
+      else if (e.key === 'ArrowRight') jumpToTime(ACTS[Math.min(ACTS.length - 1, activeActIdx + 1)].start);
+      else if (e.key === 'ArrowLeft')  jumpToTime(ACTS[Math.max(0, activeActIdx - 1)].start);
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      const w = window.innerWidth, h = window.innerHeight;
+      camera.aspect = w / h;
+      camera.fov = w < h ? 46 : 36;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+    if (window.innerWidth < window.innerHeight) {
+      camera.fov = 46;
+      camera.updateProjectionMatrix();
+    }
+
+    /* =========================================================================
+       MAIN 60FPS DIRECTOR & THREE.JS LOOP
+    ========================================================================= */
+    const clock = new THREE.Clock();
+    const lookTarget = new THREE.Vector3(0, 0.25, 0);
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.elapsedTime;
+      mixers.forEach((m) => m.update(dt));
+
+      if (filmStarted && isPlaying && !isPaused) {
+        if (!inFinale && !shutterTriggered) {
+          if (usingMp3 && !audioLoopingPostFilm && !bgMusic.paused && bgMusic.readyState >= 2) {
+            currentTime = Math.min(bgMusic.currentTime, TOTAL_DURATION);
+          } else {
+            currentTime = Math.min(currentTime + dt, TOTAL_DURATION);
+          }
+          timelineFillEl.style.width = `${(currentTime / TOTAL_DURATION) * 100}%`;
+          updateActHUD(currentTime);
+
+          const t = currentTime + (CONFIG.audioOffset || 0);
+          let targetShot = 0;
+          for (let i = 0; i < SHOTS.length; i++) {
+            if (t >= SHOTS[i].start) targetShot = i;
+          }
+          if (targetShot !== activeShotIdx) {
+            applyShot(targetShot);
+          }
+
+          if (currentTime >= TOTAL_DURATION) {
+            enterFinaleWithShutter();
+          }
+        }
+      }
+
+      smoothPointer.x = THREE.MathUtils.lerp(smoothPointer.x, pointer.x, 0.05);
+      smoothPointer.y = THREE.MathUtils.lerp(smoothPointer.y, pointer.y, 0.05);
+
+      const isMobile = window.innerWidth < 640;
+      const curShot = SHOTS[Math.max(0, activeShotIdx)] || SHOTS[0];
+      const activeKey = inFinale ? 'couple' : curShot.model;
+
+      // Toggle visible model smoothly
+      if (outcomeMode !== 'yes') {
+        Object.keys(modelSlots).forEach((k) => {
+          modelSlots[k].root.visible = (k === activeKey);
+        });
+      }
+
+      const hero = modelSlots[activeKey].root;
+      const desiredCam = new THREE.Vector3(0, 0.85, isMobile ? 7.6 : 6.1);
+      const desiredLook = new THREE.Vector3(0, 0.2, 0);
+
+      if (!filmStarted) {
+        hero.position.set(0, FLOOR_Y + 0.1 + Math.sin(elapsed * 1.2) * 0.05, 0);
+        hero.rotation.y += dt * 0.3;
+        desiredCam.set(0, 0.9, isMobile ? 7.2 : 5.8);
+      } else if (inFinale) {
+        if (outcomeMode === 'yes') {
+          finaleOrbitAngle += dt * 0.24;
+          desiredCam.set(Math.sin(finaleOrbitAngle) * 6.4, 1.5, Math.cos(finaleOrbitAngle) * 6.4);
+          desiredLook.set(0, 0.15, 0);
+        } else {
+          desiredCam.set(0, 0.95, isMobile ? 6.8 : 5.4);
+          desiredLook.set(0, -0.05, 0);
+          hero.position.set(0, FLOOR_Y + 0.32 + Math.sin(elapsed * 1.1) * 0.04, 0);
+          hero.rotation.y += dt * 0.22;
+        }
+      } else if (curShot.modelMode === 'float-top') {
+        hero.position.set(0, FLOOR_Y + (isMobile ? 0.65 : 0.72) + Math.sin(elapsed * 1.4) * 0.06, 0);
+        hero.rotation.y += dt * 0.42;
+        desiredCam.set(0, 0.95, isMobile ? 7.6 : 6.0);
+        desiredLook.set(0, -0.15, 0);
+      } else if (curShot.modelMode === 'right-hero') {
+        hero.position.set(isMobile ? 0 : 1.72, FLOOR_Y + (isMobile ? 1.1 : 0.25) + Math.sin(elapsed * 1.3) * 0.06, 0);
+        hero.rotation.y += dt * 0.48;
+        desiredCam.set(isMobile ? 0 : -0.25, 0.85, isMobile ? 7.8 : 6.2);
+        desiredLook.set(isMobile ? 0 : 0.5, 0.1, 0);
+      }
+
+      // Subtle micro-animations inside fallback models
+      if (heroData.orbHeart) heroData.orbHeart.rotation.y -= dt * 0.6;
+      heroData.potionBubbles.forEach((b) => {
+        b.position.y += b.userData.speed * dt;
+        if (b.position.y > 0.95) b.position.y = 0.2;
+      });
+      heroData.coupleHearts.forEach((h) => {
+        h.position.y = h.userData.baseY + Math.sin(elapsed * 1.2 + h.userData.phase) * 0.1;
+        h.rotation.y += dt * 0.5;
+      });
+
+      camera.position.lerp(
+        new THREE.Vector3(desiredCam.x + smoothPointer.x * 0.25, desiredCam.y + smoothPointer.y * 0.14, desiredCam.z),
+        0.06
+      );
+      lookTarget.lerp(desiredLook, 0.06);
+      camera.lookAt(lookTarget);
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
