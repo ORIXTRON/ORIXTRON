@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>Margin Safety Capital | Quantitative Stock Desk</title>
+  <link rel="canonical" href="https://marginsafetycapital.my.id/stock%20core" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://s3.tradingview.com/tv.js"></script>
+
+  <style>
+    :root {
+      --bg-void: #000000;
+      --bg-surface: #07080a;
+      --bg-elevated: #0d0f13;
+      --bg-hover: #14171d;
+      --text-primary: #ffffff;
+      --text-secondary: #a8b0bc;
+      --text-muted: #67707e;
+      --rule-subtle: #15181e;
+      --rule-ledger: #1f242d;
+      --rule-strong: #2f3643;
+      --accent-gold: #c9a86a;
+      --accent-gold-dim: rgba(201, 168, 106, 0.14);
+      --bull: #18b877;
+      --bull-bg: rgba(24, 184, 119, 0.12);
+      --bear: #d9485f;
+      --bear-bg: rgba(217, 72, 95, 0.12);
+      --warn: #d89b28;
+      --warn-bg: rgba(216, 155, 40, 0.12);
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-prose: 'EB Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Roboto Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0 !important;
+      scrollbar-width: thin;
+      scrollbar-color: var(--rule-strong) transparent;
+    }
+
+    *::-webkit-scrollbar { width: 5px; height: 5px; }
+    *::-webkit-scrollbar-thumb { background: var(--rule-strong); }
+
+    html, body {
+      height: 100vh;
+      background: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      display: flex;
+      overflow: hidden;
+    }
+
+    button, input { font: inherit; color: inherit; }
+    button { background: none; border: none; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    #app-container { display: flex; width: 100%; height: 100%; }
+    #app-container.desk-locked .desk-action {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    /* Portal Guard Overlay */
+    #msc-gate {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.94);
+      z-index: 400;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #msc-gate.open { display: flex; }
+    .msc-gate-box {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--rule-strong);
+      padding: 26px 22px;
+      text-align: center;
+    }
+    .msc-gate-label {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 8px;
+    }
+    .msc-gate-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+    .msc-gate-msg {
+      font-family: var(--font-prose);
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+    .msc-gate-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Left Chart + Telemetry */
+    #chart-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--rule-ledger);
+      background: var(--bg-void);
+    }
+
+    .chart-topbar {
+      height: 46px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--rule-ledger);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .chart-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+    .chart-brand .wordmark {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .chart-brand .tag {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      white-space: nowrap;
+    }
+
+    .chart-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tf-btn {
+      border: 1px solid var(--rule-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      text-transform: uppercase;
+    }
+    .tf-btn.active, .tf-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--text-primary);
+    }
+
+    #tv_chart_container { flex: 1; min-height: 280px; width: 100%; }
+
+    .chart-footer-bar {
+      border-top: 1px solid var(--rule-ledger);
+      background: var(--bg-surface);
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      color: var(--text-secondary);
+    }
+
+    /* Right Quant Sidebar */
+    #sidebar {
+      width: 470px;
+      max-width: 100%;
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .sidebar-header {
+      padding: 13px 15px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--rule-ledger);
+      flex-shrink: 0;
+    }
+
+    .portal-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--rule-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      color: var(--text-muted);
+    }
+
+    .search-wrapper { display: flex; gap: 6px; }
+    input#symbolInput {
+      flex: 1;
+      background: var(--bg-void);
+      border: 1px solid var(--rule-strong);
+      padding: 8px 11px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+    input#symbolInput:focus { border-color: var(--accent-gold); }
+
+    .btn-gold {
+      border: 1px solid var(--accent-gold);
+      background: var(--accent-gold-dim);
+      padding: 0 13px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: background 0.2s ease;
+    }
+    .btn-gold:hover { background: rgba(201, 168, 106, 0.25); }
+
+    .btn-line {
+      border: 1px solid var(--rule-strong);
+      background: var(--bg-void);
+      padding: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-line:hover { border-color: var(--accent-gold); color: var(--text-primary); }
+
+    .chips-row {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding: 8px 0 2px;
+      scrollbar-width: none;
+    }
+    .chips-row::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1px solid var(--rule-subtle);
+      background: var(--bg-void);
+      color: var(--text-muted);
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      white-space: nowrap;
+    }
+    .chip.active, .chip:hover { border-color: var(--accent-gold); color: var(--text-primary); }
+
+    .ticker-display {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-top: 10px;
+      margin-top: 9px;
+      border-top: 1px solid var(--rule-subtle);
+      gap: 8px;
+    }
+    .ticker-meta { font-family: var(--font-mono); font-size: 0.6rem; color: var(--text-muted); letter-spacing: 0.14em; text-transform: uppercase; }
+    .ticker-price { font-family: var(--font-mono); font-size: 1.35rem; font-weight: 700; line-height: 1.1; margin-top: 2px; }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border: 1px solid var(--rule-strong);
+      white-space: nowrap;
+    }
+    .pill-up { color: var(--bull); background: var(--bull-bg); border-color: rgba(24, 184, 119, 0.45); }
+    .pill-down { color: var(--bear); background: var(--bear-bg); border-color: rgba(217, 72, 95, 0.45); }
+    .pill-neutral { color: var(--warn); background: var(--warn-bg); border-color: rgba(216, 155, 40, 0.45); }
+
+    .scroll-content { flex: 1; overflow-y: auto; padding-bottom: 24px; }
+
+    .section-header {
+      background: var(--bg-elevated);
+      padding: 8px 15px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-top: 1px solid var(--rule-ledger);
+      border-bottom: 1px solid var(--rule-ledger);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tf-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--rule-subtle);
+      border-bottom: 1px solid var(--rule-ledger);
+    }
+    .tf-card { background: var(--bg-surface); padding: 9px 6px; text-align: center; font-family: var(--font-mono); }
+    .tf-label { font-size: 0.6rem; color: var(--text-muted); margin-bottom: 3px; }
+    .tf-val { font-size: 0.85rem; font-weight: 700; }
+
+    .quant-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--rule-subtle);
+      border-bottom: 1px solid var(--rule-ledger);
+    }
+    .q-cell { background: var(--bg-surface); padding: 9px 8px; font-family: var(--font-mono); }
+    .q-k { font-size: 0.56rem; color: var(--text-muted); text-transform: uppercase; }
+    .q-v { font-size: 0.82rem; font-weight: 700; margin-top: 2px; }
+
+    .card-box {
+      margin: 12px 15px;
+      border: 1px solid var(--rule-ledger);
+      background: var(--bg-elevated);
+    }
+    .setup-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--rule-subtle); }
+    .setup-item { background: var(--bg-surface); padding: 10px 12px; font-family: var(--font-mono); }
+    .lvl-k { font-size: 0.58rem; color: var(--text-muted); text-transform: uppercase; }
+    .lvl-v { font-size: 0.96rem; font-weight: 700; margin-top: 2px; }
+    .text-green { color: var(--bull); }
+    .text-red { color: var(--bear); }
+    .text-gold { color: var(--accent-gold); }
+
+    .logic-box {
+      padding: 10px 12px;
+      border-top: 1px solid var(--rule-subtle);
+      font-family: var(--font-prose);
+      font-size: 0.96rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .fundamental-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--rule-subtle);
+      border-bottom: 1px solid var(--rule-ledger);
+    }
+    .fund-item {
+      background: var(--bg-surface);
+      padding: 9px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+    }
+    .fund-label { font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase; }
+    .fund-val { font-size: 0.76rem; font-weight: 600; }
+
+    .sizer-box { padding: 12px 15px; display: flex; flex-direction: column; gap: 8px; }
+    .sizer-inputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .mini-input {
+      width: 100%;
+      background: var(--bg-void);
+      border: 1px solid var(--rule-strong);
+      padding: 6px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      margin-top: 3px;
+    }
+
+    .watchlist-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 15px;
+    }
+    .wl-chip {
+      border: 1px solid var(--rule-strong);
+      background: var(--bg-elevated);
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .wl-chip:hover { border-color: var(--accent-gold); }
+
+    .news-item {
+      padding: 11px 15px;
+      border-bottom: 1px solid var(--rule-subtle);
+      cursor: pointer;
+    }
+    .news-item:hover { background: var(--bg-hover); }
+    .news-headline { font-size: 0.8rem; font-weight: 600; color: var(--text-primary); margin-bottom: 3px; line-height: 1.35; }
+    .news-meta { font-family: var(--font-mono); font-size: 0.6rem; color: var(--text-muted); display: flex; justify-content: space-between; }
+
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+    }
+    .spinner-ring {
+      width: 28px;
+      height: 28px;
+      border: 2px solid var(--rule-strong);
+      border-top-color: var(--accent-gold);
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast-stack {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 320px;
+    }
+    .toast {
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--accent-gold);
+      background: var(--bg-elevated);
+      padding: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+    }
+
+    @media (max-width: 960px) {
+      html, body { height: auto; overflow: auto; display: block; }
+      #app-container { flex-direction: column; height: auto; }
+      #chart-area { height: 52vh; border-right: none; border-bottom: 1px solid var(--rule-ledger); }
+      #sidebar { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div id="msc-gate" class="open" aria-live="polite">
+    <div class="msc-gate-box">
+      <p class="msc-gate-label">MARGIN SAFETY CAPITAL · PORTAL</p>
+      <h2 class="msc-gate-title">Akses Stock Desk</h2>
+      <p class="msc-gate-msg" id="mscGateMsg">Memverifikasi sesi portal...</p>
+      <div class="msc-gate-actions">
+        <a href="../portal.html" class="btn-line">Portal</a>
+        <a href="../index.html" class="btn-line">Index</a>
+        <button type="button" class="btn-gold" style="padding:6px 12px;" id="mscPreviewBtn">Preview Terkunci</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+  <div id="loader">
+    <div class="spinner-ring"></div>
+    <div id="loaderText">MSC QUANT ENGINE · SYNCING...</div>
+  </div>
+
+  <div id="app-container" class="desk-locked">
+    <section id="chart-area">
+      <div class="chart-topbar">
+        <div class="chart-brand">
+          <span class="wordmark">Margin Safety Capital</span>
+          <span class="tag">Stock Quant Desk</span>
+        </div>
+        <div class="chart-controls">
+          <button type="button" class="tf-btn desk-action" data-iv="15" onclick="setChartInterval('15')">15m</button>
+          <button type="button" class="tf-btn desk-action" data-iv="60" onclick="setChartInterval('60')">1H</button>
+          <button type="button" class="tf-btn desk-action active" data-iv="D" onclick="setChartInterval('D')">1D</button>
+          <button type="button" class="tf-btn desk-action" data-iv="W" onclick="setChartInterval('W')">1W</button>
+          <button type="button" class="btn-line desk-action" onclick="toggleWatchlist()">+ Watch</button>
+          <a href="../portal.html" class="btn-line">Portal</a>
+        </div>
+      </div>
+
+      <div id="tv_chart_container"></div>
+
+      <div class="chart-footer-bar">
+        <span>FEED: <strong style="color:var(--accent-gold);">FINNHUB + MSC QUANT</strong></span>
+        <span>SYNC: <strong id="lastSyncTime">—</strong></span>
+        <span>EXPIRY: <strong id="portalExpiry">—</strong></span>
+        <span>AUTO-REFRESH: <strong id="autoRefreshState">OFF</strong></span>
+        <button type="button" class="btn-line desk-action" id="autoBtn" onclick="toggleAutoRefresh()">Auto 60s</button>
+      </div>
+    </section>
+
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <div class="portal-bar">
+          <span id="portalUser">SESSION: LOCKED</span>
+          <button type="button" id="portalLogoutBtn" style="text-decoration:underline; color:var(--text-secondary);">Logout</button>
+        </div>
+
+        <div class="search-wrapper">
+          <input type="text" id="symbolInput" value="AAPL" placeholder="Ticker (AAPL, NVDA, MSFT...)" onkeypress="if(event.key==='Enter') analyzeStock()" />
+          <button type="button" class="btn-gold desk-action" onclick="analyzeStock()">Execute</button>
+          <button type="button" class="btn-line desk-action" onclick="copyBrief()">Copy</button>
+        </div>
+
+        <div class="chips-row" id="chipsRow"></div>
+
+        <div class="ticker-display">
+          <div>
+            <div class="ticker-meta"><span id="exchangeInfo">NASDAQ</span> · <span id="companyName">Apple Inc.</span></div>
+            <div class="ticker-price" id="currentPrice">—</div>
+          </div>
+          <div style="text-align:right;">
+            <div id="trendPill" class="pill pill-neutral">LOCKED</div>
+            <div class="ticker-meta" style="margin-top:4px;" id="priceChange">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-content">
+        <div class="section-header">
+          <span>Quantitative Edge Matrix</span>
+          <span id="quantRegime">REGIME</span>
+        </div>
+        <div class="quant-strip">
+          <div class="q-cell"><div class="q-k">Edge Score</div><div class="q-v text-gold" id="qEdge">—</div></div>
+          <div class="q-cell"><div class="q-k">52W Position</div><div class="q-v" id="qPos52">—</div></div>
+          <div class="q-cell"><div class="q-k">Margin Safety</div><div class="q-v" id="qMos">—</div></div>
+          <div class="q-cell"><div class="q-k">Risk Grade</div><div class="q-v" id="qRisk">—</div></div>
+        </div>
+
+        <div class="section-header">
+          <span>Analyst Consensus</span>
+          <span>INSTITUTIONAL</span>
+        </div>
+        <div class="tf-grid">
+          <div class="tf-card"><div class="tf-label">STRONG BUY</div><div class="tf-val text-green" id="rec-strongBuy">-</div></div>
+          <div class="tf-card"><div class="tf-label">BUY</div><div class="tf-val text-green" id="rec-buy">-</div></div>
+          <div class="tf-card"><div class="tf-label">HOLD</div><div class="tf-val" id="rec-hold">-</div></div>
+          <div class="tf-card"><div class="tf-label">SELL+SB</div><div class="tf-val text-red" id="rec-sell">-</div></div>
+        </div>
+
+        <div class="card-box">
+          <div class="section-header" style="border-top:none;">
+            <span>Execution &amp; Valuation Levels</span>
+            <span id="marketStatus">LOCKED</span>
+          </div>
+          <div class="setup-grid">
+            <div class="setup-item"><span class="lvl-k">High (52W)</span><div class="lvl-v text-green" id="high52">—</div></div>
+            <div class="setup-item"><span class="lvl-k">Low (52W)</span><div class="lvl-v text-red" id="low52">—</div></div>
+            <div class="setup-item"><span class="lvl-k">Est. Fair Value (P/E)</span><div class="lvl-v text-gold" id="fairValue">—</div></div>
+            <div class="setup-item"><span class="lvl-k">Suggested Stop (Beta)</span><div class="lvl-v text-red" id="stopLevel">—</div></div>
+          </div>
+          <div class="logic-box">
+            <strong style="color:var(--accent-gold);">MSC THESIS:</strong>
+            <span id="analysisText">Menunggu verifikasi kode akses portal...</span>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <span>Fundamental Metrics (TTM)</span>
+          <span>METRICS</span>
+        </div>
+        <div class="fundamental-grid">
+          <div class="fund-item"><span class="fund-label">Market Cap</span><span class="fund-val" id="mktCap">-</span></div>
+          <div class="fund-item"><span class="fund-label">P/E Ratio</span><span class="fund-val" id="peRatio">-</span></div>
+          <div class="fund-item"><span class="fund-label">EPS (TTM)</span><span class="fund-val" id="eps">-</span></div>
+          <div class="fund-item"><span class="fund-label">Beta</span><span class="fund-val" id="beta">-</span></div>
+          <div class="fund-item"><span class="fund-label">Div Yield</span><span class="fund-val" id="divYield">-</span></div>
+          <div class="fund-item"><span class="fund-label">Profit Margin</span><span class="fund-val" id="profitMargin">-</span></div>
+          <div class="fund-item"><span class="fund-label">ROE (TTM)</span><span class="fund-val" id="roe">-</span></div>
+          <div class="fund-item"><span class="fund-label">Debt / Eq</span><span class="fund-val" id="deRatio">-</span></div>
+        </div>
+
+        <div class="section-header">
+          <span>Position &amp; Risk Sizer</span>
+          <span id="sizerShares">0 SHS</span>
+        </div>
+        <div class="sizer-box">
+          <div class="sizer-inputs">
+            <div><span class="lvl-k">Capital ($)</span><input class="mini-input" id="capInput" type="number" value="10000" oninput="recalcSizer()" /></div>
+            <div><span class="lvl-k">Risk (%)</span><input class="mini-input" id="riskInput" type="number" step="0.25" value="1.0" oninput="recalcSizer()" /></div>
+            <div><span class="lvl-k">Stop (%)</span><input class="mini-input" id="stopPctInput" type="number" step="0.5" value="5.0" oninput="recalcSizer()" /></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.66rem; color:var(--text-secondary);">
+            <span>Max Risk: <strong id="sizerRiskUsd" class="text-red">$100.00</strong></span>
+            <span>Notional: <strong id="sizerNotional" class="text-gold">$0.00</strong></span>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <span>Watchlist</span>
+          <span id="wlCount">0</span>
+        </div>
+        <div class="watchlist-grid" id="watchlistGrid"></div>
+
+        <div class="section-header">
+          <span>Real-Time News</span>
+          <span>LATEST</span>
+        </div>
+        <div id="newsContainer"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Firebase Compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const API_KEY = 'd7ukhu1r01qnv95nv8ngd7ukhu1r01qnv95nv8o0';
+      const BASE_URL = 'https://finnhub.io/api/v1';
+      const WATCHLIST_KEY = 'msc_stock_watchlist_v1';
+      const QUICK_TICKERS = ['AAPL', 'MSFT', 'NVDA', 'GOOGL', 'AMZN', 'META', 'TSLA', 'BRK.B'];
+
+      let currentSymbol = 'AAPL';
+      let currentInterval = 'D';
+      let lastQuote = null;
+      let lastMetrics = null;
+      let lastRecs = null;
+      let autoTimer = null;
+      let watchlist = loadWatchlist();
+      let isAuthorized = false;
+      let isPreviewOnly = false;
+
+      function canRunDesk() {
+        return isAuthorized === true && isPreviewOnly === false;
+      }
+
+      function applyDeskLockState() {
+        const appEl = document.getElementById('app-container');
+        const unlocked = canRunDesk();
+        appEl.classList.toggle('desk-locked', !unlocked);
+        document.querySelectorAll('.desk-action').forEach(function (el) {
+          el.disabled = !unlocked;
+        });
+        if (!unlocked && autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+          document.getElementById('autoRefreshState').textContent = 'OFF';
+          document.getElementById('autoBtn').textContent = 'Auto 60s';
+        }
+      }
+
+      function loadWatchlist() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(WATCHLIST_KEY) || 'null');
+          return Array.isArray(raw) && raw.length ? raw : ['AAPL', 'NVDA', 'MSFT'];
+        } catch (_) { return ['AAPL', 'NVDA', 'MSFT']; }
+      }
+      function saveWatchlist() {
+        try { localStorage.setItem(WATCHLIST_KEY, JSON.stringify(watchlist)); } catch (_) {}
+      }
+
+      function toast(msg) {
+        const stack = document.getElementById('toastStack');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        stack.appendChild(el);
+        setTimeout(() => el.remove(), 3000);
+      }
+
+      const fmtNum = (n) => (typeof n === 'number' && !Number.isNaN(n))
+        ? n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        : '-';
+
+      const fmtBig = (n) => {
+        if (!n || Number.isNaN(n)) return '-';
+        if (n >= 1e12) return (n / 1e12).toFixed(2) + 'T';
+        if (n >= 1e9) return (n / 1e9).toFixed(2) + 'B';
+        if (n >= 1e6) return (n / 1e6).toFixed(2) + 'M';
+        return Number(n).toLocaleString('en-US');
+      };
+
+      function mountChips() {
+        document.getElementById('chipsRow').innerHTML = QUICK_TICKERS.map(t =>
+          `<button type="button" class="chip desk-action ${t === currentSymbol ? 'active' : ''}" onclick="selectTicker('${t}')">${t}</button>`
+        ).join('');
+        applyDeskLockState();
+      }
+
+      window.selectTicker = function (sym) {
+        if (!canRunDesk()) return toast('Akses preview terkunci. Verifikasi kode di portal.');
+        currentSymbol = sym;
+        document.getElementById('symbolInput').value = sym;
+        mountChips();
+        analyzeStock();
+      };
+
+      function renderWatchlist() {
+        document.getElementById('wlCount').textContent = `${watchlist.length}`;
+        document.getElementById('watchlistGrid').innerHTML = watchlist.map(sym => `
+          <div class="wl-chip">
+            <button type="button" class="desk-action" onclick="selectTicker('${sym}')"><strong>${sym}</strong></button>
+            <button type="button" class="desk-action" style="color:var(--text-muted);" onclick="removeWatchlist('${sym}')" title="Hapus">&times;</button>
+          </div>
+        `).join('');
+        applyDeskLockState();
+      }
+
+      window.toggleWatchlist = function () {
+        if (!canRunDesk()) return toast('Akses preview terkunci.');
+        if (!watchlist.includes(currentSymbol)) {
+          watchlist.unshift(currentSymbol);
+          watchlist = watchlist.slice(0, 16);
+          saveWatchlist();
+          renderWatchlist();
+          toast(`${currentSymbol} ditambahkan ke Watchlist.`);
+        } else {
+          toast(`${currentSymbol} sudah ada di Watchlist.`);
+        }
+      };
+
+      window.removeWatchlist = function (sym) {
+        if (!canRunDesk()) return toast('Akses preview terkunci.');
+        watchlist = watchlist.filter(x => x !== sym);
+        saveWatchlist();
+        renderWatchlist();
+      };
+
+      window.setChartInterval = function (iv) {
+        if (!canRunDesk()) return toast('Akses preview terkunci.');
+        currentInterval = iv;
+        document.querySelectorAll('.tf-btn').forEach(b => b.classList.toggle('active', b.dataset.iv === iv));
+        loadTradingView(currentSymbol, iv);
+      };
+
+      window.toggleAutoRefresh = function () {
+        if (!canRunDesk()) return toast('Akses preview terkunci.');
+        const btn = document.getElementById('autoBtn');
+        const state = document.getElementById('autoRefreshState');
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+          state.textContent = 'OFF';
+          btn.textContent = 'Auto 60s';
+          toast('Auto-refresh dimatikan.');
+        } else {
+          autoTimer = setInterval(() => analyzeStock(true), 60000);
+          state.textContent = '60s';
+          btn.textContent = 'Stop';
+          toast('Auto-refresh 60s aktif.');
+        }
+      };
+
+      window.analyzeStock = async function (silent) {
+        if (!canRunDesk()) {
+          if (!silent) toast('Akses terkunci. Login & verifikasi kode di portal.');
+          return;
+        }
+        const symbol = (document.getElementById('symbolInput').value || 'AAPL').trim().toUpperCase();
+        currentSymbol = symbol;
+        mountChips();
+
+        if (!silent) document.getElementById('loader').style.display = 'flex';
+        try {
+          const today = new Date().toISOString().split('T')[0];
+          const lastWeek = new Date(Date.now() - 14 * 86400000).toISOString().split('T')[0];
+
+          const [quote, profile, metricData, recData, newsData] = await Promise.all([
+            fetch(`${BASE_URL}/quote?symbol=${encodeURIComponent(symbol)}&token=${API_KEY}`).then(r => r.json()),
+            fetch(`${BASE_URL}/stock/profile2?symbol=${encodeURIComponent(symbol)}&token=${API_KEY}`).then(r => r.json()),
+            fetch(`${BASE_URL}/stock/metric?symbol=${encodeURIComponent(symbol)}&metric=all&token=${API_KEY}`).then(r => r.json()),
+            fetch(`${BASE_URL}/stock/recommendation?symbol=${encodeURIComponent(symbol)}&token=${API_KEY}`).then(r => r.json()),
+            fetch(`${BASE_URL}/company-news?symbol=${encodeURIComponent(symbol)}&from=${lastWeek}&to=${today}&token=${API_KEY}`).then(r => r.json())
+          ]);
+
+          if (!quote || !quote.c) throw new Error('Ticker tidak ditemukan atau limit API tercapai.');
+
+          lastQuote = quote;
+          lastMetrics = metricData?.metric || {};
+          lastRecs = Array.isArray(recData) ? recData : [];
+
+          updateTicker(symbol, profile || {}, quote);
+          updateFundamentals(lastMetrics);
+          updateRecommendations(lastRecs);
+          updateNews(Array.isArray(newsData) ? newsData : []);
+          computeQuantEdge(quote, lastMetrics, lastRecs);
+          recalcSizer();
+          loadTradingView(symbol, currentInterval);
+
+          document.getElementById('lastSyncTime').textContent = new Date().toLocaleTimeString('id-ID');
+        } catch (err) {
+          toast(err.message || 'Gagal memuat data saham.');
+        } finally {
+          document.getElementById('loader').style.display = 'none';
+        }
+      };
+
+      function updateTicker(symbol, profile, quote) {
+        document.getElementById('exchangeInfo').textContent = profile.exchange || 'GLOBAL';
+        document.getElementById('companyName').textContent = profile.name || symbol;
+        const isPos = Number(quote.d) >= 0;
+
+        const priceEl = document.getElementById('currentPrice');
+        priceEl.textContent = fmtNum(quote.c);
+        priceEl.className = 'ticker-price ' + (isPos ? 'text-green' : 'text-red');
+
+        const chgEl = document.getElementById('priceChange');
+        chgEl.textContent = `${isPos ? '+' : ''}${fmtNum(quote.d)} (${isPos ? '+' : ''}${fmtNum(quote.dp)}%)`;
+        chgEl.className = 'ticker-meta ' + (isPos ? 'text-green' : 'text-red');
+
+        const pill = document.getElementById('trendPill');
+        pill.className = 'pill ' + (isPos ? 'pill-up' : 'pill-down');
+        pill.textContent = isPos ? 'BULLISH' : 'BEARISH';
+      }
+
+      function updateFundamentals(m) {
+        const capRaw = m.marketCapitalization ? m.marketCapitalization * 1e6 : 0;
+        document.getElementById('mktCap').textContent = fmtBig(capRaw);
+        document.getElementById('peRatio').textContent = fmtNum(m.peBasicExclExtraTTM);
+        document.getElementById('eps').textContent = fmtNum(m.epsBasicExclExtraItemsTTM);
+        document.getElementById('beta').textContent = fmtNum(m.beta);
+        document.getElementById('divYield').textContent = m.dividendYieldIndicatedAnnual ? fmtNum(m.dividendYieldIndicatedAnnual) + '%' : '-';
+        document.getElementById('profitMargin').textContent = typeof m.netProfitMarginTTM === 'number' ? fmtNum(m.netProfitMarginTTM * 100) + '%' : '-';
+        document.getElementById('roe').textContent = typeof m.roeTTM === 'number' ? fmtNum(m.roeTTM) + '%' : '-';
+        document.getElementById('deRatio').textContent = typeof m['totalDebt/totalEquityQuarterly'] === 'number' ? fmtNum(m['totalDebt/totalEquityQuarterly']) : '-';
+
+        document.getElementById('high52').textContent = fmtNum(m['52WeekHigh']);
+        document.getElementById('low52').textContent = fmtNum(m['52WeekLow']);
+      }
+
+      function updateRecommendations(recs) {
+        const latest = recs[0] || {};
+        document.getElementById('rec-strongBuy').textContent = latest.strongBuy ?? '-';
+        document.getElementById('rec-buy').textContent = latest.buy ?? '-';
+        document.getElementById('rec-hold').textContent = latest.hold ?? '-';
+        document.getElementById('rec-sell').textContent = (latest.sell ?? 0) + (latest.strongSell ?? 0);
+      }
+
+      function computeQuantEdge(quote, m, recs) {
+        const price = quote.c;
+        const high52 = m['52WeekHigh'] || price * 1.15;
+        const low52 = m['52WeekLow'] || price * 0.75;
+        const range = Math.max(0.01, high52 - low52);
+        const pos52 = Math.max(0, Math.min(100, ((price - low52) / range) * 100));
+
+        const eps = m.epsBasicExclExtraItemsTTM;
+        const fairValue = (typeof eps === 'number' && eps > 0) ? eps * 18 : price * 0.92;
+        const mos = ((fairValue - price) / fairValue) * 100;
+
+        const beta = typeof m.beta === 'number' ? m.beta : 1.0;
+        const stopPct = Math.max(3, Math.min(18, beta * 5.5));
+        const stopPrice = price * (1 - stopPct / 100);
+        document.getElementById('stopPctInput').value = stopPct.toFixed(1);
+
+        const latest = recs[0] || {};
+        const totalRec = (latest.strongBuy || 0) + (latest.buy || 0) + (latest.hold || 0) + (latest.sell || 0) + (latest.strongSell || 0);
+        const buyRatio = totalRec ? (((latest.strongBuy || 0) * 1.5 + (latest.buy || 0)) / (totalRec * 1.5)) : 0.5;
+        const marginScore = Math.max(0, Math.min(100, 50 + mos * 1.2));
+        const edgeScore = Math.round(buyRatio * 45 + marginScore * 0.35 + (100 - pos52) * 0.2);
+
+        document.getElementById('qEdge').textContent = `${edgeScore}/100`;
+        document.getElementById('qPos52').textContent = `${pos52.toFixed(0)}%`;
+
+        const mosEl = document.getElementById('qMos');
+        mosEl.textContent = `${mos >= 0 ? '+' : ''}${mos.toFixed(1)}%`;
+        mosEl.className = 'q-v ' + (mos >= 10 ? 'text-green' : mos <= -20 ? 'text-red' : 'text-gold');
+
+        const riskEl = document.getElementById('qRisk');
+        if (beta <= 0.9) { riskEl.textContent = 'LOW'; riskEl.className = 'q-v text-green'; }
+        else if (beta <= 1.35) { riskEl.textContent = 'MOD'; riskEl.className = 'q-v text-gold'; }
+        else { riskEl.textContent = 'HIGH'; riskEl.className = 'q-v text-red'; }
+
+        document.getElementById('quantRegime').textContent = edgeScore >= 65 ? 'EDGE ACCUMULATION' : edgeScore >= 45 ? 'SELECTIVE' : 'DEFENSIVE';
+        document.getElementById('fairValue').textContent = fmtNum(fairValue);
+        document.getElementById('stopLevel').textContent = fmtNum(stopPrice);
+
+        const pe = m.peBasicExclExtraTTM;
+        const valNote = typeof pe === 'number'
+          ? (pe < 16 ? 'Valuasi relatif diskon (P/E rendah).' : pe > 32 ? 'Valuasi premium (P/E tinggi).' : 'Valuasi moderat.')
+          : 'P/E belum tersedia.';
+        document.getElementById('analysisText').textContent =
+          `Edge Score ${edgeScore}/100, posisi 52W ${pos52.toFixed(0)}%, estimasi Margin of Safety ${mos >= 0 ? '+' : ''}${mos.toFixed(1)}% vs anchor 18x EPS. ${valNote}`;
+      }
+
+      window.recalcSizer = function () {
+        const cap = parseFloat(document.getElementById('capInput').value) || 0;
+        const riskPct = parseFloat(document.getElementById('riskInput').value) || 0;
+        const stopPct = Math.max(0.5, parseFloat(document.getElementById('stopPctInput').value) || 5);
+        const maxRisk = cap * (riskPct / 100);
+        const price = lastQuote?.c || 0;
+        const notional = maxRisk / (stopPct / 100);
+        const shares = price > 0 ? notional / price : 0;
+
+        document.getElementById('sizerRiskUsd').textContent = `$${maxRisk.toFixed(2)}`;
+        document.getElementById('sizerNotional').textContent = `$${notional.toFixed(2)}`;
+        document.getElementById('sizerShares').textContent = `${shares.toFixed(2)} SHS`;
+      };
+
+      function updateNews(newsList) {
+        const container = document.getElementById('newsContainer');
+        if (!newsList.length) {
+          container.innerHTML = '<div style="padding:14px; color:var(--text-muted); font-family:var(--font-mono); font-size:0.66rem;">Tidak ada berita terbaru.</div>';
+          return;
+        }
+        container.innerHTML = newsList.slice(0, 6).map(item => {
+          const dt = new Date((item.datetime || 0) * 1000).toLocaleDateString('id-ID');
+          return `
+            <div class="news-item" onclick="window.open('${item.url}', '_blank', 'noopener')">
+              <div class="news-headline">${item.headline || ''}</div>
+              <div class="news-meta"><span>${item.source || 'WIRE'}</span><span>${dt}</span></div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      window.copyBrief = function () {
+        if (!canRunDesk()) return toast('Akses preview terkunci.');
+        if (!lastQuote) return;
+        const txt = [
+          `MARGIN SAFETY CAPITAL — ${currentSymbol}`,
+          `Price: ${fmtNum(lastQuote.c)} (${lastQuote.dp >= 0 ? '+' : ''}${fmtNum(lastQuote.dp)}%)`,
+          `Edge: ${document.getElementById('qEdge').textContent} | MoS: ${document.getElementById('qMos').textContent}`,
+          `Fair Value Est: ${document.getElementById('fairValue').textContent} | Stop: ${document.getElementById('stopLevel').textContent}`
+        ].join('\n');
+        navigator.clipboard?.writeText(txt);
+        toast('Ringkasan kuantitatif disalin.');
+      };
+
+      function loadTradingView(symbol, interval) {
+        if (!canRunDesk()) return;
+        const el = document.getElementById('tv_chart_container');
+        el.innerHTML = '';
+        if (typeof TradingView === 'undefined') return;
+        new TradingView.widget({
+          autosize: true,
+          symbol: symbol,
+          interval: interval || 'D',
+          timezone: 'Etc/UTC',
+          theme: 'dark',
+          style: '1',
+          locale: 'en',
+          enable_publishing: false,
+          save_image: false,
+          container_id: 'tv_chart_container',
+          backgroundColor: '#000000',
+          gridLineColor: '#15181e',
+          overrides: {
+            'paneProperties.background': '#000000',
+            'mainSeriesProperties.candleStyle.wickUpColor': '#18b877',
+            'mainSeriesProperties.candleStyle.wickDownColor': '#d9485f',
+            'mainSeriesProperties.candleStyle.upColor': '#000000',
+            'mainSeriesProperties.candleStyle.downColor': '#d9485f',
+            'mainSeriesProperties.candleStyle.borderUpColor': '#18b877',
+            'mainSeriesProperties.candleStyle.borderDownColor': '#d9485f'
+          }
+        });
+      }
+
+      /* Firebase API + Strict Portal Guard */
+      const FIREBASE_CONFIG = {
+        apiKey: 'AIzaSyAXOUTVqMsg8Hr2VvS3pLlJurlCNSCjTUw',
+        authDomain: 'webid-fda32.firebaseapp.com',
+        databaseURL: 'https://webid-fda32-default-rtdb.firebaseio.com',
+        projectId: 'webid-fda32',
+        storageBucket: 'webid-fda32.firebasestorage.app',
+        messagingSenderId: '734292003802',
+        appId: '1:734292003802:web:cacccdaa24824004be0ee3',
+        measurementId: 'G-W21TCL66NK'
+      };
+      const COLLECTION_NAME = 'access_messages';
+      const ACCESS_FLAG_KEY = 'msc_access_granted';
+      const ACCESS_UID_KEY = 'msc_verified_uid';
+      const ACCESS_CODE_KEY = 'msc_access_code';
+      const ACCESS_EXPIRES_KEY = 'msc_access_expires';
+      const SESSION_PREVIEW_KEY = 'msc_portal_preview';
+
+      const gateEl = document.getElementById('msc-gate');
+      const gateMsgEl = document.getElementById('mscGateMsg');
+      const portalUserEl = document.getElementById('portalUser');
+      const portalExpiryEl = document.getElementById('portalExpiry');
+
+      function readSession(k) { try { return window.sessionStorage.getItem(k); } catch (_) { return null; } }
+      function writeSession(k, v) { try { if (v === null) window.sessionStorage.removeItem(k); else window.sessionStorage.setItem(k, v); } catch (_) {} }
+      function clearSession() {
+        writeSession(ACCESS_FLAG_KEY, null);
+        writeSession(ACCESS_UID_KEY, null);
+        writeSession(ACCESS_CODE_KEY, null);
+        writeSession(ACCESS_EXPIRES_KEY, null);
+        writeSession(SESSION_PREVIEW_KEY, null);
+      }
+
+      function lockDesk(msg, previewMode) {
+        isAuthorized = false;
+        isPreviewOnly = Boolean(previewMode);
+        document.getElementById('tv_chart_container').innerHTML = '';
+        document.getElementById('marketStatus').textContent = previewMode ? 'PREVIEW' : 'LOCKED';
+        document.getElementById('trendPill').className = 'pill pill-neutral';
+        document.getElementById('trendPill').textContent = previewMode ? 'PREVIEW' : 'LOCKED';
+        applyDeskLockState();
+        gateMsgEl.textContent = msg;
+        gateEl.classList.add('open');
+      }
+
+      function unlockDesk() {
+        isAuthorized = false;
+        isPreviewOnly = false;
+        writeSession(SESSION_PREVIEW_KEY, null);
+        isAuthorized = true;
+        document.getElementById('marketStatus').textContent = 'LIVE';
+        applyDeskLockState();
+        gateEl.classList.remove('open');
+      }
+
+      document.getElementById('mscPreviewBtn').addEventListener('click', function () {
+        writeSession(SESSION_PREVIEW_KEY, '1');
+        portalUserEl.textContent = 'SESSION: PREVIEW (LOCKED)';
+        portalExpiryEl.textContent = 'READ-ONLY';
+        lockDesk('Mode preview aktif: semua eksekusi Stock Desk tetap dikunci. Masuk & verifikasi kode di portal untuk membuka.', true);
+      });
+
+      const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
+      const auth = firebase.auth(app);
+      const db = firebase.firestore(app);
+      let unsubAccess = null;
+      let expiryTimer = null;
+      let bootedDesk = false;
+
+      function startExpiryWatch(expiresMs) {
+        if (expiryTimer) clearInterval(expiryTimer);
+        if (!expiresMs) { portalExpiryEl.textContent = 'ACTIVE'; return; }
+        const tick = () => {
+          const diff = Number(expiresMs) - Date.now();
+          if (diff <= 0) {
+            portalExpiryEl.textContent = 'EXPIRED';
+            clearSession();
+            lockDesk('Kode akses telah kedaluwarsa.', false);
+            return;
+          }
+          const h = Math.floor(diff / 3600000);
+          const m = Math.floor((diff % 3600000) / 60000);
+          portalExpiryEl.textContent = `${h}h ${m}m`;
+        };
+        tick();
+        expiryTimer = setInterval(tick, 15000);
+      }
+
+      auth.onAuthStateChanged(function (user) {
+        if (unsubAccess) { unsubAccess(); unsubAccess = null; }
+        if (expiryTimer) { clearInterval(expiryTimer); expiryTimer = null; }
+
+        if (!user) {
+          portalUserEl.textContent = 'SESSION: LOCKED';
+          portalExpiryEl.textContent = '—';
+          return lockDesk('Sesi belum login. Masuk melalui portal untuk membuka Stock Desk.', false);
+        }
+
+        portalUserEl.textContent = (user.email || user.uid).slice(0, 22);
+        const granted = readSession(ACCESS_FLAG_KEY) === 'true';
+        const uidOk = readSession(ACCESS_UID_KEY) === user.uid;
+        const code = (readSession(ACCESS_CODE_KEY) || '').trim().toUpperCase();
+
+        if (!granted || !uidOk || !code) {
+          return lockDesk('Kode akses belum terverifikasi untuk akun ini.', false);
+        }
+
+        unsubAccess = db.collection(COLLECTION_NAME)
+          .where('recipientUid', 'in', [user.uid, 'ALL'])
+          .onSnapshot(function (snap) {
+            let matched = null;
+            snap.forEach(function (doc) {
+              const d = doc.data() || {};
+              if (String(d.code || '').trim().toUpperCase() === code) matched = d;
+            });
+
+            if (!matched || matched.status === 'suspended' || matched.status === 'revoked' || matched.suspended === true || matched.active === false) {
+              clearSession();
+              return lockDesk('Akses tidak aktif atau di-suspend oleh admin.', false);
+            }
+            if (matched.expiresAtMs && Date.now() >= Number(matched.expiresAtMs)) {
+              clearSession();
+              return lockDesk('Kode akses sudah kedaluwarsa.', false);
+            }
+
+            if (matched.expiresAtMs) writeSession(ACCESS_EXPIRES_KEY, String(matched.expiresAtMs));
+            startExpiryWatch(matched.expiresAtMs || 0);
+            unlockDesk();
+            if (!bootedDesk) {
+              bootedDesk = true;
+              analyzeStock(false);
+            }
+          }, function () {
+            lockDesk('Gagal memverifikasi status kode di Firestore.', false);
+          });
+      });
+
+      document.getElementById('portalLogoutBtn').addEventListener('click', function () {
+        if (unsubAccess) { unsubAccess(); unsubAccess = null; }
+        if (expiryTimer) { clearInterval(expiryTimer); expiryTimer = null; }
+        clearSession();
+        lockDesk('Sesi telah di-logout.', false);
+        auth.signOut().finally(function () { window.location.href = '../index.html'; });
+      });
+
+      mountChips();
+      renderWatchlist();
+      lockDesk('Memverifikasi sesi portal...', false);
+    })();
+  </script>
+</body>
+</html>
