@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Margin Safety Capital — Private Desk</title>
+    <meta name="robots" content="noindex, nofollow">
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <meta name="description" content="Margin Safety Capital private desk terminal">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="/logo.png" type="image/png">
+
+    <style>
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #070707;
+            --bg-tertiary: #0d0d0d;
+            --bg-elevated: #121212;
+            --surface-1: rgba(255, 255, 255, 0.03);
+            --surface-2: rgba(255, 255, 255, 0.06);
+            --surface-3: rgba(255, 255, 255, 0.1);
+
+            --border-subtle: #141414;
+            --border-medium: #222222;
+            --border-strong: #343434;
+
+            --text-primary: #f8fafc;
+            --text-secondary: #a3a3a3;
+            --text-tertiary: #666666;
+
+            --danger: #f43f5e;
+            --warning: #d4d4d8;
+
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-prose: 'EB Garamond', Georgia, serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+            --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.65);
+            --shadow-xl: 0 24px 60px rgba(0, 0, 0, 0.82);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-prose);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            font-size: 17px;
+            line-height: 1.65;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Splash */
+        .splash-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-primary);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+        .splash-screen.hidden { opacity: 0; visibility: hidden; }
+
+        .splash-mark {
+            width: 56px;
+            height: 56px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 26px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .splash-title {
+            font-family: var(--font-display);
+            font-size: 20px;
+            letter-spacing: 0.04em;
+            color: var(--text-primary);
+            text-align: center;
+        }
+        .splash-subtitle {
+            font-family: var(--font-sans);
+            font-size: 10.5px;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            text-align: center;
+        }
+        .splash-bar {
+            width: 160px;
+            height: 1px;
+            background: var(--border-medium);
+            overflow: hidden;
+            margin-top: 6px;
+        }
+        .splash-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--text-primary);
+            transition: width 0.25s ease;
+        }
+
+        /* Header */
+        header {
+            position: relative;
+            z-index: 100;
+            height: 60px;
+            padding: 0 22px;
+            background: rgba(0, 0, 0, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            opacity: 0;
+            transform: translateY(-8px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        body.loaded header { opacity: 1; transform: translateY(0); }
+
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .brand-info { display: flex; align-items: center; gap: 10px; }
+        .brand-info h1 {
+            font-family: var(--font-sans);
+            font-size: 10.5px;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .ttl-badge {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 9px;
+            border: 1px solid var(--border-medium);
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 0.08em;
+            white-space: nowrap;
+        }
+        .ttl-badge.active { display: inline-flex; }
+        .ttl-badge.warning { border-color: var(--warning); color: var(--text-primary); }
+        .ttl-badge.expired { border-color: var(--danger); color: #fecdd3; }
+
+        .header-actions { display: flex; align-items: center; gap: 8px; }
+
+        .btn-nav,
+        .btn-new-chat {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 12px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-medium);
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+        }
+        .btn-nav:hover,
+        .btn-new-chat:hover {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border-color: var(--border-strong);
+        }
+        .btn-new-chat.confirming {
+            border-color: var(--danger);
+            color: #fecdd3;
+        }
+
+        .btn-google-login {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            background: var(--text-primary);
+            border: 1px solid var(--text-primary);
+            color: var(--bg-primary);
+            font-family: var(--font-sans);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+        .btn-google-login:hover { opacity: 0.88; }
+        .btn-google-login svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+        .user-profile-wrapper { position: relative; }
+        .user-avatar-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-elevated);
+            cursor: pointer;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .user-avatar-btn .fallback-initial {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-primary);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            width: 240px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-strong);
+            padding: 8px;
+            box-shadow: var(--shadow-xl);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-6px);
+            transition: all 0.2s ease;
+            z-index: 1000;
+        }
+        .profile-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-header { padding: 8px 10px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 4px; }
+        .dropdown-name { font-family: var(--font-prose); font-size: 16px; color: var(--text-primary); }
+        .dropdown-email { font-family: var(--font-sans); font-size: 10.5px; color: var(--text-tertiary); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; }
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 10px;
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+            font-size: 10.5px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+        }
+        .dropdown-item:hover { background: var(--surface-2); color: var(--text-primary); }
+        .dropdown-item.danger { color: var(--danger); }
+
+        /* Chat Container */
+        #chat-container {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 22px 150px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            max-width: 780px;
+            width: 100%;
+            margin: 0 auto;
+            opacity: 0;
+            transition: opacity 0.45s ease 0.1s;
+        }
+        body.loaded #chat-container { opacity: 1; }
+        #chat-container::-webkit-scrollbar { width: 4px; }
+        #chat-container::-webkit-scrollbar-thumb { background: var(--border-medium); }
+
+        .empty-state-welcome {
+            margin: auto 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 12px 8px 20px;
+        }
+
+        .hero-mark {
+            width: 64px;
+            height: 64px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 14px;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.7rem, 4vw, 2.5rem);
+            font-weight: 400;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            margin-bottom: 6px;
+        }
+        .hero-subtitle {
+            font-family: var(--font-sans);
+            font-size: 10.5px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+        }
+
+        /* Auth Lock Modal */
+        .auth-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.22s ease, visibility 0.22s ease;
+        }
+        .auth-modal-backdrop.open { opacity: 1; visibility: visible; }
+        .auth-modal-card {
+            width: 100%;
+            max-width: 380px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-strong);
+            padding: 26px 22px 22px;
+            text-align: center;
+            position: relative;
+            box-shadow: var(--shadow-xl);
+        }
+        .modal-close-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 28px;
+            height: 28px;
+            border: 1px solid var(--border-medium);
+            background: var(--bg-primary);
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+        .modal-title { font-family: var(--font-display); font-size: 22px; margin-bottom: 8px; }
+        .modal-desc { font-size: 15.5px; color: var(--text-secondary); margin-bottom: 18px; }
+        .btn-modal-google {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 11px 16px;
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            border: none;
+            font-family: var(--font-sans);
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .btn-modal-google svg { width: 16px; height: 16px; }
+
+        /* Portal Guard Gate */
+        .gate-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-primary);
+            z-index: 500;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .gate-overlay.active { display: flex; }
+        .gate-box {
+            width: 100%;
+            max-width: 390px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-secondary);
+            padding: 28px 24px;
+            text-align: center;
+        }
+        .gate-label {
+            font-family: var(--font-sans);
+            font-size: 9px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            margin-bottom: 10px;
+        }
+        .gate-title { font-family: var(--font-display); font-size: 24px; margin-bottom: 10px; }
+        .gate-msg { font-size: 16px; color: var(--text-secondary); margin-bottom: 20px; }
+        .gate-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+        /* Messages */
+        .message { display: flex; gap: 14px; width: 100%; }
+        .message.user { justify-content: flex-end; }
+        .message.user .user-bubble {
+            max-width: 78%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-medium);
+            color: var(--text-secondary);
+            padding: 11px 16px;
+            font-size: 16.5px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .message.ai { align-items: flex-start; }
+        .ai-avatar {
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 14px;
+            font-weight: 600;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .ai-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+        .ai-header-line {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-sans);
+            font-size: 9.5px;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+        }
+        .ai-header-line span.time { font-family: var(--font-mono); color: var(--text-tertiary); }
+
+        .ai-markdown { color: var(--text-primary); font-size: 17px; line-height: 1.72; word-break: break-word; }
+        .ai-markdown p { margin: 0 0 10px 0; }
+        .ai-markdown p:last-child { margin-bottom: 0; }
+        .ai-markdown pre {
+            margin: 12px 0;
+            padding: 12px 14px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-medium);
+            overflow-x: auto;
+            font-family: var(--font-mono);
+            font-size: 13px;
+        }
+        .ai-markdown code {
+            font-family: var(--font-mono);
+            background: var(--surface-2);
+            padding: 1px 5px;
+            font-size: 0.85em;
+        }
+        .ai-markdown pre code { background: transparent; padding: 0; }
+        .ai-markdown table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-family: var(--font-sans);
+            font-size: 12px;
+            border: 1px solid var(--border-medium);
+            display: block;
+            overflow-x: auto;
+        }
+        .ai-markdown th, .ai-markdown td {
+            padding: 7px 9px;
+            border-bottom: 1px solid var(--border-subtle);
+            text-align: left;
+            white-space: nowrap;
+        }
+        .ai-markdown th {
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            font-size: 9.5px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .ai-toolbar { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+        .toolbar-btn {
+            background: transparent;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-tertiary);
+            padding: 4px 9px;
+            font-family: var(--font-sans);
+            font-size: 9.5px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .toolbar-btn:hover { border-color: var(--border-strong); color: var(--text-primary); }
+
+        .thinking-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-tertiary);
+            font-family: var(--font-sans);
+            font-size: 11px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+        .pulse-dots { display: inline-flex; gap: 4px; }
+        .pulse-dots span {
+            width: 5px;
+            height: 5px;
+            background: var(--text-secondary);
+            animation: dotWave 1.1s infinite ease-in-out;
+        }
+        .pulse-dots span:nth-child(2) { animation-delay: 0.15s; }
+        .pulse-dots span:nth-child(3) { animation-delay: 0.3s; }
+        @keyframes dotWave {
+            0%, 80%, 100% { opacity: 0.25; }
+            40% { opacity: 1; }
+        }
+
+        .typewriter-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background: var(--text-primary);
+            margin-left: 2px;
+            vertical-align: text-bottom;
+            animation: blinkCursor 0.8s step-end infinite;
+        }
+        @keyframes blinkCursor { 50% { opacity: 0; } }
+
+        .scroll-bottom-btn {
+            position: fixed;
+            bottom: 108px;
+            right: 24px;
+            z-index: 85;
+            width: 34px;
+            height: 34px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        .scroll-bottom-btn.visible { opacity: 1; pointer-events: auto; }
+
+        /* Composer */
+        .composer-area {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 12px 20px 18px;
+            background: linear-gradient(to top, var(--bg-primary) 78%, transparent);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 90;
+            pointer-events: none;
+        }
+        .composer-container { width: 100%; max-width: 780px; pointer-events: auto; }
+
+        .composer-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-medium);
+            padding: 7px 9px 7px 14px;
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            box-shadow: var(--shadow-xl);
+            transition: border-color 0.2s ease;
+        }
+        .composer-box:focus-within { border-color: var(--text-primary); }
+        .composer-box.locked-state { border-color: var(--border-subtle); cursor: pointer; }
+
+        #prompt {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            font-family: var(--font-prose);
+            font-size: 17px;
+            line-height: 1.5;
+            padding: 6px 4px;
+            outline: none;
+            resize: none;
+            max-height: 150px;
+            min-height: 36px;
+            overflow-y: auto;
+        }
+        #prompt::placeholder { color: var(--text-tertiary); }
+
+        #send-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--border-strong);
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        #send-btn:disabled {
+            background: var(--bg-primary);
+            color: var(--text-tertiary);
+            cursor: not-allowed;
+        }
+        #send-btn.auth-lock-btn {
+            background: var(--bg-primary);
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 680px) {
+            header { padding: 0 14px; }
+            .btn-nav span, .btn-new-chat span { display: none; }
+            .message.user .user-bubble { max-width: 88%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="splash-screen" id="splash">
+        <div class="splash-mark">M</div>
+        <div>
+            <div class="splash-title">Margin Safety Capital</div>
+            <div class="splash-subtitle" id="typing-text">Memverifikasi Sesi</div>
+        </div>
+        <div class="splash-bar"><div class="splash-bar-fill" id="splash-bar-fill"></div></div>
+    </div>
+
+    <div class="gate-overlay" id="gateOverlay" aria-live="polite">
+        <div class="gate-box">
+            <p class="gate-label">ACCESS CONTROL</p>
+            <h2 class="gate-title">Margin Safety Capital</h2>
+            <p class="gate-msg" id="gateMessage">Sesi belum terverifikasi. Masuk melalui halaman akses utama.</p>
+            <div class="gate-actions">
+                <button type="button" class="btn-google-login" id="gateLoginBtn" onclick="loginWithGoogle()">Login Google</button>
+                <a href="../portal.html" class="btn-nav">Portal Akses</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-modal-backdrop" id="auth-lock-modal" onclick="closeAuthModalOnBackdrop(event)">
+        <div class="auth-modal-card">
+            <button class="modal-close-btn" onclick="closeAuthModal()" title="Tutup">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="modal-title">Akses Privat</h3>
+            <p class="modal-desc">Masuk dengan akun Google untuk melanjutkan sesi.</p>
+            <button class="btn-modal-google" onclick="loginWithGoogle()">
+                <svg viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                <span>Login Google</span>
+            </button>
+        </div>
+    </div>
+
+    <header>
+        <div class="brand">
+            <div class="logo-icon">M</div>
+            <div class="brand-info">
+                <h1>Margin Safety Capital</h1>
+                <div class="ttl-badge" id="access-ttl-badge" title="Sisa durasi kode akses">
+                    <i class="fa-regular fa-clock"></i>
+                    <span id="access-ttl-text">--</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <a href="../portal.html" class="btn-nav">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Portal</span>
+            </a>
+
+            <button class="btn-new-chat" id="reset-btn" onclick="handleReset()" title="Reset">
+                <i class="fa-solid fa-rotate-left"></i>
+                <span id="reset-text">Reset</span>
+            </button>
+
+            <div id="auth-section"></div>
+        </div>
+    </header>
+
+    <div id="chat-container"></div>
+
+    <button class="scroll-bottom-btn" id="scroll-bottom-btn" onclick="scrollToBottom()" title="Ke bawah">
+        <i class="fa-solid fa-arrow-down"></i>
+    </button>
+
+    <div class="composer-area">
+        <div class="composer-container">
+            <div class="composer-box locked-state" id="composer-box" onclick="handleLockedComposerClick()">
+                <textarea id="prompt" rows="1" placeholder="Masuk untuk memulai sesi..." disabled autocomplete="off"></textarea>
+                <button id="send-btn" class="auth-lock-btn" onclick="handleSendClick(event)" title="Kirim">
+                    <i class="fa-solid fa-lock" id="send-btn-icon"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <script>
+        (function () {
+            'use strict';
+
+            var firebaseConfig = {
+                apiKey: 'AIzaSyAXOUTVqMsg8Hr2VvS3pLlJurlCNSCjTUw',
+                authDomain: 'webid-fda32.firebaseapp.com',
+                databaseURL: 'https://webid-fda32-default-rtdb.firebaseio.com',
+                projectId: 'webid-fda32',
+                storageBucket: 'webid-fda32.firebasestorage.app',
+                messagingSenderId: '734292003802',
+                appId: '1:734292003802:web:cacccdaa24824004be0ee3',
+                measurementId: 'G-W21TCL66NK'
+            };
+
+            var COLLECTION_NAME = 'access_messages';
+            var SESSION_GRANT_KEY = 'msc_access_granted';
+            var SESSION_UID_KEY = 'msc_verified_uid';
+            var SESSION_PREVIEW_KEY = 'msc_portal_preview';
+            var SESSION_EXPIRES_KEY = 'msc_access_expires_at';
+            var SESSION_DURATION_KEY = 'msc_access_duration_key';
+
+            var ACCESS_DURATIONS = {
+                '1h':  { label: '1 Jam',   ms: 1 * 60 * 60 * 1000 },
+                '3h':  { label: '3 Jam',   ms: 3 * 60 * 60 * 1000 },
+                '4h':  { label: '4 Jam',   ms: 4 * 60 * 60 * 1000 },
+                '10h': { label: '10 Jam',  ms: 10 * 60 * 60 * 1000 },
+                '1d':  { label: '1 Hari',  ms: 24 * 60 * 60 * 1000 },
+                '7d':  { label: '7 Hari',  ms: 7 * 24 * 60 * 60 * 1000 },
+                '30d': { label: '1 Bulan', ms: 30 * 24 * 60 * 60 * 1000 }
+            };
+
+            var BINANCE_BASE = 'https://api.binance.com/api/v3';
+            var ALL_TIMEFRAMES = ['M1', 'M2', 'M3', 'M5', 'M15', 'M30', 'M45', 'H1', 'H2', 'H4', 'D1'];
+
+            var TF_SPEC = {
+                M1:  { base: '1m',  group: 1, weight: 0.45, label: 'native 1m' },
+                M2:  { base: '1m',  group: 2, weight: 0.55, label: 'synth 2x1m' },
+                M3:  { base: '3m',  group: 1, weight: 0.65, label: 'native 3m' },
+                M5:  { base: '5m',  group: 1, weight: 0.80, label: 'native 5m' },
+                M15: { base: '15m', group: 1, weight: 1.00, label: 'native 15m' },
+                M30: { base: '30m', group: 1, weight: 1.15, label: 'native 30m' },
+                M45: { base: '15m', group: 3, weight: 1.25, label: 'synth 3x15m' },
+                H1:  { base: '1h',  group: 1, weight: 1.45, label: 'native 1h' },
+                H2:  { base: '1h',  group: 2, weight: 1.60, label: 'synth 2x1h' },
+                H4:  { base: '4h',  group: 1, weight: 1.95, label: 'native 4h' },
+                D1:  { base: '1d',  group: 1, weight: 2.30, label: 'native 1d' }
+            };
+
+            var app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
+            var db = firebase.database(app);
+            var auth = firebase.auth(app);
+            var firestore = firebase.firestore(app);
+            var googleProvider = new firebase.auth.GoogleAuthProvider();
+            googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+            var currentUser = null;
+            var authInitialized = false;
+            var sessionAuthorized = false;
+            var activeExpiresAtMs = null;
+            var activeDurationKey = null;
+            var serverTimeOffsetMs = 0;
+            var expiryTimerId = null;
+            var SYSTEM_PROMPT = '';
+            var messageHistory = [];
+            var isGenerating = false;
+            var resetConfirmTimeout = null;
+            var resetConfirmState = false;
+            var klineCache = new Map();
+            var CACHE_TTL_MS = 12000;
+
+            var gateOverlay = document.getElementById('gateOverlay');
+            var gateMessage = document.getElementById('gateMessage');
+            var chatContainer = document.getElementById('chat-container');
+            var promptInput = document.getElementById('prompt');
+            var sendBtn = document.getElementById('send-btn');
+            var scrollBottomBtn = document.getElementById('scroll-bottom-btn');
+            var ttlBadge = document.getElementById('access-ttl-badge');
+            var ttlText = document.getElementById('access-ttl-text');
+
+            function readSession(key) {
+                try { return window.sessionStorage.getItem(key); } catch (_) { return null; }
+            }
+            function writeSession(key, val) {
+                try {
+                    if (val === null) window.sessionStorage.removeItem(key);
+                    else window.sessionStorage.setItem(key, val);
+                } catch (_) {}
+            }
+            function clearSession() {
+                writeSession(SESSION_GRANT_KEY, null);
+                writeSession(SESSION_UID_KEY, null);
+                writeSession(SESSION_PREVIEW_KEY, null);
+                writeSession(SESSION_EXPIRES_KEY, null);
+                writeSession(SESSION_DURATION_KEY, null);
+                activeExpiresAtMs = null;
+                activeDurationKey = null;
+                renderExpiryBadge();
+            }
+
+            function nowServerMs() {
+                return Date.now() + serverTimeOffsetMs;
+            }
+
+            function toMs(val) {
+                if (!val) return null;
+                if (typeof val === 'number') return val;
+                if (typeof val.toMillis === 'function') return val.toMillis();
+                if (typeof val.seconds === 'number') return val.seconds * 1000;
+                var parsed = Date.parse(val);
+                return isNaN(parsed) ? null : parsed;
+            }
+
+            function formatRemaining(expiresAtMs) {
+                var diff = expiresAtMs - nowServerMs();
+                if (diff <= 0) return 'Expired';
+                var totalSec = Math.floor(diff / 1000);
+                var days = Math.floor(totalSec / 86400);
+                var hours = Math.floor((totalSec % 86400) / 3600);
+                var mins = Math.floor((totalSec % 3600) / 60);
+                var secs = totalSec % 60;
+                if (days > 0) return days + 'h ' + hours + 'j';
+                if (hours > 0) return hours + 'j ' + mins + 'm';
+                if (mins > 0) return mins + 'm ' + secs + 'd';
+                return secs + 'd';
+            }
+
+            function setAccessExpiry(expiresAtMs, durationKey) {
+                var parsed = toMs(expiresAtMs);
+                if (!parsed) return;
+                activeExpiresAtMs = parsed;
+                activeDurationKey = durationKey || activeDurationKey || null;
+                writeSession(SESSION_EXPIRES_KEY, String(parsed));
+                if (activeDurationKey) writeSession(SESSION_DURATION_KEY, activeDurationKey);
+                renderExpiryBadge();
+            }
+
+            function renderExpiryBadge() {
+                if (!activeExpiresAtMs || (!currentUser && !sessionAuthorized)) {
+                    ttlBadge.className = 'ttl-badge';
+                    ttlText.textContent = '--';
+                    return;
+                }
+                var diff = activeExpiresAtMs - nowServerMs();
+                var label = activeDurationKey && ACCESS_DURATIONS[activeDurationKey]
+                    ? ACCESS_DURATIONS[activeDurationKey].label + ' · '
+                    : '';
+                if (diff <= 0) {
+                    ttlBadge.className = 'ttl-badge active expired';
+                    ttlText.textContent = 'Expired';
+                    return;
+                }
+                ttlBadge.className = diff <= 15 * 60 * 1000 ? 'ttl-badge active warning' : 'ttl-badge active';
+                ttlText.textContent = label + formatRemaining(activeExpiresAtMs);
+            }
+
+            function expireAccessSession() {
+                clearSession();
+                showGate('Masa aktif kode akses telah berakhir. Minta atau redeem ulang kode akses di Portal.');
+                showWelcomeMessage();
+            }
+
+            function startExpiryWatcher() {
+                if (expiryTimerId) clearInterval(expiryTimerId);
+                expiryTimerId = setInterval(function () {
+                    renderExpiryBadge();
+                    if (activeExpiresAtMs && (currentUser || sessionAuthorized) && nowServerMs() >= activeExpiresAtMs) {
+                        expireAccessSession();
+                    }
+                }, 1000);
+            }
+
+            db.ref('.info/serverTimeOffset').on('value', function (snap) {
+                var offset = snap.val();
+                if (typeof offset === 'number' && !isNaN(offset)) {
+                    serverTimeOffsetMs = offset;
+                    renderExpiryBadge();
+                }
+            }, function () {});
+
+            function showGate(msg) {
+                sessionAuthorized = false;
+                gateMessage.textContent = msg || 'Sesi belum terverifikasi. Masuk melalui halaman akses utama.';
+                gateOverlay.classList.add('active');
+                updateSessionUI();
+            }
+
+            function hideGate() {
+                sessionAuthorized = true;
+                gateOverlay.classList.remove('active');
+                renderExpiryBadge();
+                updateSessionUI();
+            }
+
+            window.showAuthLockAlert = function () {
+                if (activeExpiresAtMs && nowServerMs() >= activeExpiresAtMs) {
+                    expireAccessSession();
+                    return;
+                }
+                document.getElementById('auth-lock-modal').classList.add('open');
+            };
+            window.closeAuthModal = function () {
+                document.getElementById('auth-lock-modal').classList.remove('open');
+            };
+            window.closeAuthModalOnBackdrop = function (e) {
+                if (e.target.id === 'auth-lock-modal') window.closeAuthModal();
+            };
+            window.handleLockedComposerClick = function () {
+                if (!currentUser && !sessionAuthorized) window.showAuthLockAlert();
+            };
+            window.handleSendClick = function (e) {
+                if (e) e.stopPropagation();
+                if (!currentUser && !sessionAuthorized) {
+                    window.showAuthLockAlert();
+                    return;
+                }
+                sendMessage();
+            };
+
+            function updateSessionUI() {
+                var composerBox = document.getElementById('composer-box');
+                var sendBtnIcon = document.getElementById('send-btn-icon');
+                var expired = activeExpiresAtMs ? nowServerMs() >= activeExpiresAtMs : false;
+                var ready = Boolean((currentUser || sessionAuthorized) && !expired);
+
+                if (!ready) {
+                    composerBox.classList.add('locked-state');
+                    promptInput.disabled = true;
+                    promptInput.placeholder = expired ? 'Kode akses expired. Redeem ulang di Portal...' : 'Masuk untuk memulai sesi...';
+                    sendBtn.disabled = false;
+                    sendBtn.classList.add('auth-lock-btn');
+                    sendBtnIcon.className = 'fa-solid fa-lock';
+                    return;
+                }
+
+                composerBox.classList.remove('locked-state');
+                sendBtn.classList.remove('auth-lock-btn');
+                sendBtnIcon.className = 'fa-solid fa-arrow-up';
+                if (!isGenerating) {
+                    promptInput.disabled = false;
+                    sendBtn.disabled = false;
+                    promptInput.placeholder = 'Tanya koin, screener, atau signal Binance (M1–D1)...';
+                }
+            }
+
+            window.handleReset = function () {
+                if (!currentUser && !sessionAuthorized) {
+                    window.showAuthLockAlert();
+                    return;
+                }
+                var btn = document.getElementById('reset-btn');
+                var text = document.getElementById('reset-text');
+                if (!resetConfirmState) {
+                    resetConfirmState = true;
+                    btn.classList.add('confirming');
+                    text.textContent = 'Yakin';
+                    resetConfirmTimeout = setTimeout(function () {
+                        resetConfirmState = false;
+                        btn.classList.remove('confirming');
+                        text.textContent = 'Reset';
+                    }, 3000);
+                } else {
+                    clearTimeout(resetConfirmTimeout);
+                    resetConfirmState = false;
+                    btn.classList.remove('confirming');
+                    text.textContent = 'Reset';
+                    clearChat();
+                }
+            };
+
+            window.loginWithGoogle = async function () {
+                try {
+                    var cred = await auth.signInWithPopup(googleProvider);
+                    if (cred && cred.user) {
+                        writeSession(SESSION_GRANT_KEY, '1');
+                        writeSession(SESSION_UID_KEY, cred.user.uid);
+                        writeSession(SESSION_PREVIEW_KEY, null);
+                    }
+                    window.closeAuthModal();
+                    syncAuthGate(cred && cred.user ? cred.user : auth.currentUser);
+                } catch (error) {
+                    if (error.code !== 'auth/popup-closed-by-user') {
+                        alert('Login gagal: ' + error.message);
+                    }
+                }
+            };
+
+            window.logoutUser = async function () {
+                clearSession();
+                try {
+                    await auth.signOut();
+                    window.closeProfileDropdown();
+                    messageHistory = SYSTEM_PROMPT ? [{ role: 'system', content: SYSTEM_PROMPT }] : [];
+                } catch (error) {
+                    console.error('Logout error:', error);
+                }
+                window.location.replace('../index.html');
+            };
+
+            window.closeProfileDropdown = function () {
+                var dropdown = document.getElementById('profile-dropdown');
+                if (dropdown) dropdown.classList.remove('active');
+            };
+            window.toggleProfileDropdown = function (e) {
+                e.stopPropagation();
+                var dropdown = document.getElementById('profile-dropdown');
+                if (dropdown) dropdown.classList.toggle('active');
+            };
+
+            document.addEventListener('click', function (e) {
+                var wrapper = document.querySelector('.user-profile-wrapper');
+                if (wrapper && !wrapper.contains(e.target)) window.closeProfileDropdown();
+            });
+
+            async function verifyUserAccessExpiry(user) {
+                var cachedExp = toMs(readSession(SESSION_EXPIRES_KEY));
+                var cachedDur = readSession(SESSION_DURATION_KEY);
+                if (cachedExp) setAccessExpiry(cachedExp, cachedDur);
+
+                var rtdbSnap = await db.ref('users/' + user.uid + '/access').get().catch(function () { return null; });
+                if (rtdbSnap && rtdbSnap.exists()) {
+                    var rt = rtdbSnap.val() || {};
+                    var rtExp = toMs(rt.expiresAt || rt.expiresAtMs);
+                    if (rtExp) {
+                        setAccessExpiry(rtExp, rt.durationKey);
+                        if (nowServerMs() >= rtExp) return { valid: false, reason: 'Masa aktif kode akses telah berakhir.' };
+                        return { valid: true };
+                    }
+                }
+
+                var msgSnap = await firestore.collection(COLLECTION_NAME)
+                    .where('recipientUid', 'in', [user.uid, 'ALL'])
+                    .limit(10)
+                    .get();
+
+                var bestExp = null;
+                var bestDur = null;
+                msgSnap.forEach(function (doc) {
+                    var d = doc.data() || {};
+                    var exp = toMs(d.expiresAt || d.expiresAtMs);
+                    if (exp && (!bestExp || exp > bestExp)) {
+                        bestExp = exp;
+                        bestDur = d.durationKey || null;
+                    }
+                });
+
+                if (bestExp) {
+                    setAccessExpiry(bestExp, bestDur);
+                    if (nowServerMs() >= bestExp) return { valid: false, reason: 'Masa aktif kode akses telah berakhir.' };
+                    return { valid: true };
+                }
+
+                if (cachedExp) {
+                    if (nowServerMs() >= cachedExp) return { valid: false, reason: 'Masa aktif kode akses telah berakhir.' };
+                    return { valid: true };
+                }
+
+                return { valid: !msgSnap.empty, reason: 'Belum ada kode akses aktif yang terikat ke akun ini.' };
+            }
+
+            function syncAuthGate(user) {
+                var prevUser = currentUser;
+                currentUser = user;
+                authInitialized = true;
+                renderAuthUI();
+
+                var granted = readSession(SESSION_GRANT_KEY) === '1';
+                var verifiedUid = readSession(SESSION_UID_KEY);
+                var cachedExp = toMs(readSession(SESSION_EXPIRES_KEY));
+                var cachedDur = readSession(SESSION_DURATION_KEY);
+
+                if (cachedExp) setAccessExpiry(cachedExp, cachedDur);
+
+                if (!user) {
+                    if (granted && cachedExp && nowServerMs() >= cachedExp) {
+                        expireAccessSession();
+                        return;
+                    }
+                    if (granted) hideGate();
+                    else showGate('Sesi belum terverifikasi. Masuk melalui halaman akses utama.');
+                    showWelcomeMessage();
+                    return;
+                }
+
+                if (granted && verifiedUid === user.uid && cachedExp && nowServerMs() < cachedExp) {
+                    hideGate();
+                }
+
+                verifyUserAccessExpiry(user)
+                    .then(function (check) {
+                        if (!check.valid) {
+                            clearSession();
+                            showGate(check.reason || 'Masa aktif kode akses tidak valid atau sudah berakhir.');
+                            showWelcomeMessage();
+                            return;
+                        }
+                        writeSession(SESSION_GRANT_KEY, '1');
+                        writeSession(SESSION_UID_KEY, user.uid);
+                        writeSession(SESSION_PREVIEW_KEY, null);
+                        hideGate();
+                        db.ref('users/' + user.uid + '/profile').set({
+                            name: user.displayName || 'Member',
+                            email: user.email || '',
+                            photo: user.photoURL || '',
+                            lastSeen: firebase.database.ServerValue.TIMESTAMP
+                        }).catch(function () {});
+                        if (!prevUser) showWelcomeMessage();
+                    })
+                    .catch(function () {
+                        if (cachedExp && nowServerMs() >= cachedExp) {
+                            expireAccessSession();
+                            return;
+                        }
+                        if (!granted) showGate('Tidak dapat memverifikasi izin akses ke server.');
+                        else {
+                            hideGate();
+                            if (!prevUser) showWelcomeMessage();
+                        }
+                    });
+            }
+
+            auth.onAuthStateChanged(syncAuthGate);
+            window.addEventListener('pageshow', function (e) {
+                if (e.persisted) syncAuthGate(auth.currentUser);
+            });
+
+            function renderAuthUI() {
+                var authSection = document.getElementById('auth-section');
+                authSection.innerHTML = '';
+                if (currentUser) {
+                    var name = currentUser.displayName || (currentUser.email ? currentUser.email.split('@')[0] : 'Member');
+                    var email = currentUser.email || '';
+                    authSection.innerHTML = '<div class="user-profile-wrapper"><button class="user-avatar-btn" onclick="toggleProfileDropdown(event)" title="' + name + '"><div class="fallback-initial">M</div></button><div class="profile-dropdown" id="profile-dropdown"><div class="dropdown-header"><div class="dropdown-name">' + name + '</div><div class="dropdown-email">' + email + '</div></div><button class="dropdown-item danger" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button></div></div>';
+                } else {
+                    authSection.innerHTML = '<button class="btn-google-login" onclick="loginWithGoogle()"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg><span>Login</span></button>';
+                }
+            }
+
+            (function bootSequence() {
+                var barFill = document.getElementById('splash-bar-fill');
+                var typingEl = document.getElementById('typing-text');
+                startExpiryWatcher();
+                setTimeout(function () { barFill.style.width = '45%'; typingEl.textContent = 'Memverifikasi Sesi'; }, 220);
+                setTimeout(function () { barFill.style.width = '88%'; typingEl.textContent = 'Menyiapkan Desk'; }, 560);
+                setTimeout(function () {
+                    barFill.style.width = '100%';
+                    document.getElementById('splash').classList.add('hidden');
+                    document.body.classList.add('loaded');
+                    renderAuthUI();
+                    updateSessionUI();
+                    if (!authInitialized) showWelcomeMessage();
+                    setTimeout(function () {
+                        var splash = document.getElementById('splash');
+                        if (splash) splash.remove();
+                    }, 500);
+                }, 950);
+            })();
+
+            /* ================= QUANTITATIVE MULTI-TF BINANCE ENGINE ================= */
+            function normalizeSymbol(pair) {
+                var clean = String(pair || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+                if (!clean) return 'BTCUSDT';
+                if (!clean.endsWith('USDT') && !clean.endsWith('BUSD') && !clean.endsWith('FDUSD')) clean += 'USDT';
+                return clean;
+            }
+
+            function aggregateCandles(rawKlines, groupSize) {
+                if (!Array.isArray(rawKlines) || !rawKlines.length) return [];
+                if (groupSize <= 1) return rawKlines;
+                var out = [];
+                for (var i = 0; i + groupSize <= rawKlines.length; i += groupSize) {
+                    var chunk = rawKlines.slice(i, i + groupSize);
+                    var open = parseFloat(chunk[0][1]);
+                    var high = -Infinity;
+                    var low = Infinity;
+                    var close = parseFloat(chunk[chunk.length - 1][4]);
+                    var volume = 0;
+                    var quoteVol = 0;
+                    for (var j = 0; j < chunk.length; j++) {
+                        var h = parseFloat(chunk[j][2]);
+                        var l = parseFloat(chunk[j][3]);
+                        var v = parseFloat(chunk[j][5]);
+                        var qv = parseFloat(chunk[j][7] || 0);
+                        if (h > high) high = h;
+                        if (l < low) low = l;
+                        volume += isNaN(v) ? 0 : v;
+                        quoteVol += isNaN(qv) ? 0 : qv;
+                    }
+                    out.push([chunk[0][0], String(open), String(high), String(low), String(close), String(volume), chunk[chunk.length - 1][6], String(quoteVol)]);
+                }
+                return out;
+            }
+
+            async function fetchKlinesCached(symbol, interval, limit) {
+                var key = symbol + ':' + interval + ':' + limit;
+                var now = Date.now();
+                var hit = klineCache.get(key);
+                if (hit && (now - hit.ts) < CACHE_TTL_MS) return hit.data;
+                var url = BINANCE_BASE + '/klines?symbol=' + encodeURIComponent(symbol) + '&interval=' + encodeURIComponent(interval) + '&limit=' + limit;
+                var res = await fetch(url);
+                if (!res.ok) throw new Error('Kline error ' + res.status);
+                var data = await res.json();
+                klineCache.set(key, { ts: now, data: data });
+                return data;
+            }
+
+            function calcEMAArray(values, period) {
+                if (!values.length) return [];
+                var k = 2 / (period + 1);
+                var arr = [values[0]];
+                for (var i = 1; i < values.length; i++) arr.push(values[i] * k + arr[i - 1] * (1 - k));
+                return arr;
+            }
+
+            function calcRSIWilder(closes, period) {
+                period = period || 14;
+                if (closes.length <= period) return 50;
+                var gains = 0, losses = 0;
+                for (var i = 1; i <= period; i++) {
+                    var d = closes[i] - closes[i - 1];
+                    if (d >= 0) gains += d; else losses -= d;
+                }
+                var avgGain = gains / period;
+                var avgLoss = losses / period;
+                for (var j = period + 1; j < closes.length; j++) {
+                    var diff = closes[j] - closes[j - 1];
+                    avgGain = (avgGain * (period - 1) + (diff > 0 ? diff : 0)) / period;
+                    avgLoss = (avgLoss * (period - 1) + (diff < 0 ? -diff : 0)) / period;
+                }
+                if (avgLoss === 0) return 100;
+                return 100 - (100 / (1 + (avgGain / avgLoss)));
+            }
+
+            function calcMACD(closes) {
+                if (closes.length < 35) return { macd: 0, signal: 0, hist: 0 };
+                var ema12 = calcEMAArray(closes, 12);
+                var ema26 = calcEMAArray(closes, 26);
+                var macdLine = closes.map(function (_, i) { return ema12[i] - ema26[i]; });
+                var signalLine = calcEMAArray(macdLine, 9);
+                var last = closes.length - 1;
+                return { macd: macdLine[last], signal: signalLine[last], hist: macdLine[last] - signalLine[last] };
+            }
+
+            function calcATR(candles, period) {
+                period = period || 14;
+                if (candles.length < 2) return 0;
+                var trs = [];
+                for (var i = 1; i < candles.length; i++) {
+                    var h = parseFloat(candles[i][2]);
+                    var l = parseFloat(candles[i][3]);
+                    var pc = parseFloat(candles[i - 1][4]);
+                    trs.push(Math.max(h - l, Math.abs(h - pc), Math.abs(l - pc)));
+                }
+                var slice = trs.slice(-period);
+                return slice.reduce(function (a, b) { return a + b; }, 0) / (slice.length || 1);
+            }
+
+            function calcVWAPAndRVOL(candles) {
+                if (!candles.length) return { vwap: 0, rvol: 1 };
+                var pv = 0, vol = 0, vols = [];
+                for (var i = 0; i < candles.length; i++) {
+                    var h = parseFloat(candles[i][2]);
+                    var l = parseFloat(candles[i][3]);
+                    var c = parseFloat(candles[i][4]);
+                    var v = parseFloat(candles[i][5]) || 0;
+                    pv += ((h + l + c) / 3) * v;
+                    vol += v;
+                    vols.push(v);
+                }
+                var vwap = vol > 0 ? pv / vol : parseFloat(candles[candles.length - 1][4]);
+                var prevVols = vols.slice(-21, -1);
+                var avgVol = prevVols.length ? prevVols.reduce(function (a, b) { return a + b; }, 0) / prevVols.length : 1;
+                return { vwap: vwap, rvol: avgVol > 0 ? vols[vols.length - 1] / avgVol : 1 };
+            }
+
+            function calcZScoreReturn(closes, lookback) {
+                lookback = lookback || 30;
+                if (closes.length < lookback + 2) return 0;
+                var rets = [];
+                for (var i = closes.length - lookback; i < closes.length; i++) {
+                    var prev = closes[i - 1] || 1;
+                    rets.push((closes[i] - prev) / prev);
+                }
+                var mean = rets.reduce(function (a, b) { return a + b; }, 0) / rets.length;
+                var variance = rets.reduce(function (a, b) { return a + Math.pow(b - mean, 2); }, 0) / rets.length;
+                return (rets[rets.length - 1] - mean) / (Math.sqrt(variance) || 1e-6);
+            }
+
+            function analyzeSingleTimeframe(tf, rawCandles) {
+                var spec = TF_SPEC[tf];
+                var candles = aggregateCandles(rawCandles, spec.group);
+                var closes = candles.map(function (c) { return parseFloat(c[4]); }).filter(function (v) { return !isNaN(v); });
+                var price = closes[closes.length - 1] || 0;
+                var ema20Arr = calcEMAArray(closes, 20);
+                var ema50Arr = calcEMAArray(closes, 50);
+                var ema200Arr = calcEMAArray(closes, Math.min(200, Math.max(20, closes.length)));
+                var ema20 = ema20Arr[ema20Arr.length - 1] || price;
+                var ema50 = ema50Arr[ema50Arr.length - 1] || price;
+                var ema200 = ema200Arr[ema200Arr.length - 1] || price;
+                var rsi = calcRSIWilder(closes, 14);
+                var macd = calcMACD(closes);
+                var atr = calcATR(candles, 14);
+                var vr = calcVWAPAndRVOL(candles);
+                var zScore = calcZScoreReturn(closes, 30);
+
+                var score = 0;
+                if (price > ema20) score += 16; else score -= 16;
+                if (ema20 > ema50) score += 18; else score -= 18;
+                if (price > ema200) score += 16; else score -= 16;
+                if (price >= vr.vwap) score += 12; else score -= 12;
+                if (macd.hist > 0 && macd.macd > macd.signal) score += 15;
+                else if (macd.hist < 0 && macd.macd < macd.signal) score -= 15;
+                if (rsi >= 55 && rsi <= 72) score += 10;
+                else if (rsi > 78) score -= 8;
+                else if (rsi >= 28 && rsi <= 45) score -= 10;
+                else if (rsi < 22) score += 8;
+                score += Math.max(-12, Math.min(12, zScore * 5));
+                if (vr.rvol > 1.5) score *= 1.08;
+                score = Math.max(-100, Math.min(100, Number(score.toFixed(1))));
+
+                return {
+                    tf: tf,
+                    weight: spec.weight,
+                    price: price,
+                    rsi: Number(rsi.toFixed(1)),
+                    rvol: Number(vr.rvol.toFixed(2)),
+                    zScore: Number(zScore.toFixed(2)),
+                    atrPct: price > 0 ? Number(((atr / price) * 100).toFixed(2)) : 0,
+                    atr: atr,
+                    vwap: vr.vwap,
+                    score: score,
+                    bias: score >= 28 ? 'BULL' : score <= -28 ? 'BEAR' : 'RANGE'
+                };
+            }
+
+            async function fetchMultiTFQuantAnalysis(pair) {
+                var symbol = normalizeSymbol(pair);
+                var nativeIntervals = ['1m', '3m', '5m', '15m', '30m', '1h', '4h', '1d'];
+                var results = await Promise.all([
+                    fetch(BINANCE_BASE + '/ticker/24hr?symbol=' + encodeURIComponent(symbol)).then(function (r) { return r.json(); }),
+                    Promise.all(nativeIntervals.map(function (iv) {
+                        var lim = (iv === '1m') ? 360 : (iv === '15m') ? 360 : (iv === '1h') ? 420 : 220;
+                        return fetchKlinesCached(symbol, iv, lim).catch(function () { return []; });
+                    }))
+                ]);
+
+                var ticker = results[0];
+                var byIv = {};
+                nativeIntervals.forEach(function (iv, idx) { byIv[iv] = results[1][idx] || []; });
+
+                var tfMap = {
+                    M1: byIv['1m'], M2: byIv['1m'], M3: byIv['3m'], M5: byIv['5m'],
+                    M15: byIv['15m'], M30: byIv['30m'], M45: byIv['15m'],
+                    H1: byIv['1h'], H2: byIv['1h'], H4: byIv['4h'], D1: byIv['1d']
+                };
+
+                var timeframes = {};
+                var weightedSum = 0, weightTotal = 0, bullCount = 0, bearCount = 0;
+
+                ALL_TIMEFRAMES.forEach(function (tf) {
+                    var res = analyzeSingleTimeframe(tf, tfMap[tf]);
+                    timeframes[tf] = res;
+                    weightedSum += res.score * res.weight;
+                    weightTotal += res.weight;
+                    if (res.bias === 'BULL') bullCount++;
+                    else if (res.bias === 'BEAR') bearCount++;
+                });
+
+                var compositeScore = weightTotal > 0 ? Number((weightedSum / weightTotal).toFixed(1)) : 0;
+                var alignmentPct = Number(((Math.max(bullCount, bearCount) / ALL_TIMEFRAMES.length) * 100).toFixed(0));
+                var spotPrice = parseFloat(ticker.lastPrice) || timeframes.M1.price;
+                var change24h = parseFloat(ticker.priceChangePercent) || 0;
+                var quoteVol24h = parseFloat(ticker.quoteVolume) || 0;
+                var h1Atr = timeframes.H1.atr || spotPrice * 0.012;
+                var h4Atr = timeframes.H4.atr || spotPrice * 0.025;
+                var signal = compositeScore >= 22 ? 'LONG' : compositeScore <= -22 ? 'SHORT' : 'WAIT';
+
+                var entry = signal === 'LONG'
+                    ? Math.min(spotPrice, timeframes.M15.vwap || spotPrice)
+                    : signal === 'SHORT' ? Math.max(spotPrice, timeframes.M15.vwap || spotPrice) : spotPrice;
+                if (!entry || Math.abs(entry - spotPrice) / spotPrice > 0.02) entry = spotPrice;
+
+                var slDist = Math.max(h1Atr * 1.35, spotPrice * 0.008);
+                var sl = signal === 'SHORT' ? entry + slDist : entry - slDist;
+                var risk = Math.abs(entry - sl) || spotPrice * 0.015;
+                var tp1 = signal === 'SHORT' ? entry - risk * 1.5 : entry + risk * 1.5;
+                var tp2 = signal === 'SHORT' ? entry - risk * 2.6 : entry + risk * 2.6;
+                var tp3 = signal === 'SHORT' ? entry - (h4Atr * 2.2) : entry + (h4Atr * 2.2);
+                var rrTp2 = Number((Math.max(0.5, Math.abs(tp2 - entry) / risk)).toFixed(2));
+
+                var winProb = Math.max(0.35, Math.min(0.72, 0.5 + (compositeScore / 260)));
+                var kelly = Math.max(0, winProb - ((1 - winProb) / rrTp2));
+                var suggestedRiskPct = Number(Math.min(5, Math.max(0.5, kelly * 25)).toFixed(2));
+
+                return {
+                    symbol: symbol,
+                    spotPrice: spotPrice,
+                    change24h: change24h,
+                    quoteVol24h: quoteVol24h,
+                    compositeScore: compositeScore,
+                    alignmentPct: alignmentPct,
+                    bullCount: bullCount,
+                    bearCount: bearCount,
+                    signal: signal,
+                    winProbEst: Number((winProb * 100).toFixed(1)),
+                    suggestedRiskPct: suggestedRiskPct,
+                    setup: { entry: entry, sl: sl, tp1: tp1, tp2: tp2, tp3: tp3, rrTp2: rrTp2 },
+                    timeframes: timeframes
+                };
+            }
+
+            function fmtPrice(n) {
+                if (!n || isNaN(n)) return '0';
+                if (n >= 1000) return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+                if (n >= 1) return n.toFixed(4);
+                return n.toFixed(6);
+            }
+
+            function extractRequestedPairs(text) {
+                var matches = String(text || '').toUpperCase().match(/\b(BTC|ETH|BNB|SOL|XRP|ADA|DOGE|AVAX|DOT|LINK|SUI|NEAR|ARB|OP|TRX|TON|LTC|UNI|AAVE)(?:USDT)?\b/g) || [];
+                var uniq = [];
+                matches.forEach(function (m) {
+                    var p = m.endsWith('USDT') ? m : m + 'USDT';
+                    if (uniq.indexOf(p) === -1) uniq.push(p);
+                });
+                return uniq.slice(0, 3);
+            }
+
+            function formatQuantMarkdown(q) {
+                var rows = ALL_TIMEFRAMES.map(function (tf) {
+                    var t = q.timeframes[tf];
+                    return '| **' + tf + '** | ' + t.bias + ' | ' + t.score + ' | ' + t.rsi + ' | ' + t.rvol + 'x | ' + t.zScore + ' | ' + t.atrPct + '% |';
+                });
+                return [
+                    '### Margin Safety Capital — Quant Multi-TF (`' + q.symbol + '`)',
+                    '- **Spot / 24h:** $' + fmtPrice(q.spotPrice) + ' (' + (q.change24h >= 0 ? '+' : '') + q.change24h.toFixed(2) + '%) | Vol: $' + (q.quoteVol24h / 1e6).toFixed(1) + 'M',
+                    '- **Composite Score:** **' + q.compositeScore + '** | **Signal:** **' + q.signal + '** | **Alignment:** ' + q.alignmentPct + '% (' + q.bullCount + ' BULL / ' + q.bearCount + ' BEAR)',
+                    '- **Est. Win-Prob / Risk Cap:** ' + q.winProbEst + '% / **' + q.suggestedRiskPct + '%**',
+                    '- **Signal Plan:** Entry **$'+ fmtPrice(q.setup.entry) + '** · SL **$'+ fmtPrice(q.setup.sl) + '** · TP1 **$'+ fmtPrice(q.setup.tp1) + '** · TP2 **$'+ fmtPrice(q.setup.tp2) + '** · TP3 **$'+ fmtPrice(q.setup.tp3) + '** (R:R **1:' + q.setup.rrTp2 + '**)',
+                    '',
+                    '| TF | Bias | Score | RSI(14) | RVOL | Z-Score | ATR% |',
+                    '|---|---|---:|---:|---:|---:|---:|'
+                ].concat(rows).concat([
+                    '',
+                    '*Catatan: M2, M45, dan H2 diagregasi dari candle dasar Binance (`1m`, `15m`, `1h`). Bukan jaminan profit.*'
+                ]).join('\n');
+            }
+
+            /* ================= CHAT & UI ================= */
+            promptInput.addEventListener('input', function () {
+                this.style.height = 'auto';
+                this.style.height = Math.min(this.scrollHeight, 150) + 'px';
+            });
+
+            chatContainer.addEventListener('scroll', function () {
+                var dist = chatContainer.scrollHeight - chatContainer.scrollTop - chatContainer.clientHeight;
+                scrollBottomBtn.classList.toggle('visible', dist > 160);
+            });
+
+            window.scrollToBottom = function () {
+                chatContainer.scrollTo({ top: chatContainer.scrollHeight, behavior: 'smooth' });
+            };
+
+            function smartTypewriter(element, html, callback) {
+                element.innerHTML = '';
+                var tokens = html.match(/(<[^>]+>|[^<\s]+|\s+)/g) || [];
+                var idx = 0;
+                var currentHtml = '';
+
+                function step() {
+                    for (var b = 0; b < 4 && idx < tokens.length; b++, idx++) currentHtml += tokens[idx];
+                    element.innerHTML = currentHtml + '<span class="typewriter-cursor"></span>';
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+
+                    if (idx < tokens.length) setTimeout(step, 12);
+                    else { element.innerHTML = html; if (callback) callback(); }
+                }
+                step();
+            }
+
+            function appendMessage(role, text, withTypewriter, originalUserPrompt) {
+                var welcomeEl = document.getElementById('empty-state-welcome');
+                if (welcomeEl) welcomeEl.remove();
+
+                var message = document.createElement('div');
+                message.className = 'message ' + role;
+
+                if (role === 'user') {
+                    var bubble = document.createElement('div');
+                    bubble.className = 'user-bubble';
+                    bubble.textContent = text;
+                    message.appendChild(bubble);
+                    chatContainer.appendChild(message);
+                } else {
+                    var avatar = document.createElement('div');
+                    avatar.className = 'ai-avatar';
+                    avatar.textContent = 'M';
+
+                    var body = document.createElement('div');
+                    body.className = 'ai-body';
+
+                    var timeStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                    var headerLine = document.createElement('div');
+                    headerLine.className = 'ai-header-line';
+                    headerLine.innerHTML = 'MARGIN SAFETY CAPITAL <span class="time">' + timeStr + '</span>';
+
+                    var markdownDiv = document.createElement('div');
+                    markdownDiv.className = 'ai-markdown';
+                    var htmlContent = marked.parse(text || '');
+
+                    var toolbar = document.createElement('div');
+                    toolbar.className = 'ai-toolbar';
+
+                    var copyBtn = document.createElement('button');
+                    copyBtn.className = 'toolbar-btn';
+                    copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Salin';
+                    copyBtn.onclick = function () {
+                        navigator.clipboard.writeText(text || '').then(function () {
+                            copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Tersalin';
+                            setTimeout(function () { copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Salin'; }, 1800);
+                        });
+                    };
+                    toolbar.appendChild(copyBtn);
+
+                    if (originalUserPrompt) {
+                        var retryBtn = document.createElement('button');
+                        retryBtn.className = 'toolbar-btn';
+                        retryBtn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Ulangi';
+                        retryBtn.onclick = function () { promptInput.value = originalUserPrompt; sendMessage(); };
+                        toolbar.appendChild(retryBtn);
+                    }
+
+                    body.appendChild(headerLine);
+                    body.appendChild(markdownDiv);
+                    message.appendChild(avatar);
+                    message.appendChild(body);
+                    chatContainer.appendChild(message);
+
+                    if (withTypewriter) {
+                        smartTypewriter(markdownDiv, htmlContent, function () {
+                            body.appendChild(toolbar);
+                            scrollToBottom();
+                        });
+                    } else {
+                        markdownDiv.innerHTML = htmlContent;
+                        body.appendChild(toolbar);
+                    }
+                }
+                setTimeout(scrollToBottom, 30);
+            }
+
+            function showWelcomeMessage() {
+                chatContainer.innerHTML = '';
+                var welcome = document.createElement('div');
+                welcome.className = 'empty-state-welcome';
+                welcome.id = 'empty-state-welcome';
+                var identity = currentUser ? (currentUser.email || 'Active Session') : (sessionAuthorized ? 'Preview Session' : 'Restricted Session');
+                var ttlLine = activeExpiresAtMs ? ' · Sisa ' + formatRemaining(activeExpiresAtMs) : '';
+                welcome.innerHTML = '<div class="hero-mark">M</div><h2 class="hero-title">Margin Safety Capital</h2><p class="hero-subtitle">' + identity + ttlLine + '</p>';
+                chatContainer.appendChild(welcome);
+            }
+
+            function showLoading() {
+                var message = document.createElement('div');
+                message.className = 'message ai';
+                message.id = 'loading-msg';
+                message.innerHTML = '<div class="ai-avatar">M</div><div class="ai-body"><div class="ai-header-line">MARGIN SAFETY CAPITAL</div><div class="thinking-row"><div class="pulse-dots"><span></span><span></span><span></span></div><span>Analisis Multi-TF</span></div></div>';
+                chatContainer.appendChild(message);
+                scrollToBottom();
+            }
+
+            function removeLoading() {
+                var loader = document.getElementById('loading-msg');
+                if (loader) loader.remove();
+            }
+
+            async function sendMessage() {
+                if (!currentUser && !sessionAuthorized) {
+                    window.showAuthLockAlert();
+                    return;
+                }
+                if (activeExpiresAtMs && nowServerMs() >= activeExpiresAtMs) {
+                    expireAccessSession();
+                    return;
+                }
+                var text = promptInput.value.trim();
+                if (!text || isGenerating) return;
+
+                appendMessage('user', text);
+                promptInput.value = '';
+                promptInput.style.height = 'auto';
+                isGenerating = true;
+                toggleInput(false);
+                showLoading();
+
+                var quantReports = [];
+                var isCryptoAsk = /(crypto|koin|coin|btc|eth|sol|bnb|xrp|sui|link|signal|sinyal|beli|buy|long|short|screener|binance|m1|m2|m3|m5|m15|m30|m45|h1|h2|h4|d1)/i.test(text);
+
+                try {
+                    if (isCryptoAsk) {
+                        var requested = extractRequestedPairs(text);
+                        var pairs = requested.length ? requested : ['BTCUSDT', 'ETHUSDT', 'SOLUSDT'];
+                        var found = await Promise.all(pairs.map(function (p) {
+                            return fetchMultiTFQuantAnalysis(p).catch(function () { return null; });
+                        }));
+                        quantReports = found.filter(Boolean).sort(function (a, b) {
+                            return Math.abs(b.compositeScore) - Math.abs(a.compositeScore);
+                        });
+                    }
+
+                    var headers = { 'Content-Type': 'application/json' };
+                    if (currentUser) {
+                        try {
+                            var token = await currentUser.getIdToken();
+                            if (token) headers.Authorization = 'Bearer ' + token;
+                        } catch (_) {}
+                    }
+
+                    var contextNote = quantReports.length
+                        ? '\n\n[BINANCE_QUANT_MULTITF]\n' + JSON.stringify(quantReports) + '\nInstruksi: Berikan rekomendasi koin terbaik untuk dibeli/dipantau, ringkas alignment M1..D1, Entry, SL, TP1, TP2, TP3, R:R, dan risiko.'
+                        : '';
+
+                    var currentMessages = messageHistory.concat([{ role: 'user', content: text + contextNote }]);
+                    var response = await fetch('/api/chat', {
+                        method: 'POST',
+                        headers: headers,
+                        body: JSON.stringify({ messages: currentMessages })
+                    });
+                    var data = await response.json();
+                    removeLoading();
+
+                    var aiResponse = (data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || (data && data.reply) || '';
+                    if (data && data.error && !aiResponse) {
+                        appendMessage('ai', '⚠️ ' + (data.error.message || data.error), false, text);
+                    } else {
+                        var fallbackTables = quantReports.map(function (q) { return formatQuantMarkdown(q); }).join('\n\n');
+                        if (!aiResponse && fallbackTables) aiResponse = fallbackTables;
+                        else if (fallbackTables && aiResponse.indexOf('Quant Multi-TF') === -1) aiResponse = fallbackTables + '\n\n' + aiResponse;
+                        appendMessage('ai', aiResponse, true, text);
+                        messageHistory.push({ role: 'user', content: text });
+                        messageHistory.push({ role: 'assistant', content: aiResponse });
+                    }
+                } catch (_) {
+                    removeLoading();
+                    if (quantReports.length) {
+                        var fallbackReply = quantReports.map(function (q) { return formatQuantMarkdown(q); }).join('\n\n');
+                        appendMessage('ai', fallbackReply, true, text);
+                    } else {
+                        appendMessage('ai', '⚠️ Koneksi ke server terputus.', false, text);
+                    }
+                } finally {
+                    isGenerating = false;
+                    toggleInput(true);
+                }
+            }
+
+            function toggleInput(enable) {
+                if (!currentUser && !sessionAuthorized) {
+                    updateSessionUI();
+                    return;
+                }
+                if (activeExpiresAtMs && nowServerMs() >= activeExpiresAtMs) {
+                    expireAccessSession();
+                    return;
+                }
+                promptInput.disabled = !enable;
+                sendBtn.disabled = !enable;
+                if (enable) promptInput.focus();
+            }
+
+            function clearChat() {
+                messageHistory = SYSTEM_PROMPT ? [{ role: 'system', content: SYSTEM_PROMPT }] : [];
+                showWelcomeMessage();
+            }
+
+            promptInput.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+
+            window.addEventListener('load', function () {
+                var promptRef = db.ref('config/system_prompt');
+                promptRef.on('value', function (snapshot) {
+                    var data = snapshot.val();
+                    SYSTEM_PROMPT = data || '';
+                    messageHistory = SYSTEM_PROMPT ? [{ role: 'system', content: SYSTEM_PROMPT }] : [];
+                }, function () {});
+            });
+        })();
+    </script>
+</body>
+</html>
