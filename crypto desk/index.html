@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>Margin Safety Capital | Quantitative Crypto Desk</title>
+  <link rel="canonical" href="https://marginsafetycapital.my.id/crypto-desk" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://s3.tradingview.com/tv.js"></script>
+
+  <style>
+    :root {
+      --bg-void: #000000;
+      --bg-surface: #07080a;
+      --bg-elevated: #0d0f13;
+      --bg-hover: #14171d;
+      --text-primary: #ffffff;
+      --text-secondary: #a8b0bc;
+      --text-muted: #67707e;
+      --rule-subtle: #15181e;
+      --rule-ledger: #1f242d;
+      --rule-strong: #2f3643;
+      --accent-gold: #c9a86a;
+      --accent-gold-dim: rgba(201, 168, 106, 0.14);
+      --bull: #18b877;
+      --bull-bg: rgba(24, 184, 119, 0.12);
+      --bear: #d9485f;
+      --bear-bg: rgba(217, 72, 95, 0.12);
+      --warn: #d89b28;
+      --warn-bg: rgba(216, 155, 40, 0.12);
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-prose: 'EB Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Roboto Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0 !important;
+      scrollbar-width: thin;
+      scrollbar-color: var(--rule-strong) transparent;
+    }
+    *::-webkit-scrollbar { width: 5px; height: 5px; }
+    *::-webkit-scrollbar-thumb { background: var(--rule-strong); }
+
+    html, body {
+      height: 100vh;
+      background: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      display: flex;
+      overflow: hidden;
+    }
+
+    button, input { font: inherit; color: inherit; }
+    button { background: none; border: none; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    #app-container { display: flex; width: 100%; height: 100%; }
+    #app-container.locked .desk-action { opacity: 0.4; pointer-events: none; }
+
+    /* Strict Portal Guard Overlay */
+    #msc-gate {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.96);
+      z-index: 4000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #msc-gate.open { display: flex; }
+    .gate-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--rule-strong);
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .gate-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 8px;
+    }
+    .gate-title { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 10px; }
+    .gate-msg { font-family: var(--font-prose); font-size: 1rem; color: var(--text-secondary); margin-bottom: 20px; }
+    .gate-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+    /* Left Chart */
+    #chart-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--rule-ledger);
+      background: var(--bg-void);
+    }
+
+    .topbar {
+      height: 46px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--rule-ledger);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .brand-group { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+    .wordmark { font-family: var(--font-serif); font-size: 0.98rem; letter-spacing: 0.03em; white-space: nowrap; }
+    .tag { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-gold); white-space: nowrap; }
+
+    .telemetry-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--text-muted);
+    }
+    .t-cell { border: 1px solid var(--rule-subtle); background: var(--bg-elevated); padding: 3px 7px; }
+    .t-cell strong { color: var(--text-primary); }
+
+    #tradingview_chart { flex: 1; min-height: 280px; width: 100%; }
+
+    .footer-bar {
+      border-top: 1px solid var(--rule-ledger);
+      background: var(--bg-surface);
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--text-secondary);
+    }
+
+    /* Right Desk Sidebar */
+    #sidebar {
+      width: 500px;
+      max-width: 100%;
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .sidebar-head {
+      padding: 12px 15px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--rule-ledger);
+      flex-shrink: 0;
+    }
+
+    .portal-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 9px;
+      border-bottom: 1px solid var(--rule-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      color: var(--text-muted);
+    }
+
+    .search-row { display: flex; gap: 6px; }
+    input#symbolInput {
+      flex: 1;
+      background: var(--bg-void);
+      border: 1px solid var(--rule-strong);
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+    input#symbolInput:focus { border-color: var(--accent-gold); outline: none; }
+
+    .btn-gold {
+      border: 1px solid var(--accent-gold);
+      background: var(--accent-gold-dim);
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-gold:hover:not(:disabled) { background: rgba(201, 168, 106, 0.25); }
+    .btn-gold:disabled, .btn-line:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-line {
+      border: 1px solid var(--rule-strong);
+      background: var(--bg-void);
+      padding: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-line:hover:not(:disabled) { border-color: var(--accent-gold); color: var(--text-primary); }
+
+    .chips-row { display: flex; gap: 5px; overflow-x: auto; padding: 8px 0 2px; scrollbar-width: none; }
+    .chips-row::-webkit-scrollbar { display: none; }
+    .chip { border: 1px solid var(--rule-subtle); background: var(--bg-void); color: var(--text-muted); padding: 4px 8px; font-family: var(--font-mono); font-size: 0.6rem; white-space: nowrap; }
+    .chip.active, .chip:hover { border-color: var(--accent-gold); color: var(--text-primary); }
+
+    .ticker-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid var(--rule-subtle);
+      gap: 8px;
+    }
+    .ticker-meta { font-family: var(--font-mono); font-size: 0.58rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.12em; }
+    .ticker-price { font-family: var(--font-mono); font-size: 1.32rem; font-weight: 700; margin-top: 2px; }
+
+    .pill { font-family: var(--font-mono); font-size: 0.58rem; font-weight: 700; padding: 4px 8px; border: 1px solid var(--rule-strong); text-transform: uppercase; white-space: nowrap; }
+    .pill-up { color: var(--bull); background: var(--bull-bg); border-color: rgba(24, 184, 119, 0.45); }
+    .pill-down { color: var(--bear); background: var(--bear-bg); border-color: rgba(217, 72, 95, 0.45); }
+    .pill-neutral { color: var(--warn); background: var(--warn-bg); border-color: rgba(216, 155, 40, 0.45); }
+
+    .scroll-content { flex: 1; overflow-y: auto; padding-bottom: 24px; }
+
+    .sec-head {
+      background: var(--bg-elevated);
+      padding: 8px 15px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-top: 1px solid var(--rule-ledger);
+      border-bottom: 1px solid var(--rule-ledger);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tf-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: var(--rule-subtle); border-bottom: 1px solid var(--rule-ledger); }
+    .tf-card { background: var(--bg-surface); padding: 8px 4px; text-align: center; font-family: var(--font-mono); }
+    .tf-card.best-choice { border-bottom: 2px solid var(--accent-gold); background: var(--bg-elevated); }
+    .tf-label { font-size: 0.7rem; font-weight: 700; }
+    .tf-weight-tag { font-size: 0.5rem; color: var(--text-muted); }
+    .signal-badge { display: inline-block; margin-top: 3px; padding: 1px 4px; font-size: 0.52rem; font-weight: 700; border: 1px solid var(--rule-strong); }
+    .sig-buy { color: var(--bull); border-color: rgba(24, 184, 119, 0.4); }
+    .sig-sell { color: var(--bear); border-color: rgba(217, 72, 95, 0.4); }
+    .sig-wait { color: var(--text-muted); }
+    .prob-meter { height: 2px; background: var(--rule-subtle); margin-top: 4px; }
+    .prob-fill { height: 100%; background: var(--accent-gold); }
+
+    .consensus-box { padding: 10px 15px; border-bottom: 1px solid var(--rule-ledger); }
+    .consensus-bar { height: 4px; display: flex; background: var(--rule-subtle); margin: 6px 0 8px; }
+    .cm-bull { background: var(--bull); }
+    .cm-neut { background: var(--warn); }
+    .cm-bear { background: var(--bear); }
+    .opinion-feed { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+    .opinion-item { border: 1px solid var(--rule-subtle); background: var(--bg-elevated); padding: 5px 7px; font-family: var(--font-mono); font-size: 0.58rem; display: flex; justify-content: space-between; gap: 6px; }
+    .op-desc { color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+    .op-vote.bull { color: var(--bull); }
+    .op-vote.bear { color: var(--bear); }
+    .op-vote.neut { color: var(--warn); }
+
+    .panel-card { margin: 12px 15px; border: 1px solid var(--rule-ledger); background: var(--bg-elevated); }
+    .banner { padding: 8px 12px; font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700; display: flex; justify-content: space-between; border-bottom: 1px solid var(--rule-subtle); }
+    .exec-now, .exec-entry2 { color: var(--bull); background: var(--bull-bg); }
+    .exec-wait-pullback { color: var(--warn); background: var(--warn-bg); }
+    .exec-missed { color: var(--bear); background: var(--bear-bg); }
+
+    .entry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule-subtle); }
+    .entry-box { background: var(--bg-surface); padding: 10px 12px; font-family: var(--font-mono); }
+    .entry-box.active-zone { border-bottom: 2px solid var(--bull); }
+    .targets-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule-subtle); border-top: 1px solid var(--rule-subtle); }
+    .target-box { background: var(--bg-surface); padding: 8px 10px; font-family: var(--font-mono); }
+    .logic-box { padding: 10px 12px; border-top: 1px solid var(--rule-subtle); font-family: var(--font-prose); font-size: 0.94rem; color: var(--text-secondary); line-height: 1.45; }
+    .action-row { display: flex; gap: 6px; padding: 10px 12px; border-top: 1px solid var(--rule-subtle); }
+
+    .limit-grid, .strat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 15px; }
+    .limit-col { border: 1px solid var(--rule-ledger); background: var(--bg-elevated); padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .limit-slot, .strat-card { border: 1px solid var(--rule-subtle); background: var(--bg-surface); padding: 8px; font-family: var(--font-mono); }
+    .limit-slot:hover, .strat-card:hover { border-color: var(--accent-gold); }
+
+    .text-green { color: var(--bull); }
+    .text-red { color: var(--bear); }
+    .text-gold { color: var(--accent-gold); }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 2500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 680px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--rule-strong);
+      padding: 20px;
+      position: relative;
+    }
+    .modal-close { position: absolute; top: 12px; right: 14px; font-size: 1.2rem; color: var(--text-muted); }
+    .crypto-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; margin-top: 12px; }
+    .crypto-item { border: 1px solid var(--rule-subtle); background: var(--bg-surface); padding: 9px; font-family: var(--font-mono); }
+    .crypto-item:hover { border-color: var(--accent-gold); }
+
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      z-index: 1500;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+    .spinner { width: 28px; height: 28px; border: 2px solid var(--rule-strong); border-top-color: var(--accent-gold); animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast-stack { position: fixed; bottom: 14px; left: 14px; z-index: 5000; display: flex; flex-direction: column; gap: 6px; max-width: 320px; }
+    .toast { border: 1px solid var(--rule-strong); border-left: 3px solid var(--accent-gold); background: var(--bg-elevated); padding: 8px 12px; font-family: var(--font-mono); font-size: 0.64rem; }
+
+    @media (max-width: 960px) {
+      html, body { height: auto; overflow: auto; display: block; }
+      #app-container { flex-direction: column; height: auto; }
+      #chart-area { height: 50vh; border-right: none; border-bottom: 1px solid var(--rule-ledger); }
+      #sidebar { width: 100%; }
+      .tf-grid { grid-template-columns: repeat(3, 1fr); }
+      .limit-grid, .strat-grid, .opinion-feed { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Strict Portal Guard (No Preview Bypass) -->
+  <div id="msc-gate" class="open" aria-live="polite">
+    <div class="gate-card">
+      <p class="gate-kicker">MARGIN SAFETY CAPITAL · PORTAL GUARD</p>
+      <h2 class="gate-title">Crypto Quant Desk</h2>
+      <p class="gate-msg" id="gateMsg">Memverifikasi sesi Google dan status kode akses...</p>
+      <div class="gate-actions">
+        <a href="../portal.html" class="btn-line">Ke Portal</a>
+        <a href="../index.html" class="btn-line">Halaman Akses</a>
+        <button type="button" class="btn-gold" id="gateLoginBtn" onclick="loginGoogle()">Login Google</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+  <div id="loader">
+    <div class="spinner"></div>
+    <div id="loaderText">MSC CRYPTO ENGINE · SYNCING...</div>
+  </div>
+
+  <div id="app-container" class="locked">
+    <section id="chart-area">
+      <div class="topbar">
+        <div class="brand-group">
+          <span class="wordmark">Margin Safety Capital</span>
+          <span class="tag">Crypto Quant Desk</span>
+        </div>
+        <div class="telemetry-strip">
+          <span class="t-cell">LIVE 1.5s</span>
+          <span class="t-cell">EMA: <strong id="topEmaStatus">---</strong></span>
+          <span class="t-cell">VWAP: <strong id="topVwapStatus">---</strong></span>
+          <span class="t-cell">RSI: <strong id="topRsiStatus">---</strong></span>
+          <span class="t-cell">ADX: <strong id="topAdxStatus">---</strong></span>
+        </div>
+      </div>
+
+      <div id="tradingview_chart"></div>
+
+      <div class="footer-bar">
+        <span>FEED: <strong class="text-gold">BINANCE + FIREBASE MTF</strong></span>
+        <span>EXPIRY: <strong id="portalExpiry">—</strong></span>
+        <span id="scanStatus" class="text-green">● STREAMING</span>
+        <a href="../portal.html" class="btn-line">Portal</a>
+      </div>
+    </section>
+
+    <aside id="sidebar">
+      <div class="sidebar-head">
+        <div class="portal-strip">
+          <span id="portalUser">USER: LOCKED</span>
+          <span id="tokenPill" class="text-gold">TOKEN 10/10</span>
+          <button type="button" style="text-decoration:underline; color:var(--text-secondary);" onclick="logoutPortal()">Logout</button>
+        </div>
+
+        <div class="search-row">
+          <input type="text" id="symbolInput" value="BTC" placeholder="PAIR (BTC, ETH, SOL, XAU...)" onkeydown="if(event.key==='Enter') startNewScan(false)" />
+          <button type="button" class="btn-gold desk-action" id="scanBtn" onclick="startNewScan(false)">Scan</button>
+          <button type="button" class="btn-line desk-action" onclick="openCryptoScannerModal()">Pairs</button>
+        </div>
+
+        <div class="chips-row">
+          <button type="button" class="chip desk-action active" onclick="quickSelectSymbol('BTC')">BTC</button>
+          <button type="button" class="chip desk-action" onclick="quickSelectSymbol('ETH')">ETH</button>
+          <button type="button" class="chip desk-action" onclick="quickSelectSymbol('SOL')">SOL</button>
+          <button type="button" class="chip desk-action" onclick="quickSelectSymbol('XAUUSD')">XAUUSD</button>
+          <button type="button" class="chip desk-action" onclick="quickSelectSymbol('XRP')">XRP</button>
+          <button type="button" class="chip desk-action" onclick="quickSelectSymbol('BNB')">BNB</button>
+          <button type="button" class="chip desk-action" onclick="quickSelectSymbol('SUI')">SUI</button>
+          <button type="button" class="chip desk-action" onclick="quickSelectSymbol('DOGE')">DOGE</button>
+        </div>
+
+        <div class="ticker-row">
+          <div>
+            <div class="ticker-meta"><span id="mainSymbolDisplay">BTC / USDT</span> · <span id="mtfAgreementChip" class="text-gold">0/6 TF ALIGN</span></div>
+            <div class="ticker-price" id="mainPrice">---</div>
+          </div>
+          <div id="trendBadge" class="pill pill-neutral">STANDBY</div>
+        </div>
+      </div>
+
+      <div class="scroll-content">
+        <div class="sec-head">
+          <span>Multi-Timeframe Matrix (<span id="tfCurrentPairLabel">BTC</span>)</span>
+          <span>WEIGHTED</span>
+        </div>
+        <div class="tf-grid" id="tfContainer"></div>
+
+        <div class="consensus-box">
+          <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.6rem;">
+            <span class="text-gold">KONSENSUS LINTAS TIMEFRAME</span>
+            <strong id="consensusScoreLabel">MENYELARASKAN...</strong>
+          </div>
+          <div class="consensus-bar">
+            <div id="cmBullBar" class="cm-bull" style="width:33%"></div>
+            <div id="cmNeutBar" class="cm-neut" style="width:34%"></div>
+            <div id="cmBearBar" class="cm-bear" style="width:33%"></div>
+          </div>
+          <div class="opinion-feed" id="opinionFeedContainer"></div>
+        </div>
+
+        <div class="sec-head">
+          <span>Rekomendasi Entry Final</span>
+          <span id="signalType" class="text-gold">WAIT</span>
+        </div>
+        <div class="panel-card" id="mainPanel">
+          <div id="execStatusBanner" class="banner">
+            <span>MENUNGGU KONFIRMASI MTF</span>
+            <span id="recFreshness">STANDBY</span>
+          </div>
+          <div class="entry-grid">
+            <div class="entry-box" id="entry1Box">
+              <div class="ticker-meta">ENTRY 1 (UTAMA)</div>
+              <div class="ticker-price text-gold" id="recEntry1">-</div>
+              <div class="ticker-meta" id="recEntry1Note">Zona eksekusi presisi</div>
+            </div>
+            <div class="entry-box" id="entry2Box">
+              <div class="ticker-meta">ENTRY 2 (KONFIRMASI)</div>
+              <div class="ticker-price" id="recEntry2">-</div>
+              <div class="ticker-meta" id="recEntry2Note">Zona support / DCA</div>
+            </div>
+          </div>
+          <div class="targets-grid">
+            <div class="target-box"><div class="ticker-meta">TP 1</div><div class="text-green" style="font-weight:700;" id="recTP1">-</div></div>
+            <div class="target-box"><div class="ticker-meta">TP 2</div><div class="text-green" style="font-weight:700;" id="recTP2">-</div></div>
+            <div class="target-box"><div class="ticker-meta">STOP LOSS</div><div class="text-red" style="font-weight:700;" id="recSL">-</div></div>
+          </div>
+          <div class="logic-box">
+            <div style="font-family:var(--font-mono); font-size:0.6rem; color:var(--text-muted); margin-bottom:4px;">
+              R:R <strong class="text-gold" id="recRR">-</strong> · <span id="confluenceStrip">HTF: --</span>
+            </div>
+            <div id="recLogic">Margin Safety Capital memadukan H4 hingga M1 untuk validasi Entry 1/2.</div>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn-gold desk-action" style="flex:1;" id="focusChartBtn" onclick="focusBestSetupOnChart()" disabled>Fokus Chart</button>
+            <button type="button" class="btn-line desk-action" id="copySetupBtn" onclick="copyMainSetupToClipboard()" disabled>Copy</button>
+          </div>
+        </div>
+
+        <div class="sec-head">
+          <span>Buy Limit &amp; Sell Limit Zones</span>
+          <span>DEMAND / SUPPLY</span>
+        </div>
+        <div class="limit-grid" id="limitOrdersContainer"></div>
+
+        <div class="sec-head">
+          <span>Super Scalp &amp; Institutional Setups</span>
+          <span>TOP 4</span>
+        </div>
+        <div class="strat-grid" id="stratContainer"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Crypto Pairs Modal -->
+  <div id="cryptoScannerModal" class="modal-overlay">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeCryptoScannerModal()">&times;</button>
+      <p class="gate-kicker">MARGIN SAFETY CAPITAL · BINANCE SCANNER</p>
+      <h3 style="font-family:var(--font-serif); font-size:1.2rem;">Top Volume Crypto Pairs</h3>
+      <input type="text" id="cryptoSearchInput" placeholder="Cari koin (BTC, SOL, SUI...)" oninput="filterCryptoList()" style="width:100%; margin-top:10px; background:var(--bg-void); border:1px solid var(--rule-strong); padding:8px 10px; font-family:var(--font-mono); font-size:0.75rem;" />
+      <div class="crypto-grid" id="cryptoListContainer"></div>
+    </div>
+  </div>
+
+  <!-- Firebase Compat SDKs (Auth + Firestore + RTDB) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const FIREBASE_CONFIG = {
+        apiKey: 'AIzaSyAXOUTVqMsg8Hr2VvS3pLlJurlCNSCjTUw',
+        authDomain: 'webid-fda32.firebaseapp.com',
+        databaseURL: 'https://webid-fda32-default-rtdb.firebaseio.com',
+        projectId: 'webid-fda32',
+        storageBucket: 'webid-fda32.firebasestorage.app',
+        messagingSenderId: '734292003802',
+        appId: '1:734292003802:web:cacccdaa24824004be0ee3',
+        measurementId: 'G-W21TCL66NK'
+      };
+
+      const ACCESS_COLLECTION = 'access_messages';
+      const ACCESS_FLAG_KEY = 'msc_access_granted';
+      const ACCESS_UID_KEY = 'msc_verified_uid';
+      const ACCESS_CODE_KEY = 'msc_access_code';
+      const ACCESS_EXPIRES_KEY = 'msc_access_expires';
+      const MAX_TOKENS = 10;
+      const REGEN_MS = 5 * 60 * 1000;
+
+      const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
+      const auth = firebase.auth(app);
+      const fsdb = firebase.firestore(app);
+      const rtdb = firebase.database(app);
+      const googleProvider = new firebase.auth.GoogleAuthProvider();
+      googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+      const TIMEFRAMES = [
+        { label: 'M1', interval: '1m', weight: 0.8, role: 'Micro Trigger' },
+        { label: 'M5', interval: '5m', weight: 1.2, role: 'Scalp Trigger' },
+        { label: 'M15', interval: '15m', weight: 1.5, role: 'Intraday Confirm' },
+        { label: 'M30', interval: '30m', weight: 2.0, role: 'Session Struct' },
+        { label: 'H1', interval: '1h', weight: 2.5, role: 'Trend Anchor' },
+        { label: 'H4', interval: '4h', weight: 3.0, role: 'Macro Bias' }
+      ];
+
+      const SYMBOL_MAP = {
+        XAUUSD: { tv: 'OANDA:XAUUSD', api: 'PAXGUSDT' },
+        XAU: { tv: 'OANDA:XAUUSD', api: 'PAXGUSDT' },
+        GOLD: { tv: 'OANDA:XAUUSD', api: 'PAXGUSDT' },
+        BTCUSD: { tv: 'BINANCE:BTCUSDT', api: 'BTCUSDT' },
+        BTC: { tv: 'BINANCE:BTCUSDT', api: 'BTCUSDT' },
+        ETHUSD: { tv: 'BINANCE:ETHUSDT', api: 'ETHUSDT' },
+        ETH: { tv: 'BINANCE:ETHUSDT', api: 'ETHUSDT' }
+      };
+
+      let currentUser = null;
+      let accessVerified = false;
+      let unsubAccess = null;
+      let expiryTimer = null;
+      let tokenState = { tokens: MAX_TOKENS, lastUpdated: Date.now() };
+      let currentSymbol = 'BTC';
+      let currentLivePrice = 0;
+      let currentBestSetup = null;
+      let tickTimer = null;
+      let cryptoCache = [];
+      let booted = false;
+
+      function readSession(k) { try { return window.sessionStorage.getItem(k); } catch (_) { return null; } }
+      function writeSession(k, v) { try { if (v === null) window.sessionStorage.removeItem(k); else window.sessionStorage.setItem(k, v); } catch (_) {} }
+      function clearSession() {
+        writeSession(ACCESS_FLAG_KEY, null);
+        writeSession(ACCESS_UID_KEY, null);
+        writeSession(ACCESS_CODE_KEY, null);
+        writeSession(ACCESS_EXPIRES_KEY, null);
+      }
+
+      function toast(msg) {
+        const stack = document.getElementById('toastStack');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        stack.appendChild(el);
+        setTimeout(() => el.remove(), 3000);
+      }
+
+      function normalizeSymbol(raw) {
+        let s = String(raw || 'BTC').toUpperCase().trim().replace(/[/-]/g, '');
+        if (s.endsWith('USDT') && s !== 'USDT') s = s.replace('USDT', '');
+        return s || 'BTC';
+      }
+      function getApiSymbol(sym) {
+        const n = normalizeSymbol(sym);
+        return SYMBOL_MAP[n] ? SYMBOL_MAP[n].api : n + 'USDT';
+      }
+      function formatPrice(p) {
+        if (!p || Number.isNaN(p)) return '-';
+        if (p >= 1000) return p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        if (p >= 1) return p.toFixed(3);
+        return p.toFixed(6);
+      }
+
+      function lockPortal(msg, showLogin) {
+        accessVerified = false;
+        if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+        document.getElementById('tradingview_chart').innerHTML = '';
+        document.getElementById('app-container').classList.add('locked');
+        document.querySelectorAll('.desk-action').forEach(el => { el.disabled = true; });
+        document.getElementById('gateMsg').textContent = msg;
+        document.getElementById('gateLoginBtn').style.display = showLogin ? 'inline-flex' : 'none';
+        document.getElementById('msc-gate').classList.add('open');
+      }
+
+      function unlockPortal() {
+        accessVerified = true;
+        document.getElementById('app-container').classList.remove('locked');
+        document.querySelectorAll('.desk-action').forEach(el => { el.disabled = false; });
+        document.getElementById('msc-gate').classList.remove('open');
+      }
+
+      window.loginGoogle = async function () {
+        try { await auth.signInWithPopup(googleProvider); }
+        catch (e) { if (e.code !== 'auth/popup-closed-by-user') toast('Login gagal: ' + e.message); }
+      };
+
+      window.logoutPortal = async function () {
+        if (unsubAccess) { unsubAccess(); unsubAccess = null; }
+        if (expiryTimer) { clearInterval(expiryTimer); expiryTimer = null; }
+        clearSession();
+        lockPortal('Sesi telah di-logout.', true);
+        await auth.signOut();
+        window.location.href = '../index.html';
+      };
+
+      function startExpiryCountdown(expiresMs) {
+        if (expiryTimer) clearInterval(expiryTimer);
+        const el = document.getElementById('portalExpiry');
+        if (!expiresMs) { el.textContent = 'ACTIVE'; return; }
+        const tick = () => {
+          const diff = Number(expiresMs) - Date.now();
+          if (diff <= 0) {
+            el.textContent = 'EXPIRED';
+            clearSession();
+            lockPortal('Kode akses portal sudah kedaluwarsa.', false);
+            return;
+          }
+          const h = Math.floor(diff / 3600000);
+          const m = Math.floor((diff % 3600000) / 60000);
+          el.textContent = `${h}h ${m}m`;
+        };
+        tick();
+        expiryTimer = setInterval(tick, 15000);
+      }
+
+      function regenTokens(state) {
+        const now = Date.now();
+        let tokens = typeof state.tokens === 'number' ? state.tokens : MAX_TOKENS;
+        let lastUpdated = typeof state.lastUpdated === 'number' ? state.lastUpdated : now;
+        if (tokens >= MAX_TOKENS) return { tokens: MAX_TOKENS, lastUpdated: now };
+        const gained = Math.floor(Math.max(0, now - lastUpdated) / REGEN_MS);
+        if (gained > 0) {
+          tokens = Math.min(MAX_TOKENS, tokens + gained);
+          lastUpdated = tokens >= MAX_TOKENS ? now : lastUpdated + gained * REGEN_MS;
+        }
+        return { tokens, lastUpdated };
+      }
+
+      function renderTokenPill() {
+        tokenState = regenTokens(tokenState);
+        document.getElementById('tokenPill').textContent = `TOKEN ${tokenState.tokens}/${MAX_TOKENS}`;
+      }
+      setInterval(() => { if (accessVerified) renderTokenPill(); }, 1000);
+
+      async function initTokens(uid) {
+        const ref = rtdb.ref(`users/${uid}/tokenState`);
+        const res = await ref.transaction(curr => (!curr || typeof curr.tokens !== 'number') ? { tokens: MAX_TOKENS, lastUpdated: Date.now() } : regenTokens(curr));
+        tokenState = res.snapshot.val() || { tokens: MAX_TOKENS, lastUpdated: Date.now() };
+        renderTokenPill();
+      }
+
+      async function spendToken(uid) {
+        const ref = rtdb.ref(`users/${uid}/tokenState`);
+        let ok = false;
+        const res = await ref.transaction(curr => {
+          const base = curr && typeof curr.tokens === 'number' ? regenTokens(curr) : { tokens: MAX_TOKENS, lastUpdated: Date.now() };
+          if (base.tokens <= 0) { ok = false; return; }
+          ok = true;
+          return { tokens: base.tokens - 1, lastUpdated: base.tokens >= MAX_TOKENS ? Date.now() : base.lastUpdated };
+        });
+        if (ok && res.snapshot.val()) { tokenState = res.snapshot.val(); renderTokenPill(); }
+        return ok;
+      }
+
+      /* Indicators & MTF Engine */
+      function calcEMA(data, period) {
+        const k = 2 / (period + 1);
+        const out = [data[0]];
+        for (let i = 1; i < data.length; i++) out.push(data[i] * k + out[i - 1] * (1 - k));
+        return out;
+      }
+      function calcRSI(closes, period = 14) {
+        const rsi = new Array(closes.length).fill(50);
+        if (closes.length <= period) return rsi;
+        let g = 0, l = 0;
+        for (let i = 1; i <= period; i++) {
+          const d = closes[i] - closes[i - 1];
+          if (d >= 0) g += d; else l -= d;
+        }
+        let ag = g / period, al = l / period;
+        rsi[period] = al === 0 ? 100 : 100 - (100 / (1 + ag / al));
+        for (let i = period + 1; i < closes.length; i++) {
+          const d = closes[i] - closes[i - 1];
+          ag = (ag * (period - 1) + (d > 0 ? d : 0)) / period;
+          al = (al * (period - 1) + (d < 0 ? -d : 0)) / period;
+          rsi[i] = al === 0 ? 100 : 100 - (100 / (1 + ag / al));
+        }
+        return rsi;
+      }
+      function calcVWAP(series, win = 48) {
+        return series.close.map((_, i) => {
+          const s = Math.max(0, i - win + 1);
+          let pv = 0, v = 0;
+          for (let j = s; j <= i; j++) {
+            const tp = (series.high[j] + series.low[j] + series.close[j]) / 3;
+            const vol = series.volume[j] || 1;
+            pv += tp * vol; v += vol;
+          }
+          return v > 0 ? pv / v : series.close[i];
+        });
+      }
+
+      function analyzeSeries(candles, tfObj) {
+        const series = {
+          high: candles.map(c => parseFloat(c[2])),
+          low: candles.map(c => parseFloat(c[3])),
+          close: candles.map(c => parseFloat(c[4])),
+          volume: candles.map(c => parseFloat(c[5]))
+        };
+        const last = series.close.length - 1;
+        const price = series.close[last];
+        const e9 = calcEMA(series.close, 9)[last];
+        const e21 = calcEMA(series.close, 21)[last];
+        const e50 = calcEMA(series.close, 50)[last];
+        const rsi = calcRSI(series.close, 14)[last];
+        const vwap = calcVWAP(series, 48)[last];
+
+        let pts = 0;
+        pts += e9 > e21 ? 25 : -25;
+        pts += e21 > e50 ? 25 : -25;
+        pts += price > vwap ? 25 : -25;
+        pts += rsi > 52 ? 15 : rsi < 48 ? -15 : 0;
+
+        const bias = pts >= 25 ? 'BULLISH' : pts <= -25 ? 'BEARISH' : 'NEUTRAL';
+        const trs = [];
+        for (let i = 1; i <= Math.min(14, last); i++) {
+          trs.push(Math.max(series.high[last - i + 1] - series.low[last - i + 1], Math.abs(series.high[last - i + 1] - series.close[last - i]), Math.abs(series.low[last - i + 1] - series.close[last - i])));
+        }
+        const atr = trs.reduce((a, b) => a + b, 0) / (trs.length || 1);
+
+        const type = bias === 'BULLISH' ? 'BUY' : bias === 'BEARISH' ? 'SELL' : null;
+        const entry1 = price;
+        const entry2 = type === 'BUY' ? Math.min(e21, price - atr * 0.5) : Math.max(e21, price + atr * 0.5);
+        const sl = type === 'BUY' ? Math.min(entry2, e50) - atr * 0.8 : Math.max(entry2, e50) + atr * 0.8;
+        const risk = Math.max(1e-9, Math.abs(entry1 - sl));
+        const tp1 = type === 'BUY' ? entry1 + risk * 1.65 : entry1 - risk * 1.65;
+        const tp2 = type === 'BUY' ? entry1 + risk * 2.75 : entry1 - risk * 2.75;
+
+        const pattern = type ? {
+          type,
+          tf: tfObj.label,
+          weight: tfObj.weight,
+          name: `EMA/VWAP Quant [${tfObj.label}]`,
+          score: Math.min(96, 68 + Math.round(Math.abs(pts) * 0.25)),
+          entry1, entry2, sl, tp1, tp2, rr: '1.65',
+          desc: `Bias ${bias} (RSI ${rsi.toFixed(1)}, VWAP ${price >= vwap ? 'above' : 'below'}).`
+        } : null;
+
+        return {
+          tf: tfObj.label,
+          weight: tfObj.weight,
+          price,
+          atr,
+          bias,
+          rsi: rsi.toFixed(1),
+          vwapBias: price >= vwap ? 'ABOVE' : 'BELOW',
+          emaTrend: e9 > e21 && e21 > e50 ? 'BULL' : e9 < e21 && e21 < e50 ? 'BEAR' : 'MIX',
+          pattern,
+          buyLimit: { price: Math.min(e50, vwap), tf: tfObj.label, tp1: Math.min(e50, vwap) * 1.025, sl: Math.min(e50, vwap) * 0.985 },
+          sellLimit: { price: Math.max(e50, vwap), tf: tfObj.label, tp1: Math.max(e50, vwap) * 0.975, sl: Math.max(e50, vwap) * 1.015 }
+        };
+      }
+
+      function initTV(sym) {
+        const el = document.getElementById('tradingview_chart');
+        el.innerHTML = '';
+        if (typeof TradingView === 'undefined') return;
+        const n = normalizeSymbol(sym);
+        const tvSym = SYMBOL_MAP[n] ? SYMBOL_MAP[n].tv : `BINANCE:${n}USDT`;
+        new TradingView.widget({ autosize: true, symbol: tvSym, interval: '15', timezone: 'Asia/Jakarta', theme: 'dark', style: '1', locale: 'id', container_id: 'tradingview_chart' });
+      }
+
+      async function fetchLivePrice() {
+        if (!accessVerified) return;
+        try {
+          const res = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${getApiSymbol(currentSymbol)}`);
+          const d = await res.json();
+          const p = parseFloat(d.price);
+          if (p > 0) {
+            currentLivePrice = p;
+            document.getElementById('mainPrice').textContent = formatPrice(p);
+            evaluateBanner();
+          }
+        } catch (_) {}
+      }
+
+      function evaluateBanner() {
+        const s = currentBestSetup;
+        const banner = document.getElementById('execStatusBanner');
+        const fresh = document.getElementById('recFreshness');
+        if (!s || !currentLivePrice) return;
+        const isBuy = s.type === 'BUY';
+        const hitSL = isBuy ? currentLivePrice <= s.sl : currentLivePrice >= s.sl;
+        const hitTP = isBuy ? currentLivePrice >= s.tp1 : currentLivePrice <= s.tp1;
+        if (hitSL) { banner.className = 'banner exec-missed'; fresh.textContent = 'SL HIT'; }
+        else if (hitTP) { banner.className = 'banner exec-now'; fresh.textContent = 'TP1 HIT'; }
+        else { banner.className = 'banner exec-wait-pullback'; fresh.textContent = 'ACTIVE ZONE'; }
+        banner.firstElementChild.textContent = `${s.type} ${s.tf} · LIVE ${formatPrice(currentLivePrice)}`;
+      }
+
+      window.quickSelectSymbol = function (sym) {
+        if (!accessVerified) return;
+        currentSymbol = normalizeSymbol(sym);
+        document.getElementById('symbolInput').value = currentSymbol;
+        document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.textContent === currentSymbol));
+        startNewScan(false);
+      };
+
+      window.startNewScan = async function (silentBoot) {
+        if (!accessVerified || !currentUser) return lockPortal('Sesi belum terverifikasi.', true);
+        currentSymbol = normalizeSymbol(document.getElementById('symbolInput').value);
+        document.getElementById('mainSymbolDisplay').textContent = `${currentSymbol} / USDT`;
+        document.getElementById('tfCurrentPairLabel').textContent = currentSymbol;
+
+        if (!silentBoot) {
+          const ok = await spendToken(currentUser.uid);
+          if (!ok) return toast('Token habis. Menunggu regenerasi.');
+        }
+
+        document.getElementById('loader').style.display = 'flex';
+        try {
+          initTV(currentSymbol);
+          await fetchLivePrice();
+
+          const apiSym = getApiSymbol(currentSymbol);
+          const results = (await Promise.all(TIMEFRAMES.map(async tf => {
+            const r = await fetch(`https://api.binance.com/api/v3/klines?symbol=${apiSym}&interval=${tf.interval}&limit=240`);
+            if (!r.ok) return null;
+            const klines = await r.json();
+            return Array.isArray(klines) && klines.length >= 60 ? analyzeSeries(klines, tf) : null;
+          }))).filter(Boolean);
+
+          let bullW = 0, bearW = 0, neutW = 0, totalW = 0;
+          const bullTFs = [], bearTFs = [];
+          results.forEach(d => {
+            totalW += d.weight;
+            if (d.bias === 'BULLISH') { bullW += d.weight; bullTFs.push(d.tf); }
+            else if (d.bias === 'BEARISH') { bearW += d.weight; bearTFs.push(d.tf); }
+            else neutW += d.weight;
+          });
+
+          const bullPct = totalW ? Math.round((bullW / totalW) * 100) : 33;
+          const bearPct = totalW ? Math.round((bearW / totalW) * 100) : 33;
+          const neutPct = Math.max(0, 100 - bullPct - bearPct);
+          document.getElementById('cmBullBar').style.width = `${bullPct}%`;
+          document.getElementById('cmNeutBar').style.width = `${neutPct}%`;
+          document.getElementById('cmBearBar').style.width = `${bearPct}%`;
+
+          const dir = bullPct >= 50 && bullPct >= bearPct ? 'BUY' : bearPct >= 50 ? 'SELL' : 'NEUTRAL';
+          document.getElementById('consensusScoreLabel').textContent = dir === 'NEUTRAL' ? `MIXED (${bullPct}%B/${bearPct}%S)` : `${dir} (${Math.max(bullPct, bearPct)}%)`;
+          document.getElementById('mtfAgreementChip').textContent = `${Math.max(bullTFs.length, bearTFs.length)}/6 TF ALIGN`;
+
+          const badge = document.getElementById('trendBadge');
+          badge.className = 'pill ' + (dir === 'BUY' ? 'pill-up' : dir === 'SELL' ? 'pill-down' : 'pill-neutral');
+          badge.textContent = dir;
+
+          const ref = results.find(r => r.tf === 'M15') || results[0];
+          if (ref) {
+            document.getElementById('topEmaStatus').textContent = ref.emaTrend;
+            document.getElementById('topVwapStatus').textContent = ref.vwapBias;
+            document.getElementById('topRsiStatus').textContent = ref.rsi;
+            document.getElementById('topAdxStatus').textContent = `${Math.max(bullPct, bearPct)}%`;
+          }
+
+          const best = results.find(r => r.pattern && r.pattern.type === dir)?.pattern || results.find(r => r.pattern)?.pattern || null;
+          currentBestSetup = best;
+
+          document.getElementById('tfContainer').innerHTML = results.map(d => `
+            <div class="tf-card ${best && best.tf === d.tf ? 'best-choice' : ''}">
+              <div class="tf-label">${d.tf}</div>
+              <div class="tf-weight-tag">W:${d.weight}x</div>
+              <span class="signal-badge ${d.bias === 'BULLISH' ? 'sig-buy' : d.bias === 'BEARISH' ? 'sig-sell' : 'sig-wait'}">${d.bias === 'BULLISH' ? 'BUY' : d.bias === 'BEARISH' ? 'SELL' : 'WAIT'}</span>
+              <div class="prob-meter"><div class="prob-fill" style="width:${d.pattern ? d.pattern.score : 50}%"></div></div>
+            </div>
+          `).join('');
+
+          document.getElementById('opinionFeedContainer').innerHTML = [...results].reverse().map(d => `
+            <div class="opinion-item">
+              <strong>${d.tf}</strong>
+              <span class="op-desc">RSI ${d.rsi} · ${d.vwapBias}</span>
+              <span class="op-vote ${d.bias === 'BULLISH' ? 'bull' : d.bias === 'BEARISH' ? 'bear' : 'neut'}">${d.bias === 'BULLISH' ? 'BUY' : d.bias === 'BEARISH' ? 'SELL' : 'WAIT'}</span>
+            </div>
+          `).join('');
+
+          if (best) {
+            document.getElementById('signalType').textContent = `${best.type} ${best.tf}`;
+            document.getElementById('recEntry1').textContent = formatPrice(best.entry1);
+            document.getElementById('recEntry2').textContent = formatPrice(best.entry2);
+            document.getElementById('recTP1').textContent = formatPrice(best.tp1);
+            document.getElementById('recTP2').textContent = formatPrice(best.tp2);
+            document.getElementById('recSL').textContent = formatPrice(best.sl);
+            document.getElementById('recRR').textContent = `1:${best.rr}`;
+            document.getElementById('confluenceStrip').textContent = `ALIGN: ${(dir === 'BUY' ? bullTFs : bearTFs).join(', ') || best.tf}`;
+            document.getElementById('recLogic').textContent = best.desc;
+            document.getElementById('focusChartBtn').disabled = false;
+            document.getElementById('copySetupBtn').disabled = false;
+          }
+
+          const buys = results.filter(r => r.buyLimit.price < currentLivePrice).slice(0, 2);
+          const sells = results.filter(r => r.sellLimit.price > currentLivePrice).slice(0, 2);
+          document.getElementById('limitOrdersContainer').innerHTML = `
+            <div class="limit-col">
+              <div class="ticker-meta text-green">BUY LIMIT</div>
+              ${buys.map(b => `<div class="limit-slot"><div><strong>${b.tf}</strong> · ${formatPrice(b.buyLimit.price)}</div><div class="ticker-meta">TP ${formatPrice(b.buyLimit.tp1)} · SL ${formatPrice(b.buyLimit.sl)}</div></div>`).join('') || '<div class="ticker-meta">No zone</div>'}
+            </div>
+            <div class="limit-col">
+              <div class="ticker-meta text-red">SELL LIMIT</div>
+              ${sells.map(s => `<div class="limit-slot"><div><strong>${s.tf}</strong> · ${formatPrice(s.sellLimit.price)}</div><div class="ticker-meta">TP ${formatPrice(s.sellLimit.tp1)} · SL ${formatPrice(s.sellLimit.sl)}</div></div>`).join('') || '<div class="ticker-meta">No zone</div>'}
+            </div>
+          `;
+
+          document.getElementById('stratContainer').innerHTML = results.filter(r => r.pattern).slice(0, 4).map(r => `
+            <div class="strat-card">
+              <div style="display:flex; justify-content:space-between;"><strong class="${r.pattern.type === 'BUY' ? 'text-green' : 'text-red'}">${r.pattern.type}</strong><span>${r.tf}</span></div>
+              <div style="font-weight:700; margin-top:4px;">${formatPrice(r.pattern.entry1)}</div>
+              <div class="ticker-meta">${r.pattern.name}</div>
+            </div>
+          `).join('');
+
+          evaluateBanner();
+        } catch (err) {
+          toast('Gagal scan: ' + err.message);
+        } finally {
+          document.getElementById('loader').style.display = 'none';
+        }
+      };
+
+      window.focusBestSetupOnChart = function () { if (currentBestSetup) initTV(currentSymbol); };
+      window.copyMainSetupToClipboard = function () {
+        if (!currentBestSetup) return;
+        const s = currentBestSetup;
+        navigator.clipboard?.writeText(`Margin Safety Capital — ${currentSymbol}/USDT ${s.type} [${s.tf}] E1:${formatPrice(s.entry1)} E2:${formatPrice(s.entry2)} TP1:${formatPrice(s.tp1)} SL:${formatPrice(s.sl)}`);
+        toast('Setup disalin.');
+      };
+
+      window.openCryptoScannerModal = async function () {
+        if (!accessVerified) return;
+        document.getElementById('cryptoScannerModal').classList.add('open');
+        if (!cryptoCache.length) {
+          const res = await fetch('https://api.binance.com/api/v3/ticker/24hr');
+          const data = await res.json();
+          cryptoCache = data.filter(x => x.symbol.endsWith('USDT')).sort((a, b) => parseFloat(b.quoteVolume) - parseFloat(a.quoteVolume)).slice(0, 48);
+        }
+        renderCryptoList(cryptoCache);
+      };
+      window.closeCryptoScannerModal = function () { document.getElementById('cryptoScannerModal').classList.remove('open'); };
+      window.filterCryptoList = function () {
+        const q = document.getElementById('cryptoSearchInput').value.toUpperCase().trim();
+        renderCryptoList(cryptoCache.filter(x => x.symbol.includes(q)));
+      };
+      function renderCryptoList(list) {
+        document.getElementById('cryptoListContainer').innerHTML = list.map(x => {
+          const base = x.symbol.replace('USDT', '');
+          const chg = parseFloat(x.priceChangePercent);
+          return `<div class="crypto-item" onclick="closeCryptoScannerModal(); quickSelectSymbol('${base}')"><div style="display:flex; justify-content:space-between;"><strong>${base}</strong><span class="${chg >= 0 ? 'text-green' : 'text-red'}">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span></div><div class="ticker-meta" style="margin-top:4px;">${formatPrice(parseFloat(x.lastPrice))}</div></div>`;
+        }).join('');
+      }
+
+      /* Strict Portal Auth + Firestore access_messages Guard */
+      auth.onAuthStateChanged(async user => {
+        currentUser = user;
+        if (unsubAccess) { unsubAccess(); unsubAccess = null; }
+        if (expiryTimer) { clearInterval(expiryTimer); expiryTimer = null; }
+
+        if (!user) return lockPortal('Sesi belum login. Masuk Google atau verifikasi di portal.', true);
+
+        document.getElementById('portalUser').textContent = (user.email || user.uid).slice(0, 22);
+        const granted = readSession(ACCESS_FLAG_KEY) === 'true';
+        const uidOk = readSession(ACCESS_UID_KEY) === user.uid;
+        const code = (readSession(ACCESS_CODE_KEY) || '').trim().toUpperCase();
+
+        if (!granted || !uidOk || !code) return lockPortal('Kode akses portal belum terverifikasi.', false);
+
+        unsubAccess = fsdb.collection(ACCESS_COLLECTION)
+          .where('recipientUid', 'in', [user.uid, 'ALL'])
+          .onSnapshot(async snap => {
+            let matched = null;
+            snap.forEach(doc => {
+              const d = doc.data() || {};
+              if (String(d.code || '').trim().toUpperCase() === code) matched = d;
+            });
+
+            if (!matched || matched.status === 'suspended' || matched.status === 'revoked' || matched.suspended === true || matched.active === false) {
+              clearSession();
+              return lockPortal('Akses tidak aktif, dicabut, atau di-suspend.', false);
+            }
+            if (matched.expiresAtMs && Date.now() >= Number(matched.expiresAtMs)) {
+              clearSession();
+              return lockPortal('Kode akses portal sudah kedaluwarsa.', false);
+            }
+
+            if (matched.expiresAtMs) writeSession(ACCESS_EXPIRES_KEY, String(matched.expiresAtMs));
+            startExpiryCountdown(matched.expiresAtMs || 0);
+            unlockPortal();
+            await initTokens(user.uid);
+            if (!tickTimer) tickTimer = setInterval(fetchLivePrice, 1500);
+            if (!booted) { booted = true; await startNewScan(true); }
+          }, () => lockPortal('Gagal memverifikasi status kode di Firestore.', false));
+      });
+    })();
+  </script>
+</body>
+</html>
