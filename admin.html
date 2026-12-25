@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Margin Safety Capital — Admin Access Console</title>
+
+  <!-- Monochrome Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000000'/%3E%3Ctext x='32' y='44' font-family='Georgia, serif' font-size='38' fill='%23FFFFFF' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts matching index.html -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Inter:wght@400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0 !important;
+    }
+
+    :root {
+      --bg-black: #000000;
+      --bg-elevated: #060606;
+      --bg-highlight: #0E0E0E;
+      --text-primary: #FFFFFF;
+      --text-secondary: #A3A3A3;
+      --text-muted: #666666;
+      --text-dim: #525252;
+      --rule-subtle: #141414;
+      --rule-ledger: #171717;
+      --rule-main: #1F1F1F;
+      --rule-strong: #2E2E2E;
+      --rule-btn: #3A3A3A;
+
+      --font-wordmark: 'Playfair Display', Georgia, serif;
+      --font-prose: 'EB Garamond', Georgia, serif;
+      --font-meta: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html {
+      background-color: var(--bg-black);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--text-primary);
+      font-family: var(--font-prose);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background-color: rgba(0, 0, 0, 0.94);
+      border-bottom: 1px solid var(--rule-subtle);
+      z-index: 50;
+    }
+
+    .top-bar-inner {
+      max-width: 1040px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .top-brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .top-brand {
+      font-family: var(--font-meta);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .mode-badge {
+      font-family: var(--font-meta);
+      font-size: 8.5px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      border: 1px solid var(--rule-strong);
+      padding: 3px 8px;
+      white-space: nowrap;
+    }
+
+    .mode-badge.live {
+      color: var(--text-primary);
+      border-color: var(--text-secondary);
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      white-space: nowrap;
+    }
+
+    .ctrl-link {
+      font-family: var(--font-meta);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .ctrl-link:hover {
+      color: var(--text-primary);
+    }
+
+    .ctrl-divider {
+      width: 1px;
+      height: 12px;
+      background-color: var(--rule-strong);
+    }
+
+    /* COMMON TYPOGRAPHY & BUTTONS */
+    .meta-label {
+      font-family: var(--font-meta);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .outline-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-meta);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      border: 1px solid var(--rule-btn);
+      padding: 13px 26px;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .outline-btn:hover {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+    }
+
+    .outline-btn:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .outline-btn-primary {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+    }
+
+    .outline-btn-primary:hover {
+      background-color: var(--text-primary);
+      color: var(--bg-black);
+    }
+
+    .outline-btn-sm {
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      padding: 8px 14px;
+    }
+
+    .outline-btn-danger {
+      border-color: var(--text-secondary);
+      color: var(--text-primary);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--rule-btn);
+      color: var(--text-primary);
+      font-family: var(--font-prose);
+      font-size: 17px;
+      padding: 10px 0;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field-input:focus {
+      border-bottom-color: var(--text-primary);
+    }
+
+    .field-input::placeholder {
+      color: var(--text-dim);
+    }
+
+    .field-input-mono {
+      font-family: var(--font-meta);
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .field-textarea {
+      resize: vertical;
+      min-height: 76px;
+      line-height: 1.55;
+    }
+
+    /* LOGIN SCREEN */
+    .auth-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 96px 24px 48px;
+    }
+
+    .auth-panel {
+      width: 100%;
+      max-width: 440px;
+      border: 1px solid var(--rule-strong);
+      padding: 44px 36px;
+      background-color: var(--bg-black);
+    }
+
+    .auth-title {
+      font-family: var(--font-wordmark);
+      font-size: 30px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-top: 10px;
+      margin-bottom: 28px;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .status-line {
+      font-family: var(--font-prose);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      border-left: 1px solid var(--rule-btn);
+      padding-left: 12px;
+    }
+
+    .status-line.ok {
+      color: var(--text-primary);
+      border-left-color: var(--text-primary);
+    }
+
+    /* MAIN DASHBOARD */
+    .page-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 96px 28px 80px;
+    }
+
+    .dash-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--rule-main);
+    }
+
+    .dash-title {
+      font-family: var(--font-wordmark);
+      font-weight: 400;
+      font-size: clamp(1.65rem, 3.4vw, 2.6rem);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-top: 8px;
+    }
+
+    .dash-user {
+      font-family: var(--font-meta);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .notice-bar {
+      margin-top: 24px;
+      border: 1px solid var(--rule-main);
+      padding: 16px 20px;
+      background-color: var(--bg-elevated);
+      font-family: var(--font-prose);
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .notice-bar strong {
+      color: var(--text-primary);
+      font-weight: 400;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* METRICS LEDGER STRIP */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--rule-main);
+      margin-top: 32px;
+      padding-bottom: 28px;
+      gap: 24px;
+    }
+
+    .stat-item {
+      border-left: 1px solid var(--rule-ledger);
+      padding-left: 18px;
+    }
+
+    .stat-item:first-child {
+      border-left: none;
+      padding-left: 0;
+    }
+
+    .stat-val {
+      font-family: var(--font-wordmark);
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-top: 6px;
+    }
+
+    /* REQUESTS SECTION */
+    .req-section {
+      margin-top: 48px;
+    }
+
+    .panel-head {
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule-ledger);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pending-pill {
+      font-family: var(--font-meta);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bg-black);
+      background-color: var(--text-primary);
+      padding: 3px 9px;
+      white-space: nowrap;
+    }
+
+    .req-list {
+      border-top: 1px solid var(--rule-ledger);
+    }
+
+    .req-row {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--rule-ledger);
+    }
+
+    .req-row.is-resolved {
+      opacity: 0.68;
+    }
+
+    .req-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .req-name-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .req-name {
+      font-family: var(--font-prose);
+      font-size: 20px;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .req-email {
+      font-family: var(--font-meta);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      word-break: break-all;
+    }
+
+    .req-note {
+      font-family: var(--font-prose);
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      border-left: 1px solid var(--rule-strong);
+      padding-left: 12px;
+      margin: 10px 0 12px;
+      word-break: break-word;
+    }
+
+    .req-note.empty {
+      color: var(--text-dim);
+      font-style: italic;
+    }
+
+    /* WORKSPACE TWO COLUMNS */
+    .workspace {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 56px;
+      margin-top: 56px;
+      align-items: start;
+    }
+
+    .target-banner {
+      border: 1px solid var(--text-secondary);
+      background-color: var(--bg-highlight);
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .target-banner-info {
+      font-family: var(--font-meta);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      word-break: break-word;
+    }
+
+    .target-banner-info strong {
+      display: block;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .issue-form {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .code-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .code-row .field-input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 6px;
+    }
+
+    /* LIST / HISTORY */
+    .list-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .filter-tab {
+      font-family: var(--font-meta);
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      padding-bottom: 4px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .filter-tab:hover {
+      color: var(--text-secondary);
+    }
+
+    .filter-tab.active {
+      color: var(--text-primary);
+      border-bottom-color: var(--text-primary);
+    }
+
+    .search-input {
+      width: 240px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--rule-strong);
+      color: var(--text-primary);
+      font-family: var(--font-meta);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      padding: 6px 0;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-bottom-color: var(--text-primary);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 9.5px;
+    }
+
+    .msg-list {
+      border-top: 1px solid var(--rule-ledger);
+    }
+
+    .msg-row {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--rule-ledger);
+    }
+
+    .msg-row.revoked {
+      opacity: 0.62;
+    }
+
+    .msg-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .msg-code-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .msg-code {
+      font-family: var(--font-meta);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      color: var(--text-primary);
+    }
+
+    .msg-row.revoked .msg-code {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .status-tag {
+      font-family: var(--font-meta);
+      font-size: 8.5px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border: 1px solid var(--rule-strong);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .status-tag.active {
+      color: var(--text-primary);
+      border-color: var(--text-secondary);
+    }
+
+    .status-tag.pending {
+      color: var(--text-primary);
+      border-color: var(--text-primary);
+      background-color: var(--bg-highlight);
+    }
+
+    .status-tag.scope {
+      color: var(--text-secondary);
+      border-color: var(--rule-strong);
+    }
+
+    .msg-time {
+      font-family: var(--font-meta);
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+
+    .msg-subject {
+      font-family: var(--font-prose);
+      font-size: 18px;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .msg-body {
+      font-family: var(--font-prose);
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .msg-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--font-meta);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      word-break: break-all;
+    }
+
+    .msg-meta-row .raw-case {
+      text-transform: none;
+      letter-spacing: 0.04em;
+    }
+
+    .msg-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .empty-state {
+      padding: 36px 0;
+      border-top: 1px solid var(--rule-ledger);
+      font-family: var(--font-prose);
+      font-size: 16.5px;
+      color: var(--text-muted);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 20px;
+      }
+
+      .stat-item:nth-child(3) {
+        border-left: none;
+        padding-left: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .top-bar-inner {
+        padding: 0 16px;
+      }
+
+      .top-brand {
+        font-size: 9px;
+        letter-spacing: 0.16em;
+      }
+
+      .mode-badge {
+        display: none;
+      }
+
+      .top-controls {
+        gap: 10px;
+      }
+
+      .page-wrap {
+        padding: 84px 20px 64px;
+      }
+
+      .dash-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .dash-user {
+        text-align: left;
+      }
+
+      .search-input {
+        width: 100%;
+      }
+
+      .msg-row-top,
+      .req-row-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+
+      .auth-panel {
+        padding: 34px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== TOP BAR ==================== -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-brand-wrap">
+        <span class="top-brand">PRIVATE OFFICE / ADMIN</span>
+        <span class="mode-badge" id="mode-badge">MODE LOKAL</span>
+      </div>
+      <div class="top-controls">
+        <a href="index.html" class="ctrl-link">Lihat Web</a>
+        <span class="ctrl-divider hidden" id="logout-divider" aria-hidden="true"></span>
+        <button type="button" class="ctrl-link hidden" id="logout-btn">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== AUTH GATE (FIREBASE MODE) ==================== -->
+  <section class="auth-wrap hidden" id="auth-screen" aria-label="Login Admin">
+    <div class="auth-panel">
+      <p class="meta-label">Restricted Console</p>
+      <h1 class="auth-title">Admin Access</h1>
+      <form class="auth-form" id="login-form" novalidate>
+        <div class="field-group">
+          <label class="meta-label" for="login-email">Email Admin</label>
+          <input type="email" id="login-email" class="field-input" placeholder="admin@domain.com" autocomplete="email" required />
+        </div>
+        <div class="field-group">
+          <label class="meta-label" for="login-password">Kata Sandi</label>
+          <input type="password" id="login-password" class="field-input" placeholder="••••••••" autocomplete="current-password" required />
+        </div>
+        <p class="status-line hidden" id="login-error" role="alert"></p>
+        <div>
+          <button type="submit" class="outline-btn outline-btn-primary" id="login-submit-btn">Masuk</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN DASHBOARD ==================== -->
+  <main class="page-wrap hidden" id="dashboard">
+    <div class="dash-header">
+      <div>
+        <p class="meta-label">01 / Kendali Kode Akses</p>
+        <h1 class="dash-title">Margin Safety Capital</h1>
+      </div>
+      <div class="dash-user" id="admin-identity">Mode Uji Lokal</div>
+    </div>
+
+    <div class="notice-bar hidden" id="local-notice">
+      <strong>Mode Uji Lokal aktif:</strong> Konfigurasi Firebase belum diisi, jadi data tersimpan sementara di browser ini (<code>localStorage</code>). Untuk uji coba real-time, buka <code>index.html</code> di tab lain pada browser &amp; server lokal yang sama.
+    </div>
+
+    <!-- STATS STRIP -->
+    <section class="stats-grid" aria-label="Ringkasan">
+      <div class="stat-item">
+        <span class="meta-label">Permintaan Baru</span>
+        <div class="stat-val" id="stat-pending">0</div>
+      </div>
+      <div class="stat-item">
+        <span class="meta-label">Total Terbit</span>
+        <div class="stat-val" id="stat-total">0</div>
+      </div>
+      <div class="stat-item">
+        <span class="meta-label">Kode Aktif</span>
+        <div class="stat-val" id="stat-active">0</div>
+      </div>
+      <div class="stat-item">
+        <span class="meta-label">Hari Ini</span>
+        <div class="stat-val" id="stat-today">0</div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: INCOMING ACCESS REQUESTS -->
+    <section class="req-section" aria-label="Permintaan Kode Akses">
+      <div class="panel-head">
+        <p class="meta-label">02 / Permintaan Kode Akses</p>
+        <span class="pending-pill hidden" id="pending-pill">0 MENUNGGU</span>
+      </div>
+
+      <p class="status-line hidden" id="req-feedback" aria-live="polite" style="margin-bottom: 18px;"></p>
+
+      <div class="list-toolbar">
+        <div class="filter-tabs" role="tablist" aria-label="Filter Permintaan">
+          <button type="button" class="filter-tab req-filter-tab active" data-req-filter="pending" role="tab" aria-selected="true">Menunggu</button>
+          <button type="button" class="filter-tab req-filter-tab" data-req-filter="approved" role="tab" aria-selected="false">Disetujui</button>
+          <button type="button" class="filter-tab req-filter-tab" data-req-filter="rejected" role="tab" aria-selected="false">Ditolak</button>
+          <button type="button" class="filter-tab req-filter-tab" data-req-filter="all" role="tab" aria-selected="false">Semua</button>
+        </div>
+        <input type="search" class="search-input" id="req-search-input" placeholder="Cari nama / email / catatan" aria-label="Cari permintaan kode akses" />
+      </div>
+
+      <div id="req-container"></div>
+    </section>
+
+    <div class="workspace">
+      <!-- LEFT: ISSUE FORM -->
+      <section id="issue-section" aria-label="Terbitkan Kode Akses">
+        <div class="panel-head">
+          <p class="meta-label">03 / Terbitkan Kode Baru</p>
+        </div>
+
+        <div class="target-banner hidden" id="target-banner">
+          <div class="target-banner-info">
+            <strong>Kirim Privat ke Pemohon</strong>
+            <span id="target-banner-text"></span>
+          </div>
+          <div>
+            <button type="button" class="outline-btn outline-btn-sm" id="clear-target-btn">Batalkan (Kirim Umum)</button>
+          </div>
+        </div>
+
+        <form class="issue-form" id="issue-form" novalidate>
+          <div class="field-group">
+            <label class="meta-label" for="f-code">Kode Akses</label>
+            <div class="code-row">
+              <input type="text" id="f-code" class="field-input field-input-mono" placeholder="MSC-XXXX-XXXX" autocomplete="off" required />
+              <button type="button" class="outline-btn outline-btn-sm" id="gen-code-btn">Acak</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="meta-label" for="f-from">Pengirim</label>
+            <input type="text" id="f-from" class="field-input" value="Private Office" placeholder="Private Office" />
+          </div>
+
+          <div class="field-group">
+            <label class="meta-label" for="f-subject">Perihal</label>
+            <input type="text" id="f-subject" class="field-input" value="Kode Akses Diterbitkan" placeholder="Kode Akses Diterbitkan" />
+          </div>
+
+          <div class="field-group">
+            <label class="meta-label" for="f-recipient">Label / Tujuan</label>
+            <input type="text" id="f-recipient" class="field-input" placeholder="Kosong = Umum (semua user login)" />
+          </div>
+
+          <div class="field-group">
+            <label class="meta-label" for="f-body">Pesan / Catatan</label>
+            <textarea id="f-body" class="field-input field-textarea" placeholder="Gunakan kode berikut untuk verifikasi akses privat.">Gunakan kode berikut untuk verifikasi akses privat.</textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="outline-btn outline-btn-primary" id="submit-btn">Kirim Kode Akses</button>
+            <p class="status-line hidden" id="form-feedback" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <!-- RIGHT: ISSUED CODES LIST -->
+      <section aria-label="Riwayat Kode Terkirim">
+        <div class="panel-head">
+          <p class="meta-label">04 / Riwayat &amp; Kontrol</p>
+        </div>
+
+        <div class="list-toolbar">
+          <div class="filter-tabs" role="tablist" aria-label="Filter Status">
+            <button type="button" class="filter-tab msg-filter-tab active" data-filter="all" role="tab" aria-selected="true">Semua</button>
+            <button type="button" class="filter-tab msg-filter-tab" data-filter="active" role="tab" aria-selected="false">Aktif</button>
+            <button type="button" class="filter-tab msg-filter-tab" data-filter="revoked" role="tab" aria-selected="false">Dicabut</button>
+          </div>
+          <input type="search" class="search-input" id="search-input" placeholder="Cari kode / penerima" aria-label="Cari kode atau penerima" />
+        </div>
+
+        <div id="list-container"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Firebase Compat SDK (sesuai dengan index.html v10.12.2) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------
+       * KONFIGURASI FIREBASE (HARUS SAMA DENGAN index.html)
+       * ------------------------------------------------------------ */
+      var FIREBASE_CONFIG = {
+        apiKey: 'AIzaSyAXOUTVqMsg8Hr2VvS3pLlJurlCNSCjTUw',
+        authDomain: 'webid-fda32.firebaseapp.com',
+        databaseURL: 'https://webid-fda32-default-rtdb.firebaseio.com',
+        projectId: 'webid-fda32',
+        storageBucket: 'webid-fda32.firebasestorage.app',
+        messagingSenderId: '734292003802',
+        appId: '1:734292003802:web:cacccdaa24824004be0ee3',
+        measurementId: 'G-W21TCL66NK'
+      };
+
+      /* ------------------------------------------------------------
+       * IDENTITAS ADMIN YANG DIIZINKAN
+       * Tempel User UID margin@id.com dari Firebase Console -> Users.
+       * ------------------------------------------------------------ */
+      var ADMIN_EMAIL = 'margin@id.com';
+      var ADMIN_UID = '';
+
+      var BASE_TITLE = 'Margin Safety Capital — Admin Access Console';
+      var STORAGE_KEY = 'mms_inbox_messages_v1';
+      var REQUESTS_STORAGE_KEY = 'mms_access_requests_v1';
+      var COLLECTION_NAME = 'access_messages';
+      var REQUESTS_COLLECTION = 'access_requests';
+
+      var useFirebase = Boolean(
+        FIREBASE_CONFIG.apiKey &&
+        FIREBASE_CONFIG.projectId &&
+        typeof firebase !== 'undefined'
+      );
+
+      var auth = null;
+      var db = null;
+      var unsubscribeSnapshot = null;
+      var unsubscribeRequests = null;
+
+      var messages = [];
+      var requests = [];
+      var linkedRequest = null;
+
+      var activeFilter = 'all';
+      var searchQuery = '';
+      var activeReqFilter = 'pending';
+      var reqSearchQuery = '';
+
+      var pendingDeleteId = null;
+      var pendingDeleteTimer = null;
+      var pendingRejectReqId = null;
+      var pendingRejectTimer = null;
+      var pendingDeleteReqId = null;
+      var pendingDeleteReqTimer = null;
+
+      /* Elements */
+      var modeBadge = document.getElementById('mode-badge');
+      var authScreen = document.getElementById('auth-screen');
+      var dashboard = document.getElementById('dashboard');
+      var logoutBtn = document.getElementById('logout-btn');
+      var logoutDivider = document.getElementById('logout-divider');
+      var adminIdentity = document.getElementById('admin-identity');
+      var localNotice = document.getElementById('local-notice');
+      var loginForm = document.getElementById('login-form');
+      var loginError = document.getElementById('login-error');
+      var loginSubmitBtn = document.getElementById('login-submit-btn');
+      var issueForm = document.getElementById('issue-form');
+      var submitBtn = document.getElementById('submit-btn');
+      var formFeedback = document.getElementById('form-feedback');
+      var reqFeedback = document.getElementById('req-feedback');
+      var targetBanner = document.getElementById('target-banner');
+      var targetBannerText = document.getElementById('target-banner-text');
+      var pendingPill = document.getElementById('pending-pill');
+      var reqContainer = document.getElementById('req-container');
+      var listContainer = document.getElementById('list-container');
+
+      /* Helpers */
+      function generateCode() {
+        var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        var bytes = new Uint8Array(8);
+        if (window.crypto && window.crypto.getRandomValues) {
+          window.crypto.getRandomValues(bytes);
+        } else {
+          for (var i = 0; i < 8; i++) {
+            bytes[i] = Math.floor(Math.random() * 256);
+          }
+        }
+        var out = '';
+        for (var j = 0; j < 8; j++) {
+          if (j === 4) out += '-';
+          out += chars.charAt(bytes[j] % chars.length);
+        }
+        return 'MSC-' + out;
+      }
+
+      function formatDisplayTime(ts) {
+        var d = new Date(ts);
+        var date = d.toLocaleDateString('id-ID', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric'
+        });
+        var time = d.toLocaleTimeString('id-ID', {
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+        return date + ' · ' + time;
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(function () {
+            legacyCopy(text);
+          });
+        } else {
+          legacyCopy(text);
+        }
+      }
+
+      function legacyCopy(text) {
+        var temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'absolute';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) {
+          // Silently ignore
+        }
+        document.body.removeChild(temp);
+      }
+
+      function showLineFeedback(el, text, isOk) {
+        el.textContent = text;
+        el.classList.remove('hidden', 'ok');
+        if (isOk) el.classList.add('ok');
+      }
+
+      function clearLineFeedback(el) {
+        el.textContent = '';
+        el.classList.add('hidden');
+        el.classList.remove('ok');
+      }
+
+      function showFeedback(text, isOk) {
+        showLineFeedback(formFeedback, text, isOk);
+      }
+
+      function clearFeedback() {
+        clearLineFeedback(formFeedback);
+      }
+
+      function showReqFeedback(text, isOk) {
+        showLineFeedback(reqFeedback, text, isOk);
+      }
+
+      function clearReqFeedback() {
+        clearLineFeedback(reqFeedback);
+      }
+
+      function showLoginError(text) {
+        loginError.textContent = text;
+        loginError.classList.remove('hidden');
+      }
+
+      /* Local Storage Helpers */
+      function loadLocalList(key) {
+        try {
+          var raw = window.localStorage.getItem(key);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveLocalList(key, list) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(list));
+        } catch (err) {
+          showFeedback('Gagal menyimpan ke localStorage browser.', false);
+        }
+      }
+
+      /* Target Request Binding */
+      function setLinkedRequest(req) {
+        linkedRequest = req || null;
+        if (!linkedRequest) {
+          targetBanner.classList.add('hidden');
+          targetBannerText.textContent = '';
+          submitBtn.textContent = 'Kirim Kode Akses';
+          return;
+        }
+
+        var label = (linkedRequest.displayName || 'Pemohon') +
+          (linkedRequest.email ? ' (' + linkedRequest.email + ')' : '');
+        targetBannerText.textContent = label;
+        targetBanner.classList.remove('hidden');
+        submitBtn.textContent = 'Setujui & Kirim Kode';
+
+        document.getElementById('f-recipient').value = label;
+        if (!document.getElementById('f-code').value.trim()) {
+          document.getElementById('f-code').value = generateCode();
+        }
+        clearFeedback();
+        document.getElementById('issue-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      /* Stats */
+      function updateStats() {
+        var total = messages.length;
+        var activeCount = 0;
+        var todayCount = 0;
+        var pendingReqCount = 0;
+        var todayStr = new Date().toDateString();
+
+        messages.forEach(function (m) {
+          if (!m) return;
+          if (m.active !== false) activeCount += 1;
+          if (m.createdAt && new Date(m.createdAt).toDateString() === todayStr) {
+            todayCount += 1;
+          }
+        });
+
+        requests.forEach(function (r) {
+          if (r && (r.status || 'pending') === 'pending') {
+            pendingReqCount += 1;
+          }
+        });
+
+        document.getElementById('stat-pending').textContent = String(pendingReqCount);
+        document.getElementById('stat-total').textContent = String(total);
+        document.getElementById('stat-active').textContent = String(activeCount);
+        document.getElementById('stat-today').textContent = String(todayCount);
+
+        pendingPill.textContent = pendingReqCount + ' MENUNGGU';
+        pendingPill.classList.toggle('hidden', pendingReqCount === 0);
+        document.title = pendingReqCount > 0
+          ? '(' + pendingReqCount + ') ' + BASE_TITLE
+          : BASE_TITLE;
+      }
+
+      /* Render Access Requests safely via DOM APIs */
+      function renderRequests() {
+        updateStats();
+        while (reqContainer.firstChild) {
+          reqContainer.removeChild(reqContainer.firstChild);
+        }
+
+        var q = reqSearchQuery.trim().toLowerCase();
+        var filtered = requests.filter(function (r) {
+          if (!r) return false;
+          var st = r.status || 'pending';
+          if (activeReqFilter !== 'all' && st !== activeReqFilter) return false;
+          if (q) {
+            var haystack = [
+              r.displayName || '',
+              r.email || '',
+              r.uid || '',
+              r.note || '',
+              r.issuedCode || ''
+            ].join(' ').toLowerCase();
+            return haystack.indexOf(q) !== -1;
+          }
+          return true;
+        });
+
+        if (!filtered.length) {
+          var empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = requests.length
+            ? 'Tidak ada permintaan kode akses pada filter atau pencarian ini.'
+            : 'Belum ada permintaan kode akses yang masuk.';
+          reqContainer.appendChild(empty);
+          return;
+        }
+
+        var listEl = document.createElement('div');
+        listEl.className = 'req-list';
+
+        filtered.forEach(function (r) {
+          var st = r.status || 'pending';
+          var isPending = st === 'pending';
+          var row = document.createElement('article');
+          row.className = 'req-row' + (isPending ? '' : ' is-resolved');
+
+          var top = document.createElement('div');
+          top.className = 'req-row-top';
+
+          var nameWrap = document.createElement('div');
+          nameWrap.className = 'req-name-wrap';
+
+          var nameEl = document.createElement('span');
+          nameEl.className = 'req-name';
+          nameEl.textContent = r.displayName || r.email || 'Pengguna Google';
+
+          var badge = document.createElement('span');
+          badge.className = 'status-tag' +
+            (st === 'pending' ? ' pending' : (st === 'approved' ? ' active' : ''));
+          badge.textContent = st === 'pending'
+            ? 'MENUNGGU'
+            : (st === 'approved' ? 'DISETUJUI' : 'DITOLAK');
+
+          nameWrap.appendChild(nameEl);
+          nameWrap.appendChild(badge);
+          top.appendChild(nameWrap);
+
+          if (r.time) {
+            var timeEl = document.createElement('span');
+            timeEl.className = 'msg-time';
+            timeEl.textContent = r.time;
+            top.appendChild(timeEl);
+          }
+
+          row.appendChild(top);
+
+          if (r.email) {
+            var emailEl = document.createElement('div');
+            emailEl.className = 'req-email';
+            emailEl.textContent = r.email;
+            row.appendChild(emailEl);
+          }
+
+          var noteEl = document.createElement('p');
+          noteEl.className = 'req-note' + (r.note ? '' : ' empty');
+          noteEl.textContent = r.note || 'Tanpa catatan keperluan.';
+          row.appendChild(noteEl);
+
+          var metaRow = document.createElement('div');
+          metaRow.className = 'msg-meta-row';
+
+          if (r.uid) {
+            var uidMeta = document.createElement('span');
+            uidMeta.className = 'raw-case';
+            var shortUid = r.uid.length > 16
+              ? r.uid.slice(0, 8) + '…' + r.uid.slice(-6)
+              : r.uid;
+            uidMeta.textContent = 'UID: ' + shortUid;
+            metaRow.appendChild(uidMeta);
+          }
+
+          if (r.issuedCode) {
+            var codeMeta = document.createElement('span');
+            codeMeta.textContent = 'Kode Terkirim: ' + r.issuedCode;
+            metaRow.appendChild(codeMeta);
+          }
+
+          row.appendChild(metaRow);
+
+          var actions = document.createElement('div');
+          actions.className = 'msg-actions';
+
+          var processBtn = document.createElement('button');
+          processBtn.type = 'button';
+          processBtn.className = 'outline-btn outline-btn-sm' + (isPending ? ' outline-btn-primary' : '');
+          processBtn.textContent = isPending ? 'Proses & Kirim' : 'Kirim Kode Baru';
+          processBtn.addEventListener('click', function () {
+            clearReqFeedback();
+            setLinkedRequest(r);
+          });
+          actions.appendChild(processBtn);
+
+          if (r.email) {
+            var copyEmailBtn = document.createElement('button');
+            copyEmailBtn.type = 'button';
+            copyEmailBtn.className = 'outline-btn outline-btn-sm';
+            copyEmailBtn.textContent = 'Salin Email';
+            copyEmailBtn.addEventListener('click', function () {
+              copyText(String(r.email));
+              copyEmailBtn.textContent = 'Tersalin';
+              setTimeout(function () {
+                copyEmailBtn.textContent = 'Salin Email';
+              }, 1600);
+            });
+            actions.appendChild(copyEmailBtn);
+          }
+
+          if (isPending) {
+            var rejectBtn = document.createElement('button');
+            rejectBtn.type = 'button';
+            var isConfirmReject = pendingRejectReqId === r.id;
+            rejectBtn.className = 'outline-btn outline-btn-sm' + (isConfirmReject ? ' outline-btn-danger' : '');
+            rejectBtn.textContent = isConfirmReject ? 'Yakin Tolak?' : 'Tolak';
+            rejectBtn.addEventListener('click', function () {
+              if (pendingRejectReqId !== r.id) {
+                pendingRejectReqId = r.id;
+                clearTimeout(pendingRejectTimer);
+                pendingRejectTimer = setTimeout(function () {
+                  pendingRejectReqId = null;
+                  renderRequests();
+                }, 3500);
+                renderRequests();
+                return;
+              }
+              pendingRejectReqId = null;
+              clearTimeout(pendingRejectTimer);
+              rejectRequest(r.id);
+            });
+            actions.appendChild(rejectBtn);
+          } else {
+            var delReqBtn = document.createElement('button');
+            delReqBtn.type = 'button';
+            var isConfirmDelReq = pendingDeleteReqId === r.id;
+            delReqBtn.className = 'outline-btn outline-btn-sm' + (isConfirmDelReq ? ' outline-btn-danger' : '');
+            delReqBtn.textContent = isConfirmDelReq ? 'Yakin Hapus?' : 'Hapus';
+            delReqBtn.addEventListener('click', function () {
+              if (pendingDeleteReqId !== r.id) {
+                pendingDeleteReqId = r.id;
+                clearTimeout(pendingDeleteReqTimer);
+                pendingDeleteReqTimer = setTimeout(function () {
+                  pendingDeleteReqId = null;
+                  renderRequests();
+                }, 3500);
+                renderRequests();
+                return;
+              }
+              pendingDeleteReqId = null;
+              clearTimeout(pendingDeleteReqTimer);
+              deleteRequest(r.id);
+            });
+            actions.appendChild(delReqBtn);
+          }
+
+          row.appendChild(actions);
+          listEl.appendChild(row);
+        });
+
+        reqContainer.appendChild(listEl);
+      }
+
+      /* Render Issued Codes List safely via DOM APIs */
+      function renderList() {
+        updateStats();
+        while (listContainer.firstChild) {
+          listContainer.removeChild(listContainer.firstChild);
+        }
+
+        var q = searchQuery.trim().toLowerCase();
+        var filtered = messages.filter(function (m) {
+          if (!m) return false;
+          var isActive = m.active !== false;
+          if (activeFilter === 'active' && !isActive) return false;
+          if (activeFilter === 'revoked' && isActive) return false;
+          if (q) {
+            var haystack = [
+              m.code || '',
+              m.subject || '',
+              m.recipient || '',
+              m.recipientEmail || '',
+              m.from || '',
+              m.body || ''
+            ].join(' ').toLowerCase();
+            return haystack.indexOf(q) !== -1;
+          }
+          return true;
+        });
+
+        if (!filtered.length) {
+          var empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = messages.length
+            ? 'Tidak ada kode yang sesuai dengan filter atau pencarian.'
+            : 'Belum ada kode akses yang diterbitkan.';
+          listContainer.appendChild(empty);
+          return;
+        }
+
+        var listEl = document.createElement('div');
+        listEl.className = 'msg-list';
+
+        filtered.forEach(function (m) {
+          var isActive = m.active !== false;
+          var isPrivate = Boolean(m.recipientUid && m.recipientUid !== 'ALL');
+          var row = document.createElement('article');
+          row.className = 'msg-row' + (isActive ? '' : ' revoked');
+
+          var top = document.createElement('div');
+          top.className = 'msg-row-top';
+
+          var codeWrap = document.createElement('div');
+          codeWrap.className = 'msg-code-wrap';
+
+          var codeEl = document.createElement('span');
+          codeEl.className = 'msg-code';
+          codeEl.textContent = m.code || '—';
+
+          var badge = document.createElement('span');
+          badge.className = 'status-tag' + (isActive ? ' active' : '');
+          badge.textContent = isActive ? 'AKTIF' : 'DICABUT';
+
+          var scopeBadge = document.createElement('span');
+          scopeBadge.className = 'status-tag scope';
+          scopeBadge.textContent = !m.recipientUid
+            ? 'LAMA'
+            : (isPrivate ? 'PRIVAT' : 'UMUM');
+
+          codeWrap.appendChild(codeEl);
+          codeWrap.appendChild(badge);
+          codeWrap.appendChild(scopeBadge);
+          top.appendChild(codeWrap);
+
+          if (m.time) {
+            var timeEl = document.createElement('span');
+            timeEl.className = 'msg-time';
+            timeEl.textContent = m.time;
+            top.appendChild(timeEl);
+          }
+
+          row.appendChild(top);
+
+          if (m.subject) {
+            var subjEl = document.createElement('div');
+            subjEl.className = 'msg-subject';
+            subjEl.textContent = m.subject;
+            row.appendChild(subjEl);
+          }
+
+          if (m.body) {
+            var bodyEl = document.createElement('p');
+            bodyEl.className = 'msg-body';
+            bodyEl.textContent = m.body;
+            row.appendChild(bodyEl);
+          }
+
+          var metaRow = document.createElement('div');
+          metaRow.className = 'msg-meta-row';
+
+          var fromMeta = document.createElement('span');
+          fromMeta.textContent = 'Dari: ' + (m.from || 'Private Office');
+          metaRow.appendChild(fromMeta);
+
+          if (m.recipientEmail) {
+            var emailMeta = document.createElement('span');
+            emailMeta.className = 'raw-case';
+            emailMeta.textContent = 'Akun: ' + m.recipientEmail;
+            metaRow.appendChild(emailMeta);
+          } else if (m.recipient) {
+            var recMeta = document.createElement('span');
+            recMeta.textContent = 'Tujuan: ' + m.recipient;
+            metaRow.appendChild(recMeta);
+          }
+
+          row.appendChild(metaRow);
+
+          var actions = document.createElement('div');
+          actions.className = 'msg-actions';
+
+          var copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'outline-btn outline-btn-sm';
+          copyBtn.textContent = 'Salin';
+          copyBtn.addEventListener('click', function () {
+            copyText(String(m.code || ''));
+            copyBtn.textContent = 'Tersalin';
+            setTimeout(function () {
+              copyBtn.textContent = 'Salin';
+            }, 1600);
+          });
+
+          var toggleBtn = document.createElement('button');
+          toggleBtn.type = 'button';
+          toggleBtn.className = 'outline-btn outline-btn-sm';
+          toggleBtn.textContent = isActive ? 'Cabut' : 'Aktifkan';
+          toggleBtn.addEventListener('click', function () {
+            toggleMessageActive(m.id, !isActive);
+          });
+
+          var deleteBtn = document.createElement('button');
+          deleteBtn.type = 'button';
+          var isConfirming = pendingDeleteId === m.id;
+          deleteBtn.className = 'outline-btn outline-btn-sm' + (isConfirming ? ' outline-btn-danger' : '');
+          deleteBtn.textContent = isConfirming ? 'Yakin Hapus?' : 'Hapus';
+          deleteBtn.addEventListener('click', function () {
+            if (pendingDeleteId !== m.id) {
+              pendingDeleteId = m.id;
+              clearTimeout(pendingDeleteTimer);
+              pendingDeleteTimer = setTimeout(function () {
+                pendingDeleteId = null;
+                renderList();
+              }, 3500);
+              renderList();
+              return;
+            }
+            pendingDeleteId = null;
+            clearTimeout(pendingDeleteTimer);
+            deleteMessage(m.id);
+          });
+
+          actions.appendChild(copyBtn);
+          actions.appendChild(toggleBtn);
+          actions.appendChild(deleteBtn);
+          row.appendChild(actions);
+
+          listEl.appendChild(row);
+        });
+
+        listContainer.appendChild(listEl);
+      }
+
+      /* CRUD Operations */
+      function addMessageRecord(record, reqToApprove) {
+        if (useFirebase) {
+          submitBtn.disabled = true;
+          var batch = db.batch();
+          batch.set(db.collection(COLLECTION_NAME).doc(record.id), record);
+
+          if (reqToApprove && reqToApprove.id) {
+            batch.update(db.collection(REQUESTS_COLLECTION).doc(reqToApprove.id), {
+              status: 'approved',
+              issuedCode: record.code,
+              resolvedAt: record.createdAt
+            });
+          }
+
+          return batch.commit()
+            .then(function () {
+              var msg = reqToApprove
+                ? 'Kode ' + record.code + ' dikirim khusus ke ' + (reqToApprove.email || reqToApprove.displayName) + '.'
+                : 'Kode ' + record.code + ' berhasil dikirim secara real-time (umum).';
+              showFeedback(msg, true);
+              setLinkedRequest(null);
+              document.getElementById('f-code').value = generateCode();
+              document.getElementById('f-recipient').value = '';
+            })
+            .catch(function (err) {
+              showFeedback('Gagal mengirim: ' + (err.message || 'Periksa Security Rules Firebase.'), false);
+            })
+            .finally(function () {
+              submitBtn.disabled = false;
+            });
+        }
+
+        messages.unshift(record);
+        saveLocalList(STORAGE_KEY, messages);
+
+        if (reqToApprove && reqToApprove.id) {
+          requests.forEach(function (r) {
+            if (r && r.id === reqToApprove.id) {
+              r.status = 'approved';
+              r.issuedCode = record.code;
+              r.resolvedAt = record.createdAt;
+            }
+          });
+          saveLocalList(REQUESTS_STORAGE_KEY, requests);
+          renderRequests();
+        }
+
+        renderList();
+        showFeedback('Kode ' + record.code + ' tersimpan di kotak masuk lokal.', true);
+        setLinkedRequest(null);
+        document.getElementById('f-code').value = generateCode();
+        document.getElementById('f-recipient').value = '';
+      }
+
+      function rejectRequest(id) {
+        clearReqFeedback();
+        var now = Date.now();
+        if (useFirebase) {
+          db.collection(REQUESTS_COLLECTION).doc(id).update({
+            status: 'rejected',
+            resolvedAt: now
+          })
+            .then(function () {
+              showReqFeedback('Permintaan telah ditandai ditolak.', true);
+              if (linkedRequest && linkedRequest.id === id) setLinkedRequest(null);
+            })
+            .catch(function (err) {
+              showReqFeedback('Gagal menolak permintaan: ' + (err.message || 'Terjadi kesalahan.'), false);
+            });
+          return;
+        }
+
+        requests.forEach(function (r) {
+          if (r && r.id === id) {
+            r.status = 'rejected';
+            r.resolvedAt = now;
+          }
+        });
+        saveLocalList(REQUESTS_STORAGE_KEY, requests);
+        if (linkedRequest && linkedRequest.id === id) setLinkedRequest(null);
+        renderRequests();
+      }
+
+      function deleteRequest(id) {
+        clearReqFeedback();
+        if (useFirebase) {
+          db.collection(REQUESTS_COLLECTION).doc(id).delete()
+            .then(function () {
+              if (linkedRequest && linkedRequest.id === id) setLinkedRequest(null);
+            })
+            .catch(function (err) {
+              showReqFeedback('Gagal menghapus permintaan: ' + (err.message || 'Terjadi kesalahan.'), false);
+            });
+          return;
+        }
+
+        requests = requests.filter(function (r) {
+          return r && r.id !== id;
+        });
+        saveLocalList(REQUESTS_STORAGE_KEY, requests);
+        if (linkedRequest && linkedRequest.id === id) setLinkedRequest(null);
+        renderRequests();
+      }
+
+      function toggleMessageActive(id, nextState) {
+        if (useFirebase) {
+          db.collection(COLLECTION_NAME).doc(id).update({ active: nextState })
+            .catch(function (err) {
+              showFeedback('Gagal memperbarui status: ' + (err.message || 'Terjadi kesalahan.'), false);
+            });
+          return;
+        }
+
+        messages.forEach(function (m) {
+          if (m && m.id === id) m.active = nextState;
+        });
+        saveLocalList(STORAGE_KEY, messages);
+        renderList();
+      }
+
+      function deleteMessage(id) {
+        if (useFirebase) {
+          db.collection(COLLECTION_NAME).doc(id).delete()
+            .catch(function (err) {
+              showFeedback('Gagal menghapus: ' + (err.message || 'Terjadi kesalahan.'), false);
+            });
+          return;
+        }
+
+        messages = messages.filter(function (m) {
+          return m && m.id !== id;
+        });
+        saveLocalList(STORAGE_KEY, messages);
+        renderList();
+      }
+
+      /* UI Event Listeners */
+      document.getElementById('gen-code-btn').addEventListener('click', function () {
+        document.getElementById('f-code').value = generateCode();
+        clearFeedback();
+      });
+
+      document.getElementById('clear-target-btn').addEventListener('click', function () {
+        setLinkedRequest(null);
+        document.getElementById('f-recipient').value = '';
+      });
+
+      issueForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearFeedback();
+
+        var codeVal = document.getElementById('f-code').value.trim().toUpperCase();
+        var fromVal = document.getElementById('f-from').value.trim() || 'Private Office';
+        var subjectVal = document.getElementById('f-subject').value.trim() || 'Kode Akses Diterbitkan';
+        var recipientVal = document.getElementById('f-recipient').value.trim();
+        var bodyVal = document.getElementById('f-body').value.trim();
+
+        if (!codeVal) {
+          showFeedback('Kode akses tidak boleh kosong.', false);
+          return;
+        }
+
+        var duplicateActive = messages.some(function (m) {
+          return m && m.active !== false && String(m.code || '').trim().toUpperCase() === codeVal;
+        });
+        if (duplicateActive) {
+          showFeedback('Kode ' + codeVal + ' sudah aktif di daftar. Gunakan kode berbeda atau cabut kode lama.', false);
+          return;
+        }
+
+        var now = Date.now();
+        var record = {
+          id: 'mms_' + now + '_' + Math.random().toString(36).slice(2, 7),
+          from: fromVal,
+          subject: subjectVal,
+          code: codeVal,
+          recipient: recipientVal,
+          recipientUid: linkedRequest ? linkedRequest.uid : 'ALL',
+          recipientEmail: linkedRequest ? (linkedRequest.email || '') : '',
+          requestId: linkedRequest ? linkedRequest.id : '',
+          body: bodyVal,
+          active: true,
+          read: false,
+          time: formatDisplayTime(now),
+          createdAt: now
+        };
+
+        addMessageRecord(record, linkedRequest);
+      });
+
+      document.querySelectorAll('.req-filter-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeReqFilter = tab.getAttribute('data-req-filter');
+          document.querySelectorAll('.req-filter-tab').forEach(function (t) {
+            var isCurrent = t === tab;
+            t.classList.toggle('active', isCurrent);
+            t.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+          });
+          renderRequests();
+        });
+      });
+
+      document.getElementById('req-search-input').addEventListener('input', function (e) {
+        reqSearchQuery = e.target.value || '';
+        renderRequests();
+      });
+
+      document.querySelectorAll('.msg-filter-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeFilter = tab.getAttribute('data-filter');
+          document.querySelectorAll('.msg-filter-tab').forEach(function (t) {
+            var isCurrent = t === tab;
+            t.classList.toggle('active', isCurrent);
+            t.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+          });
+          renderList();
+        });
+      });
+
+      document.getElementById('search-input').addEventListener('input', function (e) {
+        searchQuery = e.target.value || '';
+        renderList();
+      });
+
+      /* Pre-fill first random code */
+      document.getElementById('f-code').value = generateCode();
+
+      /* Cleanup helper */
+      function clearListeners() {
+        if (unsubscribeSnapshot) {
+          unsubscribeSnapshot();
+          unsubscribeSnapshot = null;
+        }
+        if (unsubscribeRequests) {
+          unsubscribeRequests();
+          unsubscribeRequests = null;
+        }
+      }
+
+      /* Mode Bootstrapping */
+      if (useFirebase) {
+        modeBadge.textContent = 'FIREBASE LIVE';
+        modeBadge.classList.add('live');
+
+        // Nama instance 'mmsAdmin' memisahkan sesi login admin dari sesi Google di index.html
+        var adminApp = firebase.initializeApp(FIREBASE_CONFIG, 'mmsAdmin');
+        auth = adminApp.auth();
+        db = adminApp.firestore();
+
+        auth.onAuthStateChanged(function (user) {
+          clearListeners();
+
+          if (!user) {
+            messages = [];
+            requests = [];
+            setLinkedRequest(null);
+            document.title = BASE_TITLE;
+            dashboard.classList.add('hidden');
+            logoutBtn.classList.add('hidden');
+            logoutDivider.classList.add('hidden');
+            authScreen.classList.remove('hidden');
+            return;
+          }
+
+          var isAllowedAdmin = (
+            (ADMIN_UID && user.uid === ADMIN_UID) ||
+            (!ADMIN_UID && String(user.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase())
+          );
+
+          if (!isAllowedAdmin) {
+            auth.signOut();
+            showLoginError('Akun ini bukan akun admin yang diizinkan.');
+            return;
+          }
+
+          authScreen.classList.add('hidden');
+          dashboard.classList.remove('hidden');
+          logoutBtn.classList.remove('hidden');
+          logoutDivider.classList.remove('hidden');
+          adminIdentity.textContent = user.email || 'Admin Terverifikasi';
+
+          unsubscribeRequests = db.collection(REQUESTS_COLLECTION)
+            .orderBy('createdAt', 'desc')
+            .onSnapshot(function (snapshot) {
+              var reqDocs = [];
+              snapshot.forEach(function (doc) {
+                var data = doc.data() || {};
+                data.id = doc.id;
+                reqDocs.push(data);
+              });
+              requests = reqDocs;
+              renderRequests();
+            }, function (err) {
+              showReqFeedback('Gagal memuat permintaan akses: ' + (err.message || 'Perbarui Firestore Rules terlebih dahulu.'), false);
+            });
+
+          unsubscribeSnapshot = db.collection(COLLECTION_NAME)
+            .orderBy('createdAt', 'desc')
+            .onSnapshot(function (snapshot) {
+              var docs = [];
+              snapshot.forEach(function (doc) {
+                var data = doc.data() || {};
+                data.id = doc.id;
+                docs.push(data);
+              });
+              messages = docs;
+              renderList();
+            }, function (err) {
+              showFeedback('Gagal memuat data Firestore: ' + (err.message || 'Periksa izin akses.'), false);
+            });
+        });
+
+        loginForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          loginError.classList.add('hidden');
+          var email = document.getElementById('login-email').value.trim();
+          var password = document.getElementById('login-password').value;
+
+          if (!email || !password) {
+            showLoginError('Masukkan email dan kata sandi admin.');
+            return;
+          }
+
+          loginSubmitBtn.disabled = true;
+          auth.signInWithEmailAndPassword(email, password)
+            .then(function () {
+              document.getElementById('login-password').value = '';
+            })
+            .catch(function (err) {
+              showLoginError('Gagal masuk: ' + (err.message || 'Kredensial tidak valid.'));
+            })
+            .finally(function () {
+              loginSubmitBtn.disabled = false;
+            });
+        });
+
+        logoutBtn.addEventListener('click', function () {
+          auth.signOut();
+        });
+      } else {
+        modeBadge.textContent = 'MODE LOKAL';
+        localNotice.classList.remove('hidden');
+        dashboard.classList.remove('hidden');
+        messages = loadLocalList(STORAGE_KEY);
+        requests = loadLocalList(REQUESTS_STORAGE_KEY);
+        renderRequests();
+        renderList();
+
+        window.addEventListener('storage', function (e) {
+          if (e.key === STORAGE_KEY) {
+            messages = loadLocalList(STORAGE_KEY);
+            renderList();
+          } else if (e.key === REQUESTS_STORAGE_KEY) {
+            requests = loadLocalList(REQUESTS_STORAGE_KEY);
+            renderRequests();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
