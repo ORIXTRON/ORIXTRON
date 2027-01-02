@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>Margin Safety Capital | Quantitative Stock Desk</title>
+  <link rel="canonical" href="https://marginsafetycapital.my.id/stock%20core" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/stock%20desk/core-layout.css" />
+  <script src="https://s3.tradingview.com/tv.js"></script>
+</head>
+<body>
+  <div id="msc-gate" class="open" aria-live="polite">
+    <div class="msc-gate-box">
+      <p class="msc-gate-label">MARGIN SAFETY CAPITAL · PORTAL</p>
+      <h2 class="msc-gate-title">Akses Stock Desk</h2>
+      <p class="msc-gate-msg" id="mscGateMsg">Memverifikasi sesi portal...</p>
+      <div class="msc-gate-actions">
+        <a href="/portal.html" class="btn-line">Portal</a>
+        <a href="/index.html" class="btn-line">Index</a>
+        <button type="button" class="btn-gold" style="padding:6px 12px;" id="mscPreviewBtn">Preview Terkunci</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+  <div id="loader">
+    <div class="spinner-ring"></div>
+    <div id="loaderText">MSC QUANT ENGINE · SYNCING...</div>
+  </div>
+
+  <div id="app-container" class="desk-locked">
+    <section id="chart-area">
+      <div class="chart-topbar">
+        <div class="chart-brand">
+          <span class="wordmark">Margin Safety Capital</span>
+          <span class="tag">Stock Quant Desk</span>
+        </div>
+        <div class="chart-controls">
+          <button type="button" class="tf-btn desk-action" data-iv="15" onclick="setChartInterval('15')">15m</button>
+          <button type="button" class="tf-btn desk-action" data-iv="60" onclick="setChartInterval('60')">1H</button>
+          <button type="button" class="tf-btn desk-action active" data-iv="D" onclick="setChartInterval('D')">1D</button>
+          <button type="button" class="tf-btn desk-action" data-iv="W" onclick="setChartInterval('W')">1W</button>
+          <button type="button" class="btn-line desk-action" onclick="toggleWatchlist()">+ Watch</button>
+          <a href="/portal.html" class="btn-line">Portal</a>
+        </div>
+      </div>
+
+      <div id="tv_chart_container"></div>
+
+      <div class="chart-footer-bar">
+        <span>FEED: <strong style="color:var(--accent-gold);">FINNHUB + MSC QUANT</strong></span>
+        <span>SYNC: <strong id="lastSyncTime">—</strong></span>
+        <span>EXPIRY: <strong id="portalExpiry">—</strong></span>
+        <span>AUTO-REFRESH: <strong id="autoRefreshState">OFF</strong></span>
+        <button type="button" class="btn-line desk-action" id="autoBtn" onclick="toggleAutoRefresh()">Auto 60s</button>
+      </div>
+    </section>
+
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <div class="portal-bar">
+          <span id="portalUser">SESSION: LOCKED</span>
+          <button type="button" id="portalLogoutBtn" style="text-decoration:underline; color:var(--text-secondary);">Logout</button>
+        </div>
+
+        <div class="search-wrapper">
+          <input type="text" id="symbolInput" value="AAPL" placeholder="Ticker (AAPL, NVDA, MSFT...)" onkeypress="if(event.key==='Enter') analyzeStock()" />
+          <button type="button" class="btn-gold desk-action" onclick="analyzeStock()">Execute</button>
+          <button type="button" class="btn-line desk-action" onclick="copyBrief()">Copy</button>
+        </div>
+
+        <div class="chips-row" id="chipsRow"></div>
+
+        <div class="ticker-display">
+          <div>
+            <div class="ticker-meta"><span id="exchangeInfo">NASDAQ</span> · <span id="companyName">Apple Inc.</span></div>
+            <div class="ticker-price" id="currentPrice">—</div>
+          </div>
+          <div style="text-align:right;">
+            <div id="trendPill" class="pill pill-neutral">LOCKED</div>
+            <div class="ticker-meta" style="margin-top:4px;" id="priceChange">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-content">
+        <div class="section-header">
+          <span>Quantitative Edge Matrix</span>
+          <span id="quantRegime">REGIME</span>
+        </div>
+        <div class="quant-strip">
+          <div class="q-cell"><div class="q-k">Edge Score</div><div class="q-v text-gold" id="qEdge">—</div></div>
+          <div class="q-cell"><div class="q-k">52W Position</div><div class="q-v" id="qPos52">—</div></div>
+          <div class="q-cell"><div class="q-k">Margin Safety</div><div class="q-v" id="qMos">—</div></div>
+          <div class="q-cell"><div class="q-k">Risk Grade</div><div class="q-v" id="qRisk">—</div></div>
+        </div>
+
+        <div class="section-header">
+          <span>Analyst Consensus</span>
+          <span>INSTITUTIONAL</span>
+        </div>
+        <div class="tf-grid">
+          <div class="tf-card"><div class="tf-label">STRONG BUY</div><div class="tf-val text-green" id="rec-strongBuy">-</div></div>
+          <div class="tf-card"><div class="tf-label">BUY</div><div class="tf-val text-green" id="rec-buy">-</div></div>
+          <div class="tf-card"><div class="tf-label">HOLD</div><div class="tf-val" id="rec-hold">-</div></div>
+          <div class="tf-card"><div class="tf-label">SELL+SB</div><div class="tf-val text-red" id="rec-sell">-</div></div>
+        </div>
+
+        <div class="card-box">
+          <div class="section-header" style="border-top:none;">
+            <span>Execution &amp; Valuation Levels</span>
+            <span id="marketStatus">LOCKED</span>
+          </div>
+          <div class="setup-grid">
+            <div class="setup-item"><span class="lvl-k">High (52W)</span><div class="lvl-v text-green" id="high52">—</div></div>
+            <div class="setup-item"><span class="lvl-k">Low (52W)</span><div class="lvl-v text-red" id="low52">—</div></div>
+            <div class="setup-item"><span class="lvl-k">Est. Fair Value (P/E)</span><div class="lvl-v text-gold" id="fairValue">—</div></div>
+            <div class="setup-item"><span class="lvl-k">Suggested Stop (Beta)</span><div class="lvl-v text-red" id="stopLevel">—</div></div>
+          </div>
+          <div class="logic-box">
+            <strong style="color:var(--accent-gold);">MSC THESIS:</strong>
+            <span id="analysisText">Menunggu verifikasi kode akses portal...</span>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <span>Fundamental Metrics (TTM)</span>
+          <span>METRICS</span>
+        </div>
+        <div class="fundamental-grid">
+          <div class="fund-item"><span class="fund-label">Market Cap</span><span class="fund-val" id="mktCap">-</span></div>
+          <div class="fund-item"><span class="fund-label">P/E Ratio</span><span class="fund-val" id="peRatio">-</span></div>
+          <div class="fund-item"><span class="fund-label">EPS (TTM)</span><span class="fund-val" id="eps">-</span></div>
+          <div class="fund-item"><span class="fund-label">Beta</span><span class="fund-val" id="beta">-</span></div>
+          <div class="fund-item"><span class="fund-label">Div Yield</span><span class="fund-val" id="divYield">-</span></div>
+          <div class="fund-item"><span class="fund-label">Profit Margin</span><span class="fund-val" id="profitMargin">-</span></div>
+          <div class="fund-item"><span class="fund-label">ROE (TTM)</span><span class="fund-val" id="roe">-</span></div>
+          <div class="fund-item"><span class="fund-label">Debt / Eq</span><span class="fund-val" id="deRatio">-</span></div>
+        </div>
+
+        <div class="section-header">
+          <span>Position &amp; Risk Sizer</span>
+          <span id="sizerShares">0 SHS</span>
+        </div>
+        <div class="sizer-box">
+          <div class="sizer-inputs">
+            <div><span class="lvl-k">Capital ($)</span><input class="mini-input" id="capInput" type="number" value="10000" oninput="recalcSizer()" /></div>
+            <div><span class="lvl-k">Risk (%)</span><input class="mini-input" id="riskInput" type="number" step="0.25" value="1.0" oninput="recalcSizer()" /></div>
+            <div><span class="lvl-k">Stop (%)</span><input class="mini-input" id="stopPctInput" type="number" step="0.5" value="5.0" oninput="recalcSizer()" /></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.66rem; color:var(--text-secondary);">
+            <span>Max Risk: <strong id="sizerRiskUsd" class="text-red">$100.00</strong></span>
+            <span>Notional: <strong id="sizerNotional" class="text-gold">$0.00</strong></span>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <span>Watchlist</span>
+          <span id="wlCount">0</span>
+        </div>
+        <div class="watchlist-grid" id="watchlistGrid"></div>
+
+        <div class="section-header">
+          <span>Real-Time News</span>
+          <span>LATEST</span>
+        </div>
+        <div id="newsContainer"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Firebase Compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- Split Modules (Obfuscated Names) -->
+  <script src="/stock%20desk/ui-metrics.js" defer></script>
+  <script src="/stock%20desk/market-feed.js" defer></script>
+  <script src="/stock%20desk/auth-bridge.js" defer></script>
+</body>
+</html>
